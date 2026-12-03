@@ -102,6 +102,8 @@
 
     /* Goals */
     ul.goals{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.2rem;}
+    .kicker.goals-sub{margin-top:1.8rem;}
+    .goals-sub + ul.goals{margin-top:.6rem;}
     ul.goals li{background:#fff;border:1px solid var(--gray-border);border-radius:10px;padding:1.3rem 1.3rem 1.2rem;font-weight:700;font-size:1.02rem;line-height:1.35;display:flex;gap:.9rem;align-items:flex-start;}
     ul.goals svg{flex-shrink:0;width:38px;height:38px;padding:7px;border-radius:9px;background:#eaf3fb;stroke:var(--trpa-blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 
@@ -279,7 +281,7 @@
       <a class="logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="html/trpa-logo-color.png" alt="TRPA" /></a>
       <a class="brand" href="#top"><span class="agency">Tahoe Regional Planning Agency</span><span class="name">Connecting Tahoe</span></a>
       <nav class="sections" aria-label="Sections">
-        <a href="#overview">Overview</a><a href="#goals">Goals</a><a href="#schedule">Schedule</a><a href="#involved">Get involved</a>
+        <a href="#overview">Overview</a><a href="#goals">Goals and Objectives</a><a href="#schedule">Schedule</a><a href="#involved">Get involved</a>
       </nav>
       <details class="pages" id="pages"><summary>Pages</summary><nav class="menu" aria-label="Site"><div class="g"><a href="index.html" class="on" aria-current="page">Home</a><a href="html/index.html">All pages</a></div><div class="g"><b>Engagement</b><a href="html/vulnerability-assessment-feedback.html">Vulnerability assessment feedback</a><a href="html/workshop-feedback-explorer.html">Feedback explorer</a></div><div class="g"><b>Lessons from past emergencies</b><a href="html/baseline-assessment.html">Baseline assessment</a></div><div class="g"><b>Resilience plan (TRIP)</b><a href="html/vulnerability-assessment.html">Vulnerability assessment</a><a href="html/vulnerability-assessment-guide.html">Vulnerability assessment guide</a><a href="html/criticality-assessment.html">Criticality assessment</a><a href="html/od-services-index.html">Access to services</a><a href="html/scoring-rubrics.html">Scoring rubrics</a></div><div class="g"><b>TRIP data and evidence</b><a href="html/references.html">References</a><a href="html/reference-hub.html">Reference hub</a><a href="html/climate-data.html">Climate inputs</a><a href="html/historic-hazards.html">Historic hazards</a><a href="html/tahoe-precip-events.html">Storm events</a></div></nav></details>
     </div>
@@ -346,6 +348,7 @@
     <section class="band" id="goals">
       <div class="wrap">
         <h2 class="center">Project Goals and Objectives</h2>
+        <p class="kicker center goals-sub">Goals</p>
         <ul class="goals">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Improve safety</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10 4 5 9 5 15c0 2 .7 3.6 1.6 5C14 20 20 14 20 4z"/><path d="M4 21c3-4 6-7 10-10"/></svg>Reduce greenhouse gas emissions</li>
