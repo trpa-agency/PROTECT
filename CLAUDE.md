@@ -76,7 +76,11 @@ the intended target of `trpa.gov/resilienttransportation`, which is a 301 redire
 (today it points at the story map collection), not a GitHub custom domain. The page is written for
 the public: the story map's copy in house style (plus a lessons-from-past-emergencies step from the
 draft scope), an Explore section with one block per part of the grant scope (live pages as cards,
-dashed "Coming" cards for what is not built yet), and no task lists or open decisions. In every Pages menu, Home is `../index.html` and the old landing page
+dashed "Coming" cards for what is not built yet), and no task lists or open decisions. Dec. 2, 2026
+revision from project staff: the survey closed Oct. 30 and every survey callout and the embedded form
+are gone (a thank-you line sits under Get involved), "The plan" scrolly section is removed, and the
+Explore section is kept in the markup but `hidden` (and out of the section nav) until it is built out.
+The Contact block names the EIP Department Director by request. In every Pages menu, Home is `../index.html` and the old landing page
 `html/index.html` is "All pages".
 
 ## Project context
