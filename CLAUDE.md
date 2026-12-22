@@ -238,6 +238,15 @@ PROTECT/
   `#0067BA` blue, `#6F5F7D` purple, `#8C6200` earth) and keep the brand color for fills, borders, and
   tints. `colorCell()` does this with the `ink()` helper. A Calcite switch, select, or slider needs its
   own `label` (slider: `min-label`, `max-label`); a wrapping `<label>` does not name it.
+- **Map clicks from the keyboard (`html/map-keys.js`, Dec. 21, 2026).** Every page with a map loads
+  `map-keys.js` after `gate.js` and calls `mapKeys(view)` once the view is made. With the map focused a
+  ring marks its center, and Enter does what a click there would: it opens the popup and runs the page's
+  own click handler (`mapKeys(view, {click: handler})`; `popup:false` and a `describe` function on pages
+  that draw their own cards). A marker in the ring wins over a line; Escape closes the popup; the result
+  is read out through a live region. A new map page does the same, and a click handler is a named
+  function so it can be passed in. On `vulnerability-assessment.html` a table row runs the full click
+  action through `ctx.pick` (popup plus the drainage area or the 300 ft buffer). Not covered: drawing a
+  flooded area on the Feedback page still needs a pointer.
 - **Punctuation**: no em-dashes (use a hyphen or colon), following the Reporting house style.
 - **Copy register (all pages, revised Oct. 9, 2026)**: readers are workshop attendees first,
   the consultant and the data team second. Plain, direct, third person: everyday words in the

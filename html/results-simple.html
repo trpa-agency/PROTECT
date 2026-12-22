@@ -7,6 +7,7 @@
   <meta name="description" content="Draft vulnerability assessment results for the Lake Tahoe Region transportation network: an overview by asset and criticality, and one tab per hazard." />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <script src="gate.js"></script>
+  <script src="map-keys.js"></script>
 
   <!-- No Calcite include: the ArcGIS SDK registers its own Calcite build for its widgets, which blocks a second
        copy from defining components created after load. The page's own controls are native elements. -->
@@ -534,7 +535,7 @@
         $("panel-extra").innerHTML = `<div class="grp"><h3>Selected culvert</h3>
           <div class="lg-row"><span class="lg-sw" style="background:rgba(232,119,34,.38);border:1px solid #9C3E27"></span> drains straight to it</div>
           <div class="lg-row"><span class="lg-sw" style="background:rgba(0,114,206,.22);border:1px dashed #003B71"></span> arrives through upstream culverts</div>
-          <p class="note" id="drain-note">Click a culvert to draw its drainage area.</p></div>`;
+          <p class="note" id="drain-note" aria-live="polite">Click a culvert to draw its drainage area.</p></div>`;
         const SYM = {direct:{type:"simple-fill", color:[232,119,34,0.38], outline:{color:[156,62,39,0.95], width:1.4}}, upstream:{type:"simple-fill", color:[0,114,206,0.22], outline:{color:[0,59,113,0.9], width:1.1, style:"short-dash"}}};
         const ringsOf = g => g.type === "Polygon" ? g.coordinates : g.coordinates.flat();
         ctx.onClick = evt => ctx.view.hitTest(evt, {include:[L.culverts]}).then(res => {
@@ -862,6 +863,7 @@
       view = new MapView({container:"map-view", map, center:[-120.03, 39.09], zoom:10, constraints:{snapToZoom:false}, popup:{dockEnabled:true, dockOptions:{buttonEnabled:false, breakpoint:false, position:"top-right"}}});
       view.ui.add(new Home({view}), "top-left");
       view.ui.add(new BasemapToggle({view, nextBasemap:"hybrid"}), "bottom-left");
+      if (window.mapKeys) mapKeys(view, {click:evt => { if (ctx && ctx.onClick) ctx.onClick(evt); }});
       addFullscreen(view, document.getElementById("map-wrap"), document.getElementById("map-view"), {panel:document.querySelector("#map-wrap .layer-panel")});
       // the popup widget is created lazily; listen through reactiveUtils so the handler attaches when it exists
       reactiveUtils.on(() => view.popup, "trigger-action", e => { if (e.action.id !== "note") return; const g = view.popup.selectedFeature; if (!g) return;

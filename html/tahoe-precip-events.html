@@ -7,6 +7,7 @@
   <meta name="description" content="Debris-flow trigger storm reconstruction, frequency analysis, WEPP sediment runs, and culvert screening for the Lake Tahoe Region, for the PROTECT vulnerability assessment." />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <script src="gate.js"></script>
+  <script src="map-keys.js"></script>
 
   <!-- Calcite Design System -->
   <script type="module" src="https://js.arcgis.com/calcite-components/5.0"></script>
@@ -762,6 +763,7 @@
           } catch (e) { console.error('[EventExplorer] WRF I1h layer:', e); }
 
           mapView = new MapView({ container: 'map-view', map: map, center: [-120.0, 39.0], zoom: 10 });
+          if (window.mapKeys) mapKeys(mapView);
           mapView.when(function() {
             mapView.ui.add(new Home({ view: mapView }), 'top-left');
             mapView.ui.add(new BasemapToggle({ view: mapView, nextBasemap: 'hybrid' }), 'bottom-left');

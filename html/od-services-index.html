@@ -7,6 +7,7 @@
   <meta name="description" content="Which Lake Tahoe roads people use to reach emergency shelters, medical facilities, law enforcement, schools, fresh food, and the way out of the basin, scored from RA2CE-routed origin-destination trips on the street network."/>
   <link rel="icon" type="image/x-icon" href="favicon.ico"/>
   <script src="gate.js"></script>
+  <script src="map-keys.js"></script>
 
   <link rel="stylesheet" href="https://js.arcgis.com/4.30/esri/themes/light/main.css"/>
   <script>
@@ -1170,6 +1171,7 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
     center: [-120.03, 39.09], zoom: 10,
     popup: { defaultPopupTemplateEnabled: false }
   });
+  if (window.mapKeys) mapKeys(view);
     addFullscreen(view, document.querySelector(".app-body"), document.querySelector(".main-area"), {panel:document.querySelector(".left-panel")});
 
   // The clean street layer, as the Criticality Assessment reads it: one geometry file and the trip table

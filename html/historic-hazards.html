@@ -8,6 +8,7 @@
 
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <script src="gate.js"></script>
+  <script src="map-keys.js"></script>
 
   <!-- Calcite 5. Required: ArcGIS 4.31's bundled Calcite lazy-loads only the components its own
        widgets use, so calcite-switch and calcite-slider are undefined without this tag. -->
@@ -484,6 +485,7 @@
 
       const map = new Map({ basemap:"gray-vector", layers:[hillshade, fires, slidePoly, juris, bound, slidePoint, quakes] });
       const view = new MapView({ container:"map-view", map:map, center:[-120.02, 39.09], zoom:9 });
+      if (window.mapKeys) mapKeys(view);
 
       view.when(function(){
         view.ui.add(new Home({view:view}), "top-left");

@@ -8,6 +8,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <!-- Draft gate: hides gated pages from the menu and adds the staff padlock; this page itself is public (not in GATED) -->
   <script src="gate.js"></script>
+  <script src="map-keys.js"></script>
 
   <!-- AG Grid loads BEFORE the ArcGIS SDK (ArcGIS's AMD loader otherwise swallows UMD globals) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ag-grid-community@31.3.2/styles/ag-grid.css" />
@@ -626,13 +627,16 @@
           view.ui.add(new Home({ view }), "top-left");
           view.ui.add(new Expand({ view, content: new LayerList({ view }), expandIcon: "layers", expandTooltip: "Layers" }), "top-right");
           drawMap(); if (D) zoomShown();
-          view.on("click", async (e) => {
+          const onMapClick = async (e) => {
             const r = await view.hitTest(e, { include: [noteLayer, areaLayer] });
             const g = (r.results.find(x => x.graphic && x.graphic.layer === noteLayer) || r.results.find(x => x.graphic && x.graphic.layer === areaLayer) || {}).graphic;
             if (!g) return;
             if (g.attributes.kind === "area") selectArea(D.areas.find(a => a.id === g.attributes.id), false);
             else selectNote(D.notes.find(n => n.id === g.attributes.id), false);
-          });
+          };
+          view.on("click", onMapClick);
+          // keyboard: Enter on the focused map selects the note or flooded area in the ring at its center
+          if (window.mapKeys) mapKeys(view, { click: onMapClick, popup: false, describe: (e, g) => g ? "Selected. The note is in the panel beside the map." : "" });
           view.on("pointer-move", (e) => {
             view.hitTest(e, { include: [noteLayer, areaLayer] }).then(r => {
               const g = r.results.length && r.results[0].graphic;
