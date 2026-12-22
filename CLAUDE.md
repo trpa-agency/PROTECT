@@ -225,6 +225,15 @@ PROTECT/
 - **`html/reference-hub.html` and `Hazard_Asset_Pairs.md` mirror the pair list.** When pairs change, update
   the grid's `pairs` array in the HTML and the markdown table. The 32-element data inventory lives in
   the HTML and `PROTECT_DataModel_Inventory.xlsx`, not in the markdown.
+- **Accessibility (WCAG 2.1 AA pass on the public pages, Dec. 21, 2026).** Every public page has a
+  Skip to content link, a `main` landmark, and one `:focus-visible` ring (TRPA Blue, white on the navy
+  bars, blue again inside the white Pages menu); never add `outline:none`. A tip is the `tip()` helper's
+  `<button class="i">` named "More information", with its text in a hidden span (`aria-describedby`) and
+  in `data-tip` for the hover box; keep it outside any `<label>` (a switch row is `div.lyr > label` plus
+  the tip). Button groups that toggle carry `aria-pressed`, Plotly charts get `role="img"` and an
+  `aria-label` from `chartAlt()`, and a grid whose rows do something on click does the same on Enter
+  (`onCellKeyDown`; do not set `suppressCellFocus`). The switch off-state track is `#76808c` (3:1 on
+  white). The gated draft pages have not had this pass.
 - **Punctuation**: no em-dashes (use a hyphen or colon), following the Reporting house style.
 - **Copy register (all pages, revised Oct. 9, 2026)**: readers are workshop attendees first,
   the consultant and the data team second. Plain, direct, third person: everyday words in the

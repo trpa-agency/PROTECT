@@ -32,6 +32,11 @@
     section[id]{scroll-margin-top:var(--bar-h);}
     .skip{position:absolute;left:-999px;top:.5rem;background:#fff;color:var(--trpa-navy);padding:.5rem .8rem;border-radius:6px;z-index:2000;}
     .skip:focus{left:.5rem;}
+    /* keyboard focus: one visible ring everywhere, white on the navy bar, the hero, and the footer */
+    :focus-visible{outline:2px solid var(--trpa-blue);outline-offset:2px;}
+    header.topbar :focus-visible,.hero :focus-visible,footer :focus-visible{outline-color:#fff;}
+    details.pages .menu :focus-visible{outline-color:#0072CE;}   /* the Pages menu is white, inside the navy header */
+    main:focus{outline:none;}
     .wrap{max-width:var(--wrap);margin:0 auto;padding:0 1.75rem;}
 
     /* Top bar: one sticky navy band, same logo-on-navy treatment as the rest of the site */
@@ -55,7 +60,7 @@
     .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,43,85,.2) 0%,rgba(0,43,85,.12) 28%,rgba(0,43,85,.6) 55%,rgba(0,43,85,.9) 100%);}
     .hero-text{text-shadow:0 1px 12px rgba(0,30,60,.35);}
     .hero-text{position:relative;z-index:1;max-width:var(--wrap);width:100%;margin:0 auto;padding:0 1.75rem 4.5rem;}
-    .hero .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--trpa-ice);}
+    .hero .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 2px rgba(0,30,60,.95),0 0 10px rgba(0,30,60,.8);}   /* white with a tight halo: it can sit on snow in the photo */
     .hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;line-height:1.02;letter-spacing:-.01em;margin:.35rem 0 .3rem;}
     .hero .sub{font-size:clamp(1.15rem,2.4vw,1.6rem);font-weight:600;color:#fff;}
     .hero .lede{max-width:40rem;font-size:1.05rem;margin:.9rem 0 1.6rem;color:#eef4fb;}
