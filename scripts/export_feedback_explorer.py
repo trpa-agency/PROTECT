@@ -5,8 +5,11 @@ notes and areas carried forward between sends on one browser, and test records, 
 writes data/processed/results/workshop_feedback.json (config feedback.explorer_json): the sends, notes, station
 answers, and flooded areas, with geometry in WGS84.
 
-The file is published with the site (data/processed/results/ is served by GitHub Pages). It carries
-participant names, which are not confidential. Commit it after each rerun so the page shows the new data.
+The file is published with the site (data/processed/results/ is served by GitHub Pages), so it is anonymized
+(Dec. 22, 2026): each name becomes "Participant N", numbered by first send so a rerun keeps the numbers, the
+"who saw it" name on a flooded area is left out, and a first name signed at the end of a comment is removed.
+Read the comments for any other name before committing. The names stay in the geodatabase, which is gitignored.
+Commit the file after each rerun so the page shows the new data.
 
 Run from arcgispro-py3:
 
@@ -19,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import sys
 import datetime as dt   # a module alias: a successful arcpy import shadows the name datetime
 from pathlib import Path
@@ -58,6 +62,28 @@ def iso(v):
     return v.isoformat(timespec="seconds") if isinstance(v, dt.datetime) else v
 
 
+SIGNATURE = re.compile(r"\s+-\s*[A-Z][a-z]+\s*$")   # a one-word sign-off at the end of a comment: "... - Name"
+
+
+def anonymize(doc: dict, log: logging.Logger) -> dict:
+    """Swap names for participant numbers, drop the flood reporter, and strip signed comments, in place."""
+    key = lambda name: " ".join((name or "").split()).casefold()
+    number: dict[str, int] = {}
+    for s in sorted(doc["sends"], key=lambda s: s["send"]):
+        if key(s["name"]):
+            number.setdefault(key(s["name"]), len(number) + 1)
+    for part in ("sends", "notes", "stations", "areas"):
+        for r in doc[part]:
+            k = key(r["name"])
+            r["name"] = f"Participant {number.setdefault(k, len(number) + 1)}" if k else None
+            r.pop("reporter", None)
+            for f in ("issue", "expected", "tool", "notes"):
+                if r.get(f) and SIGNATURE.search(r[f]):
+                    log.info(f"{part} {r['id']}: signature removed from {f}, check that it was a name")
+                    r[f] = SIGNATURE.sub("", r[f])
+    return doc
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Cleaned feedback geodatabase -> explorer JSON.")
     ap.add_argument("--overwrite", action="store_true", help="replace the JSON if it exists")
@@ -78,7 +104,7 @@ def main() -> int:
     stations = rows(arcpy, f"{gdb}/FeedbackStationAnswers", ["OBJECTID", "src_objectid", "station", "station_label", "expected", "tool"])
     areas = rows(arcpy, f"{gdb}/FeedbackFloodAreas",
                  ["OBJECTID", "src_objectid", "reviewer_name", "send_id", "area_id", "observed_when", "notes", "area_acres",
-                  "reporter_name", "SHAPE@JSON"], sr=wgs)
+                  "SHAPE@JSON"], sr=wgs)
     by_send = {s["src_objectid"]: s for s in sends}
     # areas carry send_id, not the notes row: match it through the sends table's send id
     sid_to_send = {r[0]: r[1] for r in arcpy.da.SearchCursor(f"{gdb}/FeedbackSends", ["send_id", "src_objectid"])}
@@ -98,9 +124,10 @@ def main() -> int:
                       "station": s["station"], "label": s["station_label"], "expected": s["expected"], "tool": s["tool"]}
                      for s in stations],
         "areas": [{"id": a["OBJECTID"], "send": sid_to_send.get(a["send_id"]), "name": a["reviewer_name"], "area_id": a["area_id"],
-                   "when": a["observed_when"], "notes": a["notes"], "acres": a["area_acres"], "reporter": a["reporter_name"],
+                   "when": a["observed_when"], "notes": a["notes"], "acres": a["area_acres"],
                    "rings": (json.loads(a["SHAPE@JSON"]) or {}).get("rings") if a["SHAPE@JSON"] else None} for a in areas],
     }
+    anonymize(doc, log)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     log.info(f"{len(doc['sends'])} sends, {len(doc['notes'])} notes, {len(doc['stations'])} station answers, "
