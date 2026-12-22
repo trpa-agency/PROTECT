@@ -226,7 +226,7 @@
       <div class="header-text">
         <div class="agency">Connecting Tahoe</div>
         <h1>Feedback Explorer</h1>
-        <div class="header-sub">PROTECT Workshop 1 &middot; What participants told us, by hazard, asset, and person</div>
+        <div class="header-sub">PROTECT Workshop 1 &middot; What participants told us, by hazard and asset</div>
       </div>
       <div class="right">
         <span class="badge">Workshop 1</span>
@@ -240,7 +240,7 @@
   <div id="appBody" role="main" tabindex="-1">
     <aside id="sidePanel" aria-label="Explorer panel">
       <div id="panelScroll">
-        <p class="lead">Every note, flooded area, and station answer sent at Workshop 1, after duplicate and test records were removed. Filter by hazard, concern, asset, or person; click a marker or a table row, or press Enter on a row, to read the note.</p>
+        <p class="lead">Every note, flooded area, and station answer sent at Workshop 1, after duplicate and test records were removed. Filter by hazard, concern, asset, or participant; click a marker or a table row, or press Enter on a row, to read the note.</p>
 
         <div class="nodata" id="noData" hidden>
           <b>The feedback data did not load.</b>
@@ -270,8 +270,8 @@
           <h2 class="sec-title">Asset or place</h2>
           <div class="chips" id="fType"></div>
           <div class="frow">
-            <label class="field">Person<select class="plain" id="fWho"><option value="">Everyone</option></select></label>
-            <label class="field">Search<input type="search" class="plain" id="fQ" placeholder="Word in a note or name" /></label>
+            <label class="field">Participant<select class="plain" id="fWho"><option value="">Everyone</option></select></label>
+            <label class="field">Search<input type="search" class="plain" id="fQ" placeholder="Word in a note or place" /></label>
           </div>
         </section>
 
@@ -312,6 +312,7 @@
       <p>This page shows what participants sent from the <a href="vulnerability-assessment-feedback.html">Vulnerability Assessment Feedback</a> page at Workshop 1 on Nov. 9, 2026, for the data team and the Tahoe Resilience Improvement Plan (TRIP).</p>
       <ul>
         <li><b>Cleaned records.</b> When two people sent from the same browser, the later send repeated the earlier person's notes and flooded areas. Each repeat was removed and the copy from the person who wrote it kept. Test notes were removed too.</li>
+        <li><b>Names.</b> Names are left out. Each participant has a number, the same one on every note, answer, and flooded area they sent.</li>
         <li><b>Concern.</b> 1 is Greatest Concern, 2 Somewhat Concerned, 3 Just Adding a Note. Blank means the person did not pick one. The marker on the map shows the number.</li>
         <li><b>Hazards.</b> The hazards a person tagged on the note. A note with no hazard counts under Any hazard.</li>
         <li><b>By asset.</b> Notes grouped by the asset or pinned place, with how many people flagged it and their highest concern.</li>
@@ -386,7 +387,7 @@
     function areasShown() {
       if (!D) return [];
       return D.areas.filter(a => (!F.haz.size || F.haz.has("flood")) && !F.concern.size && (!F.type.size || F.type.has("area"))
-        && passCommon(a.name, [a.name, a.reporter, a.when, a.notes].join(" ")));
+        && passCommon(a.name, [a.name, a.when, a.notes].join(" ")));
     }
     function stationsShown() {
       if (!D) return [];
@@ -433,7 +434,7 @@
       chip("fType", TYPES.map(t => ({ ...t, c: t.c || "#044554", n: t.k === "area" ? (D ? D.areas.length : 0) : all.filter(n => n.type === t.k).length })).filter(x => x.n), F.type);
     }
     function renderWho() {
-      const names = [...new Set([...D.notes.map(n => n.name), ...D.areas.map(a => a.name), ...D.stations.map(s => s.name)].filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      const names = [...new Set([...D.notes.map(n => n.name), ...D.areas.map(a => a.name), ...D.stations.map(s => s.name)].filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
       $("fWho").innerHTML = `<option value="">Everyone</option>` + names.map(n => `<option>${esc(n)}</option>`).join("");
     }
     $("fWho").onchange = () => { F.who = $("fWho").value; refresh(); };
@@ -448,7 +449,7 @@
         c.className = "card area";
         c.innerHTML = `<div class="card-head"><div style="flex:1"><span class="type">Flooding seen</span><h3>${esc(a.when ? properCase(a.when) : "Flooded area")}</h3></div><button class="card-x" title="Clear" aria-label="Clear">&times;</button></div>
           <p class="issue${a.notes ? "" : " blank"}" style="--cc:#0E7C86">${a.notes ? esc(a.notes) : "No description given."}</p>
-          <div class="meta"><span>From <b>${esc(a.name || "no name")}</b></span>${a.reporter ? `<span>Who saw it: <b>${esc(a.reporter)}</b></span>` : ""}${a.acres != null ? `<span>About <b>${(+a.acres).toFixed(1)} acres</b></span>` : ""}${s ? `<span>Sent ${apWhen(s.sent)}</span>` : ""}</div>`;
+          <div class="meta"><span>From <b>${esc(a.name || "no participant")}</b></span>${a.acres != null ? `<span>About <b>${(+a.acres).toFixed(1)} acres</b></span>` : ""}${s ? `<span>Sent ${apWhen(s.sent)}</span>` : ""}</div>`;
       } else {
         const n = sel.item, s = sendOf[n.send], cc = cOf(n);
         const same = D.notes.filter(o => o.key === n.key && o.id !== n.id);
@@ -456,9 +457,9 @@
         c.innerHTML = `<div class="card-head"><div style="flex:1"><span class="type">${esc(typeText(n))}</span><h3>${esc(assetText(n))}</h3>${n.detail || n.type === "pin" ? `<div class="card-sub">${esc(n.type === "pin" ? `${(+n.lat).toFixed(5)}, ${(+n.lon).toFixed(5)}` : shownSub(n.detail))}</div>` : ""}</div><button class="card-x" title="Clear" aria-label="Clear">&times;</button></div>
           <div class="meta"><span class="cbadge c${cc}">${cc || "–"}</span><span><b>${esc(CONCERN[cc])}</b></span>${hzOf(n).map(h => `<span><i class="hdot" style="background:${HZ[h] ? HZ[h].color : "#5A6C73"}"></i>${esc(HZ[h] ? HZ[h].s : h)}</span>`).join("")}${n.missing ? `<span class="flag">Missing from the map</span>` : ""}</div>
           <p class="issue${n.issue ? "" : " blank"}" style="--cc:${CCOL[cc]}">${n.issue ? esc(n.issue) : "No description given."}</p>
-          <div class="meta"><span>From <b>${esc(n.name || "no name")}</b></span>${n.noted ? `<span>Noted ${apWhen(n.noted)}</span>` : ""}${s ? `<span>Sent ${apTime(s.sent)}</span>` : ""}</div>
+          <div class="meta"><span>From <b>${esc(n.name || "no participant")}</b></span>${n.noted ? `<span>Noted ${apWhen(n.noted)}</span>` : ""}${s ? `<span>Sent ${apTime(s.sent)}</span>` : ""}</div>
           ${same.length ? `<h2 class="sec-title" style="margin-top:.2rem">Other notes on this ${n.type === "pin" ? "place" : "asset"} <span class="sec-count">${same.length}</span></h2>
-          <ul class="others">${same.map(o => `<li data-id="${o.id}" role="button" tabindex="0"><span class="cbadge c${cOf(o)}">${cOf(o) || "–"}</span><span>${esc(o.issue || "No description")}<small>${esc(o.name || "no name")}</small></span></li>`).join("")}</ul>` : ""}`;
+          <ul class="others">${same.map(o => `<li data-id="${o.id}" role="button" tabindex="0"><span class="cbadge c${cOf(o)}">${cOf(o) || "–"}</span><span>${esc(o.issue || "No description")}<small>${esc(o.name || "no participant")}</small></span></li>`).join("")}</ul>` : ""}`;
         c.querySelectorAll(".others li").forEach(li => { li.onclick = () => selectNote(D.notes.find(o => o.id === +li.dataset.id), true);
           li.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.onclick(); } }; });
       }
@@ -502,9 +503,10 @@
     // ───────────────────────── Tables ─────────────────────────
     const concernStyle = (p) => { const c = p.data && p.data._c; return c == null ? null : { color: c ? "#fff" : "#044554", backgroundColor: c ? CCOL[c] : "#eef1f5", fontWeight: 700, textAlign: "center" }; };
     const wrap = { wrapText: true, autoHeight: true };
+    const byNumber = (a, b) => String(a || "").localeCompare(String(b || ""), undefined, { numeric: true });   // Participant 2 before 10
     const COLS = {
       notes: [
-        { field: "who", headerName: "Person", width: 130 },
+        { field: "who", headerName: "Participant", width: 140, comparator: byNumber },
         { field: "concern", headerName: "Concern", width: 108, cellStyle: concernStyle, valueFormatter: p => p.data._c ? `${p.data._c}` : "-", headerTooltip: "1 Greatest Concern, 2 Somewhat Concerned, 3 Just Adding a Note" },
         { field: "hazards", headerName: "Hazards", width: 140, ...wrap },
         { field: "type", headerName: "Type", width: 120 },
@@ -516,20 +518,19 @@
         { field: "asset", headerName: "Asset or place", width: 230, ...wrap },
         { field: "type", headerName: "Type", width: 120 },
         { field: "n", headerName: "Notes", width: 100, type: "numericColumn", sort: "desc" },
-        { field: "people", headerName: "People", width: 170, ...wrap },
+        { field: "people", headerName: "Participants", width: 170, ...wrap },
         { field: "concern", headerName: "Highest concern", width: 160, cellStyle: concernStyle, valueFormatter: p => p.data._c ? `${p.data._c}` : "-" },
         { field: "hazards", headerName: "Hazards", width: 140, ...wrap },
         { field: "issues", headerName: "What they said", flex: 1, minWidth: 280, ...wrap }
       ],
       stations: [
-        { field: "who", headerName: "Person", width: 140 },
+        { field: "who", headerName: "Participant", width: 140, comparator: byNumber },
         { field: "station", headerName: "Station", width: 120 },
         { field: "expected", headerName: "Do the results match what you expected?", flex: 1, minWidth: 260, ...wrap },
         { field: "tool", headerName: "What should the tool show?", flex: 1, minWidth: 220, ...wrap }
       ],
       areas: [
-        { field: "who", headerName: "Person", width: 130 },
-        { field: "reporter", headerName: "Who saw it", width: 150 },
+        { field: "who", headerName: "Participant", width: 140, comparator: byNumber },
         { field: "when", headerName: "When it happened", width: 150 },
         { field: "notes", headerName: "What happened", flex: 1, minWidth: 260, ...wrap },
         { field: "acres", headerName: "Acres", width: 90, type: "numericColumn", valueFormatter: p => p.value == null ? "" : (+p.value).toFixed(1) }
@@ -543,13 +544,13 @@
         notesShown().forEach(n => { (by[n.key] = by[n.key] || []).push(n); });
         return Object.values(by).map(ns => {
           const cs = ns.map(cOf).filter(Boolean), top = cs.length ? Math.min(...cs) : 0;
-          return { _id: ns[0].id, _c: top, asset: assetText(ns[0]), type: typeText(ns[0]), n: ns.length, people: [...new Set(ns.map(n => n.name || "no name"))].join(", "),
+          return { _id: ns[0].id, _c: top, asset: assetText(ns[0]), type: typeText(ns[0]), n: ns.length, people: [...new Set(ns.map(n => n.name || "no participant"))].join(", "),
             concern: top || "", hazards: [...new Set(ns.flatMap(hzOf))].map(h => HZ[h] ? HZ[h].s : h).join(", "),
-            issues: ns.filter(n => n.issue).map(n => `${n.issue} (${n.name || "no name"})`).join(" | ") };
+            issues: ns.filter(n => n.issue).map(n => `${n.issue} (${n.name || "no participant"})`).join(" | ") };
         });
       }
       if (t === "stations") return stationsShown().map(s => ({ _sid: s.id, who: s.name || "", station: s.label || s.station, expected: s.expected || "", tool: s.tool || "" }));
-      return areasShown().map(a => ({ _aid: a.id, who: a.name || "", reporter: a.reporter || "", when: a.when || "", notes: a.notes || "", acres: a.acres }));
+      return areasShown().map(a => ({ _aid: a.id, who: a.name || "", when: a.when || "", notes: a.notes || "", acres: a.acres }));
     }
     function pickRow(d) {
       if (!d) return;
@@ -661,8 +662,8 @@
             view.hitTest(e, { include: [noteLayer, areaLayer] }).then(r => {
               const g = r.results.length && r.results[0].graphic;
               view.container.style.cursor = g ? "pointer" : "default";
-              if (g && g.attributes.kind === "note") { const n = D.notes.find(x => x.id === g.attributes.id); showTip(e.native, `<b>${esc(assetText(n))}</b><br>${esc(CONCERN[cOf(n)])} &middot; ${esc(n.name || "no name")}`); }
-              else if (g) { const a = D.areas.find(x => x.id === g.attributes.id); showTip(e.native, `<b>Flooding seen</b><br>${esc(a.when || "")} &middot; ${esc(a.name || "no name")}`); }
+              if (g && g.attributes.kind === "note") { const n = D.notes.find(x => x.id === g.attributes.id); showTip(e.native, `<b>${esc(assetText(n))}</b><br>${esc(CONCERN[cOf(n)])} &middot; ${esc(n.name || "no participant")}`); }
+              else if (g) { const a = D.areas.find(x => x.id === g.attributes.id); showTip(e.native, `<b>Flooding seen</b><br>${esc(a.when || "")} &middot; ${esc(a.name || "no participant")}`); }
               else hideTip();
             });
           });
