@@ -84,13 +84,13 @@
     /* Shared section rhythm */
     .band{padding:5rem 0;}
     .band.tint{background:var(--page-bg);}
-    .kicker{font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ct-blue-text);margin-bottom:.35rem;}
+    .kicker{font-size:1.02rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ct-blue-text);margin-bottom:1rem;}
     h2{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.9rem;}
     h3{font-size:1.1rem;font-weight:700;line-height:1.3;}
     .center{text-align:center;}
     .lede{font-size:1.08rem;color:var(--body-text);}
     .center.lede{max-width:46rem;margin:0 auto;}
-    .credit{font-size:.72rem;color:var(--gray-text);}
+    .credit{position:absolute;right:.8rem;bottom:.6rem;font-size:.72rem;line-height:1.6;color:#fff;background:rgba(3,50,61,.8);padding:.15rem .5rem;border-radius:4px;}
 
     /* Sidecar: text beside a full-height image (the story map's docked panel) */
     .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:80vh;}
@@ -111,13 +111,6 @@
     .component h3{font-size:1.2rem;margin-bottom:.45rem;}
     .component p{color:var(--body-text);}
 
-    /* Goals */
-    ul.goals{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.2rem;}
-    .kicker.goals-sub{margin-top:1.8rem;}
-    .goals-sub + ul.goals{margin-top:.6rem;}
-    ul.goals li{background:#fff;border:1px solid var(--gray-border);border-radius:10px;padding:1.3rem 1.3rem 1.2rem;font-weight:700;font-size:1.02rem;line-height:1.35;display:flex;gap:.9rem;align-items:flex-start;}
-    ul.goals svg{flex-shrink:0;width:38px;height:38px;padding:7px;border-radius:9px;background:var(--ct-blue-light);stroke:var(--ct-blue-text);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-
     /* Objectives and the hazard gallery */
     .obj-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3rem;align-items:start;}
     ol.objectives{list-style:none;counter-reset:obj;}
@@ -128,7 +121,6 @@
     .hazards img{width:100%;height:100%;object-fit:cover;}
     .hazards figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .8rem .55rem;background:linear-gradient(180deg,transparent,rgba(3,50,61,.85));color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:.5rem;}
     .hazards figcaption b{font-size:1rem;}
-    .hazards figcaption span{font-size:.68rem;opacity:.85;}
     .hazards-note{font-size:.85rem;color:var(--gray-text);margin-top:.6rem;}
 
     /* What the plan includes: sticky image, steps scroll past (the story map's slideshow sidecar) */
@@ -137,7 +129,6 @@
     .scrolly-media figure{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;}
     .scrolly-media figure.on{opacity:1;}
     .scrolly-media img{width:100%;height:100%;object-fit:cover;}
-    .scrolly-media .credit{position:absolute;right:.8rem;bottom:.6rem;color:#fff;background:rgba(3,50,61,.55);padding:.15rem .5rem;border-radius:4px;}
     .scrolly-steps{padding:0 clamp(1.5rem,4vw,3.5rem);}
     .step{min-height:85vh;display:flex;flex-direction:column;justify-content:center;padding:3rem 0;}
     .step:first-child{min-height:calc(100vh - var(--bar-h));}
@@ -210,11 +201,12 @@
 
     /* Stay informed and footer */
     .informed{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;}
-    .informed p{max-width:42rem;font-size:1.04rem;}
+    .informed p:not(.kicker){max-width:42rem;font-size:1.04rem;}
     .contact{background:#fff;border:1px solid var(--gray-border);border-left:5px solid var(--ct-blue-text);border-radius:8px;padding:1rem 1.3rem;font-size:.95rem;}
     .contact b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);}
-    .logos{background:#fff;border-top:1px solid var(--gray-border);padding:2rem 0;}
-    .logos img{width:min(520px,100%);margin:0 auto;}
+    .logos{background:#fff;border-top:1px solid var(--gray-border);padding:2rem 1rem;display:flex;justify-content:center;align-items:center;gap:clamp(1.5rem,6vw,4.5rem);}
+    .logos img{height:110px;width:auto;}
+    .logos img + img{height:140px;}
     footer.site{background:var(--ct-teal);color:var(--ct-mist);font-size:.84rem;padding:1.4rem 0;}
     footer.site .wrap{display:flex;gap:1rem 2rem;flex-wrap:wrap;justify-content:space-between;align-items:center;}
     footer.site a{color:#fff;font-weight:600;}
@@ -240,13 +232,13 @@
       .bar .cta{margin-left:auto;}
     }
     @media (max-width:860px){
+      .bar .brand{flex-shrink:1;min-width:0;}
       .band{padding:3.5rem 0;}
       .split,.two-up,.obj-grid,.survey,.informed{grid-template-columns:1fr;}
       .split{min-height:0;}
       .split-media{min-height:0;aspect-ratio:3/2;}
       .split.reverse .split-media{order:0;}
       .split-text{padding:2.5rem 1.75rem;}
-      ul.goals{grid-template-columns:1fr 1fr;}
       .explore-grid{grid-template-columns:1fr;}
       .scrolly{grid-template-columns:1fr;}
       .scrolly-media{display:none;}
@@ -262,19 +254,22 @@
       ol.timeline li{padding:0 0 1.6rem 2.2rem;}
       ol.timeline li::before{top:0;bottom:0;left:7px;right:auto;width:4px;height:auto;}
       ol.timeline li.now::before{background:linear-gradient(180deg,var(--ct-red-text) 0 45%,var(--ct-mist) 45%);}
-      .involved{min-height:0;padding:40vh 0 2rem;}
+      .involved{min-height:0;padding:40vh 0 3rem;}
       .involved .panel{padding:1.5rem 1.4rem;}
     }
     @media (max-width:560px){
       .bar{padding:0 1rem;gap:.6rem;}
       .bar .brand .agency{display:none;}
+      .bar .brand .name{font-size:.9rem;}
+      .logos img{height:72px;}
+      .logos img + img{height:92px;}
       .bar .logo img{height:36px;}
       .bar .logo.program img{height:50px;}
       .bar .logo.agency-logo{padding-left:.6rem;}
       .bar .cta{padding:.38rem .6rem;font-size:.76rem;}
       .wrap,.hero-text{padding-left:1rem;padding-right:1rem;}
       .split-text{padding:2.2rem 1rem;}
-      ul.goals,.hazards{grid-template-columns:1fr;}
+      .hazards{grid-template-columns:1fr;}
     }
     @media (max-width:440px){
       .bar .brand{display:none;}
@@ -293,9 +288,9 @@
   <header class="topbar">
     <div class="bar">
       <a class="logo program" href="#top"><img src="html/connecting-tahoe-logo.png" alt="Connecting Tahoe" /></a>
-      <a class="brand" href="#top"><span class="agency">Connecting Tahoe</span><span class="name">Transportation Resilience</span></a>
+      <a class="brand" href="#top"><span class="agency">Connecting Tahoe</span><span class="name">Strengthening Transportation Resilience</span></a>
       <nav class="sections" aria-label="Sections">
-        <a href="#overview">Overview</a><a href="#goals">Goals and Objectives</a><a href="#schedule">Schedule</a><a href="#involved">Get involved</a>
+        <a href="#overview">Overview</a><a href="#objectives">Objectives</a><a href="#schedule">Schedule</a><a href="#involved">Get involved</a>
       </nav>
       <details class="pages" id="pages"><summary>Pages</summary><nav class="menu" aria-label="Site"><div class="g"><a href="index.html" class="on" aria-current="page">Home</a><a href="html/index.html">All pages</a></div><div class="g"><b>Engagement</b><a href="html/vulnerability-assessment-feedback.html">Vulnerability assessment feedback</a><a href="html/workshop-feedback-explorer.html">Feedback explorer</a></div><div class="g"><b>Lessons from past emergencies</b><a href="html/baseline-assessment.html">Baseline assessment</a></div><div class="g"><b>Resilience plan (TRIP)</b><a href="html/vulnerability-assessment.html">Vulnerability assessment</a><a href="html/vulnerability-assessment-guide.html">Vulnerability assessment guide</a><a href="html/criticality-assessment.html">Criticality assessment</a><a href="html/od-services-index.html">Access to services</a><a href="html/scoring-rubrics.html">Scoring rubrics</a></div><div class="g"><b>TRIP data and evidence</b><a href="html/references.html">References</a><a href="html/reference-hub.html">Reference hub</a><a href="html/climate-data.html">Climate inputs</a><a href="html/historic-hazards.html">Historic hazards</a><a href="html/tahoe-precip-events.html">Storm events</a></div></nav></details>
       <a class="logo agency-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="html/trpa-logo.png" alt="Tahoe Regional Planning Agency" /></a>
@@ -324,7 +319,7 @@
         <p>Led by the Tahoe Regional Planning Agency, Connecting Tahoe: Strengthening Transportation Resilience is a regional planning effort to identify transportation vulnerabilities and prioritize improvements to better prepare for and adapt to wildfires, winter storms, flooding, and other extreme weather events. The plan will support partners in creating safer, more reliable travel through strengthened infrastructure, improved emergency communications, and enhanced coordination among agencies.</p>
         <p class="fund">This effort is funded through the U.S. Department of Transportation Promoting Resilient Operations for Transformative, Efficient, and Cost-saving Transportation (PROTECT) Program.</p>
       </div>
-      <figure class="split-media"><img src="html/img/home/overview-transit-snow.jpg" alt="A TART shuttle stopped on a plowed mountain road between snowbanks" loading="lazy" /></figure>
+      <figure class="split-media"><img src="html/img/home/overview-transit-snow.jpg" alt="A TART shuttle stopped on a plowed mountain road between snowbanks" loading="lazy" /><figcaption class="credit">Photo: TART</figcaption></figure>
     </section>
 
     <section class="band tint" id="components">
@@ -351,26 +346,11 @@
     </section>
 
     <section class="split reverse" id="why">
-      <figure class="split-media"><img src="html/img/home/why-transit-stop.jpg" alt="Riders stepping off a TART bus at a transit stop" loading="lazy" /></figure>
+      <figure class="split-media"><img src="html/img/home/why-transit-stop.jpg" alt="Riders stepping off a TART bus at a transit stop" loading="lazy" /><figcaption class="credit">Photo: TART</figcaption></figure>
       <div class="split-text">
         <p class="kicker">Why it matters</p>
         <p>Connecting Tahoe: Strengthening Transportation Resilience is not an evacuation or emergency plan. It identifies risks and develops long-term strategies and investments that support safer, more reliable transportation systems. These improvements can also strengthen emergency response and evacuation efforts when needed.</p>
         <p>The Tahoe Basin is vulnerable to wildfires, heavy snow and winter storms, flooding, landslides, and other extreme weather events. Transportation disruptions during these events can affect residents, visitors, emergency responders, and the regional economy. The project will help identify where the transportation system is most vulnerable and what improvements are needed to increase resilience.</p>
-      </div>
-    </section>
-
-    <section class="band" id="goals">
-      <div class="wrap">
-        <h2 class="center">Project Goals and Objectives</h2>
-        <p class="kicker center goals-sub">Goals</p>
-        <ul class="goals">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Improve safety</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10 4 5 9 5 15c0 2 .7 3.6 1.6 5C14 20 20 14 20 4z"/><path d="M4 21c3-4 6-7 10-10"/></svg>Reduce greenhouse gas emissions</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.5-3.5"/><path d="M20 16H5l3.5 3.5"/></svg>Enhance mobility</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M6 20v-6"/><path d="M11 20V9"/><path d="M16 20v-9"/><path d="M5 9l5-4 4 3 5-4"/></svg>Improve prosperity</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L5 21"/><path d="M16 3l3 18"/><path d="M12 4v3"/><path d="M12 11v3"/><path d="M12 18v2"/></svg>Preserve the sustainability of the existing transportation system</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7"/><path d="M7.2 8.2l3.6 7.4"/><path d="M16.8 8.2l-3.6 7.4"/></svg>Provide a dynamic, reliable, and efficient transportation system</li>
-        </ul>
       </div>
     </section>
 
@@ -387,10 +367,10 @@
         </div>
         <div>
           <div class="hazards">
-            <figure><img src="html/img/home/hazard-wildfire.jpg" alt="Fire engines staged along a smoky residential street" loading="lazy" /><figcaption><b>Wildfire</b><span>Photo: Sierra Sun</span></figcaption></figure>
-            <figure><img src="html/img/home/hazard-winter-storm.jpg" alt="A pickup on a plowed road between walls of snow" loading="lazy" /><figcaption><b>Winter storms</b><span>Photo: SF Gate</span></figcaption></figure>
-            <figure><img src="html/img/home/hazard-flooding.jpg" alt="Floodwater across a main street in a Tahoe town" loading="lazy" /><figcaption><b>Flooding</b><span>Photo: Lake Tahoe News</span></figcaption></figure>
-            <figure><img src="html/img/home/hazard-rockslide.jpg" alt="Crews and a loader clearing rockfall from a lakeside highway" loading="lazy" /><figcaption><b>Rockslides</b><span>Photo: SF Gate</span></figcaption></figure>
+            <figure><img src="html/img/home/hazard-wildfire.jpg" alt="Fire engines staged along a smoky residential street" loading="lazy" /><figcaption><b>Wildfire</b><span class="credit">Photo: Sierra Sun</span></figcaption></figure>
+            <figure><img src="html/img/home/hazard-winter-storm.jpg" alt="A pickup on a plowed road between walls of snow" loading="lazy" /><figcaption><b>Winter storms</b><span class="credit">Photo: SF Gate</span></figcaption></figure>
+            <figure><img src="html/img/home/hazard-flooding.jpg" alt="Floodwater across a main street in a Tahoe town" loading="lazy" /><figcaption><b>Flooding</b><span class="credit">Photo: Lake Tahoe News</span></figcaption></figure>
+            <figure><img src="html/img/home/hazard-rockslide.jpg" alt="Crews and a loader clearing rockfall from a lakeside highway" loading="lazy" /><figcaption><b>Rockslides</b><span class="credit">Photo: SF Gate</span></figcaption></figure>
           </div>
           <p class="hazards-note">The Tahoe area is prone to wildfire, blizzards, floods, and rockslides.</p>
         </div>
@@ -493,6 +473,7 @@
 
     <section class="involved" id="involved">
       <img src="html/img/home/involved-community-event.jpg" alt="" loading="lazy" />
+      <span class="credit">Photo: TRPA</span>
       <div class="wrap">
         <div class="panel">
           <p class="kicker">Get involved</p>
@@ -518,14 +499,14 @@
         <div class="contact">
           <b>Contact</b>
           Kat McIntyre, Environmental Improvement Program Department Director<br />
-          <a href="mailto:KMcIntyre@trpa.gov">KMcIntyre@trpa.gov</a><br /><br />
           Tahoe Regional Planning Agency<br />
+          <a href="mailto:KMcIntyre@trpa.gov">KMcIntyre@trpa.gov</a><br />
           <a href="https://www.trpa.gov/contact/" target="_blank" rel="noopener">trpa.gov/contact</a>
         </div>
       </div>
     </section>
 
-    <div class="logos"><img src="html/img/home/partner-logos.png" alt="Tahoe Regional Planning Agency and Lake Tahoe Transportation and Sustainable Recreation" loading="lazy" /></div>
+    <div class="logos"><img src="html/trpa-logo.png" alt="Tahoe Regional Planning Agency" loading="lazy" /><img src="html/connecting-tahoe-logo.png" alt="Connecting Tahoe" loading="lazy" /></div>
   </main>
 
   <footer class="site">
