@@ -96,6 +96,7 @@
     ".gate-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;" +
     "border:1px solid rgba(180,203,232,.55);border-radius:999px;background:none;color:#B4CBE8;cursor:pointer;vertical-align:middle;flex:0 0 auto}" +
     ".gate-btn:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}" +
+    ".gate-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}" +
     ".gate-btn.open{color:#E87722;border-color:#E87722}" +
     ".gate-btn svg{width:14px;height:14px;display:block}" +
     // room for the longest label plus its pill on one line; (0,2,2) beats each page's own details.pages .menu
@@ -194,9 +195,13 @@
     document.body.appendChild(wrap);
     if (fromButton) {
       document.documentElement.classList.add("gate-locked");
-      wrap.querySelector("#gate-back").addEventListener("click", function (e) {
-        e.preventDefault(); wrap.remove(); document.documentElement.classList.remove("gate-locked");
-      });
+      // Cancel or Escape closes the card and puts focus back on the lock button
+      var close = function () {
+        wrap.remove(); document.documentElement.classList.remove("gate-locked");
+        var b = document.querySelector(".gate-btn"); if (b) b.focus();
+      };
+      wrap.querySelector("#gate-back").addEventListener("click", function (e) { e.preventDefault(); close(); });
+      wrap.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(); } });
     }
     var pw = wrap.querySelector("#gate-pw"), err = wrap.querySelector("#gate-err");
     setTimeout(function () { pw.focus(); }, 0);

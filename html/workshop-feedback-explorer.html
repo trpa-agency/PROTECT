@@ -38,6 +38,11 @@
     body{display:flex;flex-direction:column;height:100vh;height:100dvh;font-size:14px;line-height:1.45;}
     a{color:var(--trpa-blue);}
     :focus-visible{outline:2px solid var(--trpa-blue);outline-offset:2px;}
+    header.app-header :focus-visible,dialog.about .dh :focus-visible{outline-color:#fff;}   /* white ring on the navy bars */
+    details.pages .menu :focus-visible{outline-color:#0072CE;}   /* the Pages menu is white, inside the navy header */
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:var(--trpa-navy);padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    .skip:focus{left:.5rem;}
+    [role=main]:focus{outline:none;}
 
     /* Header: the suite's navy band, compact for an app page */
     header.app-header{flex:0 0 auto;background:var(--trpa-navy);color:#fff;z-index:20;}
@@ -103,7 +108,7 @@
     .field{display:flex;flex-direction:column;gap:.22rem;font-size:.72rem;font-weight:600;color:var(--gray-text);}
     .frow{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;}
     input.plain,select.plain{font-family:var(--font);font-size:.8rem;color:var(--trpa-navy);background:#fff;border:1.5px solid var(--gray-border);border-radius:6px;padding:.32rem .6rem;width:100%;min-height:32px;}
-    input:focus,select:focus{outline:none;border-color:var(--trpa-blue);}
+    input:focus,select:focus{border-color:var(--trpa-blue);}
 
     /* the selected note or area */
     .card{border:1.5px solid var(--trpa-blue);border-radius:8px;padding:.7rem .8rem;background:#f7fafd;display:flex;flex-direction:column;gap:.45rem;}
@@ -193,6 +198,7 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#appBody">Skip to content</a>
 
   <header class="app-header">
     <div class="header-content">
@@ -210,10 +216,10 @@
     </div>
   </header>
 
-  <div id="appBody">
+  <div id="appBody" role="main" tabindex="-1">
     <aside id="sidePanel" aria-label="Explorer panel">
       <div id="panelScroll">
-        <p class="lead">Every note, flooded area, and station answer sent at Workshop 1, after duplicate and test records were removed. Filter by hazard, concern, asset, or person; click a marker or a table row to read the note.</p>
+        <p class="lead">Every note, flooded area, and station answer sent at Workshop 1, after duplicate and test records were removed. Filter by hazard, concern, asset, or person; click a marker or a table row, or press Enter on a row, to read the note.</p>
 
         <div class="nodata" id="noData" hidden>
           <b>The feedback data did not load.</b>
@@ -264,10 +270,10 @@
       <div id="drawer">
         <div class="drawer-head">
           <div class="dtabs" id="dtabs">
-            <button data-v="notes" class="active">Notes</button>
-            <button data-v="assets">By asset</button>
-            <button data-v="stations">Station answers</button>
-            <button data-v="areas">Flooded areas</button>
+            <button data-v="notes" class="active" aria-pressed="true">Notes</button>
+            <button data-v="assets" aria-pressed="false">By asset</button>
+            <button data-v="stations" aria-pressed="false">Station answers</button>
+            <button data-v="areas" aria-pressed="false">Flooded areas</button>
           </div>
           <span class="d-count" id="dCount"></span>
           <span class="spacer"></span>
@@ -431,8 +437,9 @@
           <p class="issue${n.issue ? "" : " blank"}" style="--cc:${CCOL[cc]}">${n.issue ? esc(n.issue) : "No description given."}</p>
           <div class="meta"><span>From <b>${esc(n.name || "no name")}</b></span>${n.noted ? `<span>Noted ${apWhen(n.noted)}</span>` : ""}${s ? `<span>Sent ${apTime(s.sent)}</span>` : ""}</div>
           ${same.length ? `<h2 class="sec-title" style="margin-top:.2rem">Other notes on this ${n.type === "pin" ? "place" : "asset"} <span class="sec-count">${same.length}</span></h2>
-          <ul class="others">${same.map(o => `<li data-id="${o.id}"><span class="cbadge c${cOf(o)}">${cOf(o) || "–"}</span><span>${esc(o.issue || "No description")}<small>${esc(o.name || "no name")}</small></span></li>`).join("")}</ul>` : ""}`;
-        c.querySelectorAll(".others li").forEach(li => li.onclick = () => selectNote(D.notes.find(o => o.id === +li.dataset.id), true));
+          <ul class="others">${same.map(o => `<li data-id="${o.id}" role="button" tabindex="0"><span class="cbadge c${cOf(o)}">${cOf(o) || "–"}</span><span>${esc(o.issue || "No description")}<small>${esc(o.name || "no name")}</small></span></li>`).join("")}</ul>` : ""}`;
+        c.querySelectorAll(".others li").forEach(li => { li.onclick = () => selectNote(D.notes.find(o => o.id === +li.dataset.id), true);
+          li.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.onclick(); } }; });
       }
       c.querySelector(".card-x").onclick = () => { sel = null; renderCard(); drawHighlight(); if (gridApi) gridApi.deselectAll(); };
     }
@@ -523,20 +530,22 @@
       if (t === "stations") return stationsShown().map(s => ({ _sid: s.id, who: s.name || "", station: s.label || s.station, expected: s.expected || "", tool: s.tool || "" }));
       return areasShown().map(a => ({ _aid: a.id, who: a.name || "", reporter: a.reporter || "", when: a.when || "", notes: a.notes || "", acres: a.acres }));
     }
+    function pickRow(d) {
+      if (!d) return;
+      if (d._aid != null) selectArea(D.areas.find(a => a.id === d._aid), true);
+      else if (d._id != null) selectNote(D.notes.find(n => n.id === d._id), true);
+    }
     function renderGrid() {
       const rows = rowsFor(tab), label = { notes: "notes", assets: "assets and places", stations: "station answers", areas: "flooded areas" }[tab];
       $("dCount").textContent = `${rows.length} ${rows.length === 1 ? label.replace(/s$/, "").replace(/ and place$/, "") : label}`;
       if (!gridApi) {
         gridApi = agGrid.createGrid($("grid"), {
-          columnDefs: COLS[tab], rowData: rows, rowSelection: "single", animateRows: false, suppressCellFocus: true,
+          columnDefs: COLS[tab], rowData: rows, rowSelection: "single", animateRows: false,   // cells take focus so the rows work from the keyboard
           defaultColDef: { sortable: true, resizable: true, filter: true },
           overlayNoRowsTemplate: '<span style="color:#5a6577">Nothing matches the filters.</span>',
           getRowId: (p) => String(p.data._id ?? p.data._aid ?? p.data._sid),
-          onRowClicked: (e) => {
-            const d = e.data;
-            if (d._aid != null) selectArea(D.areas.find(a => a.id === d._aid), true);
-            else if (d._id != null) selectNote(D.notes.find(n => n.id === d._id), true);
-          }
+          onRowClicked: (e) => pickRow(e.data),
+          onCellKeyDown: (e) => { if (e.event && e.event.key === "Enter") pickRow(e.data); }   // Enter on a row does what a click does
         });
       } else {
         gridApi.setGridOption("columnDefs", COLS[tab]);
@@ -555,7 +564,7 @@
       if (node) { node.setSelected(true); gridApi.ensureNodeVisible(node); }
     }
     $("dtabs").querySelectorAll("button").forEach(b => b.onclick = () => {
-      tab = b.dataset.v; $("dtabs").querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+      tab = b.dataset.v; $("dtabs").querySelectorAll("button").forEach(x => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); });
       if (document.body.classList.contains("drawer-collapsed")) setDrawer(true); else renderGrid();
     });
     $("exportBtn").onclick = () => { if (gridApi) gridApi.exportDataAsCsv({ fileName: `PROTECT_feedback_${tab}.csv`, columnKeys: COLS[tab].map(c => c.field) }); };

@@ -65,6 +65,13 @@
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--trpa-navy);background:var(--page-bg);line-height:1.55;}
+    /* keyboard focus: one visible ring everywhere, white on the navy bars */
+    :focus-visible{outline:2px solid var(--trpa-blue);outline-offset:2px;}
+    header.app-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
+    details.pages .menu :focus-visible{outline-color:#0072CE;}   /* the Pages menu is white, inside the navy header */
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:var(--trpa-navy);padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    .skip:focus{left:.5rem;}
+    main:focus,[role=main]:focus{outline:none;}
     header.app-header{background:var(--trpa-navy);color:#fff;}
     .header-content{max-width:1800px;margin:0 auto;width:100%;padding:.85rem 1.6rem .9rem;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;}
     .header-logo{flex-shrink:0;display:inline-block;line-height:0;}
@@ -97,14 +104,14 @@
     .layer-panel{width:310px;flex-shrink:0;background:#fff;padding:.9rem 1rem;overflow-y:auto;height:680px;border-right:1px solid var(--gray-border);}
     .layer-panel h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gray-text);margin:.2rem 0 .6rem;display:flex;align-items:center;justify-content:space-between;}
     .layer-panel .lyr{display:flex;align-items:center;gap:.5rem;margin-bottom:.7rem;font-size:.82rem;}
+    .layer-panel .lyr label{display:flex;align-items:center;gap:.5rem;min-width:0;cursor:pointer;}   /* the tip button sits beside the label, not in it */
     .layer-panel .grp{margin-top:1rem;border-top:1px solid #eef0f3;padding-top:.7rem;}
     .layer-panel .note{font-size:.74rem;color:var(--gray-text);margin:.3rem 0 .6rem;}
     .lg-row{display:flex;align-items:center;gap:.45rem;font-size:.74rem;color:var(--trpa-navy);margin-top:.35rem;}
     .lg-line{flex:0 0 22px;height:4px;border-radius:2px;display:inline-block;box-shadow:0 0 0 1px rgba(4,35,51,.18);}
-    .sw{appearance:none;-webkit-appearance:none;width:30px;height:16px;border-radius:999px;background:#c9d1da;position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;outline:none;}
+    .sw{appearance:none;-webkit-appearance:none;width:30px;height:16px;border-radius:999px;background:#76808c;position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;}
     .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.25);}
     .sw:checked{background:var(--trpa-blue);} .sw:checked::after{left:16px;}
-    .sw:focus-visible{box-shadow:0 0 0 2px var(--trpa-ice);}
     .btn{font:600 .8rem 'Open Sans',sans-serif;color:var(--trpa-blue);background:#fff;border:1px solid var(--trpa-blue);border-radius:6px;padding:.4rem .8rem;cursor:pointer;}
     .btn:hover{background:var(--trpa-blue);color:#fff;}
     .btn.sm{font-size:.7rem;padding:.15rem .5rem;text-transform:none;letter-spacing:0;}
@@ -156,8 +163,10 @@
     footer.app-footer code{background:#eef1f5;padding:1px 5px;border-radius:3px;}
     .i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;
        background:var(--trpa-ice);color:var(--trpa-navy);font-size:.6rem;font-weight:700;font-style:normal;
-       cursor:help;position:relative;flex-shrink:0;vertical-align:1px;margin-left:.3rem;}
-    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;outline:none;}
+       cursor:help;position:relative;flex-shrink:0;vertical-align:1px;margin-left:.3rem;border:0;padding:0;font-family:inherit;line-height:1;}
+    .i::before{content:"";position:absolute;inset:-5px;}   /* a 24 px target around the 14 px dot */
+    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;}
+    .i.tip-off::after{display:none!important;}   /* Escape hides an open tip */
     .i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
       background:var(--trpa-navy);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
       font-style:normal;line-height:1.45;width:max-content;max-width:min(300px,calc(100vw - 2rem));text-align:left;white-space:normal;text-transform:none;letter-spacing:0;
@@ -179,7 +188,7 @@
     .fs-head{display:none;}
     .fs-adopt{display:none;}
     .fs-on .fs-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;margin:0 -.9rem .7rem;padding:.45rem .6rem .45rem .9rem;background:#003B71;color:#fff;font:600 .82rem 'Open Sans',sans-serif;letter-spacing:.03em;}
-    .fs-head button{border:0;background:transparent;color:#fff;font-size:1.05rem;line-height:1;cursor:pointer;padding:0 .3rem;}
+    .fs-head button{border:0;background:transparent;color:#fff;font-size:1.05rem;line-height:1;cursor:pointer;padding:0 .3rem;min-width:24px;min-height:24px;}
     .fs-on .fs-panel.fs-min{padding-bottom:0!important;overflow:hidden!important;}
     .fs-on .fs-panel.fs-min .fs-head{margin-bottom:0;}
     .fs-on .fs-panel.fs-min > :not(.fs-head){display:none!important;}
@@ -216,6 +225,7 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="app-header">
     <div class="header-content">
@@ -232,8 +242,8 @@
     </div>
   </header>
 
-  <main>
-    <div class="banner" id="banner">Draft for review. Scores use the default weights unless a slider is moved under Test other weights.<i class="i" tabindex="0" data-tip="Each input is converted to a z-score across every street segment, then combined. With the default weights the page reproduces criticality_score on the clean street layer (Streets_Network_Tahoe_Clean). Scores are relative to the basin: a higher score means the segment matters more than most others.">i</i></div>
+  <main id="main" tabindex="-1">
+    <div class="banner" id="banner">Draft for review. Scores use the default weights unless a slider is moved under Test other weights.<button type="button" class="i" data-tip="Each input is converted to a z-score across every street segment, then combined. With the default weights the page reproduces criticality_score on the clean street layer (Streets_Network_Tahoe_Clean). Scores are relative to the basin: a higher score means the segment matters more than most others." aria-label="More information" aria-describedby="tip-s1">i</button><span id="tip-s1" hidden>Each input is converted to a z-score across every street segment, then combined. With the default weights the page reproduces criticality_score on the clean street layer (Streets_Network_Tahoe_Clean). Scores are relative to the basin: a higher score means the segment matters more than most others.</span></div>
     <p class="lead">Which street segments matter most to the basin's transportation system: how much traffic they carry, how far drivers would have to detour if they closed, how many residents depend on them to reach exits, emergency services, schools and food, and the needs of the neighborhoods around them.</p>
     <div class="empty" id="empty" style="display:none"></div>
 
@@ -253,7 +263,7 @@
         </details>
         <div class="grp"><h3>Streets, colored by</h3>
           <div class="cb" id="color-by"></div>
-          <label class="lyr"><input type="checkbox" class="sw" id="cut-q" /> Use criticality quarters<i class="i" tabindex="0" data-tip="Off: overall criticality breaks at the 25th, 50th, and 90th percentiles, so the top class is the most critical tenth. On: it breaks at the 25th, 50th, and 75th, the quarters on the Vulnerability Assessment page. The map, charts, table, and key numbers follow.">i</i></label>
+          <div class="lyr"><label><input type="checkbox" class="sw" id="cut-q" /> Use criticality quarters</label><button type="button" class="i" data-tip="Off: overall criticality breaks at the 25th, 50th, and 90th percentiles, so the top class is the most critical tenth. On: it breaks at the 25th, 50th, and 75th, the quarters on the Vulnerability Assessment page. The map, charts, table, and key numbers follow." aria-label="More information" aria-describedby="tip-s2">i</button><span id="tip-s2" hidden>Off: overall criticality breaks at the 25th, 50th, and 90th percentiles, so the top class is the most critical tenth. On: it breaks at the 25th, 50th, and 75th, the quarters on the Vulnerability Assessment page. The map, charts, table, and key numbers follow.</span></div>
           <div id="legend"></div>
         </div>
         <div class="grp"><h3>Filter by hazard</h3>
@@ -265,8 +275,8 @@
           <p class="note" id="haz-note">Showing all segments.</p>
         </div>
         <div class="grp"><h3>Layers</h3>
-          <label class="lyr"><input type="checkbox" class="sw" id="tg-bound" checked /> TRPA boundary</label>
-          <label class="lyr"><input type="checkbox" class="sw" id="tg-hill" /> Terrain (hillshade)<i class="i" tabindex="0" data-tip="Esri World Hillshade under the street segments.">i</i></label>
+          <div class="lyr"><label><input type="checkbox" class="sw" id="tg-bound" checked /> TRPA boundary</label></div>
+          <div class="lyr"><label><input type="checkbox" class="sw" id="tg-hill" /> Terrain (hillshade)</label><button type="button" class="i" data-tip="Esri World Hillshade under the street segments." aria-label="More information" aria-describedby="tip-s3">i</button><span id="tip-s3" hidden>Esri World Hillshade under the street segments.</span></div>
         </div>
       </div>
       <div id="map-view"></div>
@@ -292,7 +302,7 @@
         <li><b>Detour length:</b> the extra distance of the shortest detour when the segment is removed from the network (single link redundancy in RA2CE, on the corrected network), in 10 Jenks classes for the score. Streets with no alternative at all, mostly dead ends and driveways, take the lowest class. Minor roads that almost nobody uses (a detour of about 1.3 miles or more, the lowest traffic class, and fewer than 10 residents routed) also take the lowest class, since closing them adds distance for almost no one; these are mostly forest and seasonal roads, listed on the  page. The map's detour view shows the distance itself, in miles.</li>
         <li><b>Access to critical services:</b> residents of 2,201 hexagons routed by travel time to basin exits, law enforcement, medical facilities, emergency shelters, schools, and fresh food locations, averaged over 100 routing runs with small random variation in travel time so near-equal routes share the trips. The mean across the six destination types is grouped into 10 Jenks classes for the score. The map's access view shows the mean itself, in residents routed.</li>
         <li><b>Equity:</b> for each segment, the highest count among the census block groups it crosses of households below the poverty line, residents who speak English less than well, households with no vehicle, and residents with a disability; the four are weighted equally by default.</li>
-        <li><b>Combining:</b> each variable is converted to a z-score across all segments: its distance from the mean, in standard deviations.<i class="i" tabindex="0" data-tip="Min-max scaling (0 to 1) was considered and set aside. Z-score is the method, and with the default weights it reproduces the published criticality_score.">i</i> A sub-index is the weighted sum of its variables, and the score is the weighted sum of the sub-indices. Weights are rebalanced to total 1 as a slider moves. Invert flips a variable so that lower values score higher.</li>
+        <li><b>Combining:</b> each variable is converted to a z-score across all segments: its distance from the mean, in standard deviations.<button type="button" class="i" data-tip="Min-max scaling (0 to 1) was considered and set aside. Z-score is the method, and with the default weights it reproduces the published criticality_score." aria-label="More information" aria-describedby="tip-s4">i</button><span id="tip-s4" hidden>Min-max scaling (0 to 1) was considered and set aside. Z-score is the method, and with the default weights it reproduces the published criticality_score.</span> A sub-index is the weighted sum of its variables, and the score is the weighted sum of the sub-indices. Weights are rebalanced to total 1 as a slider moves. Invert flips a variable so that lower values score higher.</li>
         <li><b>Classes and colors:</b> each segment is ranked against every other under the current weights and cut at the 25th, 50th, and 90th percentiles: criticality class 0 (lowest) to 3 (the most critical tenth). The Use criticality quarters switch cuts at the 25th, 50th, and 75th instead, the same rule the Vulnerability Assessment page uses. When many segments share the same value they share a rank, so a class can hold more or fewer segments than its percentile range suggests. The traffic, detour length, and access views color the map by the input itself at fixed breaks (stated in each legend), because those inputs are class scores that sit at the lowest class on most segments, and rank quarters would collapse to two colors. Colors run dark (lowest) to bright (highest) on the Phosphor thermal ramp, drawn on a dark basemap so the most critical roads stand out. A hazard filter changes what is shown, never the scores or the classes.</li>
         <li><b>Hazards:</b> FEMA flood zones (100- and 500-year), areas with a higher probability of high-severity wildfire, and the USGS landslide susceptibility mean along the segment. Hazard exposure is kept separate from criticality; the Vulnerability Assessment page reads the two together.</li>
       </ul>
@@ -314,7 +324,25 @@
     const MI = 1609.344;
     const $ = id => document.getElementById(id);
     const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-    const tip = t => `<i class="i" tabindex="0" data-tip="${esc(t)}">i</i>`;
+    // a tip is a real button: "More information" is its name, the tip text its description (the hidden
+    // span), and the same text shows on hover or focus from data-tip. Keep it outside any <label>.
+    let tipN = 0;
+    const tip = t => { const id = "tip-" + (++tipN); return `<button type="button" class="i" data-tip="${esc(t).replace(/"/g, "&quot;")}" aria-label="More information" aria-describedby="${id}">i</button><span id="${id}" hidden>${esc(t)}</span>`; };
+    // Escape hides an open tip until the pointer or focus leaves it
+    document.addEventListener("keydown", e => { if (e.key !== "Escape") return;
+      document.querySelectorAll(".i:hover,.i:focus").forEach(el => { el.classList.add("tip-off");
+        const back = () => el.classList.remove("tip-off"); el.addEventListener("mouseleave", back, {once:true}); el.addEventListener("blur", back, {once:true}); }); });
+    // a chart reads to a screen reader as one image: its title, its sub line, and the bar values when
+    // there are few enough to say (up to four series of eight bars)
+    function chartAlt(x){
+      const div = $("ch-" + x), parts = [], num = v => typeof v === "number" ? (Math.round(v * 10) / 10).toLocaleString() : v;
+      (div.data || []).filter(t => t.type === "bar").slice(0, 4).forEach(t => { const h = t.orientation === "h", cats = h ? t.y : t.x, vals = h ? t.x : t.y;
+        if (!Array.isArray(cats) || !Array.isArray(vals) || !cats.length || cats.length > 8) return;
+        parts.push((t.name ? t.name + ": " : "") + cats.map((c, i) => c + " " + num(vals[i])).join(", ")); });
+      div.setAttribute("role", "img");
+      div.setAttribute("aria-label", [$("ch-" + x + "-title").textContent, $("ch-" + x + "-sub").textContent, parts.join("; ")]
+        .map(t => String(t || "").trim().replace(/\.$/, "")).filter(Boolean).join(". ") + ". The table below has the records.");
+    }
     const fmt = (n, d=0) => (n == null || isNaN(n) ? "-" : Number(n).toLocaleString(undefined,{maximumFractionDigits:d, minimumFractionDigits:d}));
 
     // ---------- the score: four sub-indices of weighted, normalized variables ----------
@@ -478,6 +506,7 @@
         hovertemplate:"%{y:.1f} percent of miles<extra>" + labs[k] + "</extra>"}));
       Plotly.react("ch-b", traces, Object.assign({}, LAYOUT, {barmode:"stack", margin:{l:45,r:10,t:10,b:70}, showlegend:false,
         yaxis:{title:"percent of miles", gridcolor:"#eef0f3", range:[0,100]}, xaxis:{tickangle:-25}}), {displayModeBar:false, responsive:true});
+      chartAlt("a"); chartAlt("b");
     }
 
     // ---------- table ----------
@@ -551,9 +580,9 @@
           if (s.vars.length > 1) { $("vw-" + v.field).value = state.vars[s.key][v.field]; $("vwv-" + v.field).textContent = state.vars[s.key][v.field].toFixed(2); } }); });
     }
     function buttons(id, opts, key){
-      $(id).innerHTML = opts.map(o => `<button type="button" data-v="${o.v}"${o.v === state[key] ? ' class="on"' : ""}>${esc(o.label)}</button>`).join("");
+      $(id).innerHTML = opts.map(o => `<button type="button" data-v="${o.v}" aria-pressed="${o.v === state[key]}"${o.v === state[key] ? ' class="on"' : ""}>${esc(o.label)}</button>`).join("");
       $(id).querySelectorAll("button").forEach(b => b.addEventListener("click", () => { state[key] = b.dataset.v;
-        $(id).querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); schedule(); }));
+        $(id).querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); schedule(); }));
     }
 
     // ---------- map ----------
