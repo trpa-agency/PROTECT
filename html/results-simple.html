@@ -105,6 +105,7 @@
     .layer-panel{width:290px;flex-shrink:0;background:#fff;padding:.9rem 1rem;overflow-y:auto;height:640px;border-right:1px solid var(--gray-border);}
     .layer-panel h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gray-text);margin:.2rem 0 .6rem;}
     .layer-panel .lyr{display:flex;align-items:center;gap:.5rem;margin-bottom:.7rem;font-size:.82rem;}
+    .layer-panel .lyr label{display:flex;align-items:center;gap:.5rem;min-width:0;cursor:pointer;}
     .layer-panel .grp{margin-top:1rem;border-top:1px solid #eef0f3;padding-top:.7rem;}
     .layer-panel .note{font-size:.74rem;color:var(--gray-text);margin:.2rem 0 .6rem;}
     .lg-row{display:flex;align-items:center;gap:.45rem;font-size:.74rem;color:var(--trpa-navy);margin-top:.35rem;}
@@ -113,10 +114,9 @@
     .lg-sq{flex:0 0 12px;height:12px;border:1px solid #fff;box-shadow:0 0 0 1px #9aa5b1;display:inline-block;}
     .lg-sw{flex:0 0 18px;height:11px;border-radius:2px;display:inline-block;}
     .sub-lg{margin-left:1.9rem}
-    .sw{appearance:none;-webkit-appearance:none;width:30px;height:16px;border-radius:999px;background:#c9d1da;position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;outline:none;}
+    .sw{appearance:none;-webkit-appearance:none;width:30px;height:16px;border-radius:999px;background:#76808c;position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;}
     .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.25);}
     .sw:checked{background:var(--trpa-blue);} .sw:checked::after{left:16px;}
-    .sw:focus-visible{box-shadow:0 0 0 2px var(--trpa-ice);}
     .btn{font:600 .8rem 'Open Sans',sans-serif;color:var(--trpa-blue);background:#fff;border:1px solid var(--trpa-blue);border-radius:6px;padding:.4rem .8rem;cursor:pointer;}
     .btn:hover{background:var(--trpa-blue);color:#fff;}
     details.block{background:#fff;border:1px solid var(--gray-border);border-radius:8px;padding:.5rem .9rem;margin-top:1.2rem;}
@@ -147,7 +147,7 @@
     .i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;
        background:var(--trpa-ice);color:var(--trpa-navy);font-size:.6rem;font-weight:700;font-style:normal;
        cursor:help;position:relative;flex-shrink:0;vertical-align:1px;margin-left:.3rem;}
-    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;outline:none;}
+    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;}
     .i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
       background:var(--trpa-navy);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
       font-style:normal;line-height:1.45;width:max-content;max-width:min(300px,calc(100vw - 2rem));text-align:left;white-space:normal;
@@ -173,9 +173,40 @@
     .fs-on .fs-panel.fs-min{padding-bottom:0!important;overflow:hidden!important;}
     .fs-on .fs-panel.fs-min .fs-head{margin-bottom:0;}
     .fs-on .fs-panel.fs-min > :not(.fs-head){display:none!important;}
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
+    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
+    .app-header :focus-visible,.dashboard-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
+    details.pages .menu :focus-visible{outline-color:#0072CE;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    .skip:focus{left:.5rem;}
+    main:focus,[role=main]:focus{outline:none;}
+    /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
+    button.i{border:0;padding:0;font-family:inherit;line-height:1;}
+    button.i::before{content:"";position:absolute;inset:-5px;}
+    .i.tip-off::after{display:none!important;}
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <script>
+    // text alternative for every Plotly chart: one image named by its heading, traces, and values
+    (function () { if (!window.Plotly) return;
+      const num = v => +(+v).toFixed(1);
+      const alt = gd => { if (!gd || !gd.data) return;
+        const box = gd.closest(".chart-container,.chart"), h = box && box.querySelector("h3"), sub = box && box.querySelector(".chart-sub,.sub");
+        const lt = gd.layout && gd.layout.title && (gd.layout.title.text || gd.layout.title);
+        const title = (h && h.textContent.trim()) || (typeof lt === "string" ? lt : "") || "Chart";
+        const parts = gd.data.slice(0, 6).map(t => { const y = [].filter.call(t.y || t.x || [], v => typeof v === "number" && isFinite(v));
+          if (!y.length) return t.name || "";
+          const body = y.length <= 8 ? y.map(num).join(", ") : num(Math.min.apply(null, y)) + " to " + num(Math.max.apply(null, y)) + " across " + y.length + " points";
+          return (t.name ? t.name + ": " : "") + body; }).filter(Boolean);
+        gd.setAttribute("role", "img");
+        gd.setAttribute("aria-label", (title + ". " + (sub ? sub.textContent.replace(/\s*i\s*$/, "").trim().slice(0, 220) + " " : "") + parts.join("; ")).trim().slice(0, 700)); };
+      ["newPlot", "react"].forEach(fn => { const orig = Plotly[fn];
+        Plotly[fn] = function (div) { const p = orig.apply(this, arguments), gd = typeof div === "string" ? document.getElementById(div) : div;
+          Promise.resolve(p).then(() => alt(gd)).catch(() => {}); return p; }; });
+    })();
+  </script>
 
   <header class="app-header">
     <div class="header-content">
@@ -207,7 +238,7 @@
     <a href="#avalanche" data-mode="avalanche">Avalanche</a>
   </div></nav>
 
-  <main>
+  <main id="main" tabindex="-1">
     <div class="banner" id="banner"></div>
     <p class="lead" id="lead"></p>
     <div class="empty" id="empty" style="display:none"></div>
@@ -273,7 +304,8 @@
     const MI = 1609.344;
     const $ = id => document.getElementById(id);
     const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-    const tip = t => `<i class="i" tabindex="0" data-tip="${esc(t)}">i</i>`;
+    let tipN = 0;
+    const tip = t => { const id = "tip-" + (++tipN); return `<button type="button" class="i" data-tip="${esc(t).replace(/"/g, "&quot;")}" aria-label="More information" aria-describedby="${id}">i</button><span id="${id}" hidden>${esc(t)}</span>`; };
     const vClassOf = v => (v == null || isNaN(v)) ? null : v < 1 ? "Low" : v < 2 ? "Medium" : "High";
     const VC_COL = {Low:COL.ice, Medium:COL.orange, High:COL.brick};
     const RAMP = [COL.gray, COL.ice, COL.sand, COL.orange, COL.brick];
@@ -889,8 +921,8 @@
       if (cb.length) { applyColor(cb[0]); $("color-by").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { $("color-by").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); const o = cb.find(x => x.value === b.dataset.v); if (o) applyColor(o); })); }
       // layer toggles
       const sw = (id, on) => `<input type="checkbox" class="sw" id="${id}"${on ? " checked" : ""} />`;
-      $("panel-layers").innerHTML = defs.map(d => `<label class="lyr">${sw("tg-" + d.id, d.checked)} ${esc(d.label)}${d.tip ? tip(d.tip) : ""}</label>${d.legend ? `<div class="lg-row sub-lg">${d.legend}</div>` : ""}`).join("")
-        + `<label class="lyr">${sw("tg-bound", true)} TRPA boundary</label><label class="lyr">${sw("tg-hill", false)} Terrain (hillshade)${tip("Esri World Hillshade under the data layers.")}</label>`;
+      $("panel-layers").innerHTML = defs.map(d => `<div class="lyr"><label>${sw("tg-" + d.id, d.checked)} ${esc(d.label)}</label>${d.tip ? tip(d.tip) : ""}</div>${d.legend ? `<div class="lg-row sub-lg">${d.legend}</div>` : ""}`).join("")
+        + `<div class="lyr"><label>${sw("tg-bound", true)} TRPA boundary</label></div><div class="lyr"><label>${sw("tg-hill", false)} Terrain (hillshade)</label>${tip("Esri World Hillshade under the data layers.")}</div>`;
       defs.forEach(d => $("tg-" + d.id).addEventListener("change", e => { ctx.L[d.id].visible = e.target.checked; }));
       $("tg-bound").addEventListener("change", e => { BASE_LAYERS.bound.visible = e.target.checked; });
       $("tg-hill").addEventListener("change", e => { BASE_LAYERS.hill.visible = e.target.checked; });
@@ -902,7 +934,7 @@
       // filters
       const fl = mode.filters || [];
       $("panel-filter-wrap").style.display = fl.length ? "" : "none";
-      $("panel-filter").innerHTML = fl.map(f => `<label class="lyr">${sw("fl-" + f.id, false)} ${esc(f.label)}${f.tip ? tip(f.tip) : ""}</label>`).join("");
+      $("panel-filter").innerHTML = fl.map(f => `<div class="lyr"><label>${sw("fl-" + f.id, false)} ${esc(f.label)}</label>${f.tip ? tip(f.tip) : ""}</div>`).join("");
       fl.forEach(f => $("fl-" + f.id).addEventListener("change", e => { f.apply(e.target.checked, ctx.L); if (mode.table.filterRows && gridApi) mode.table.rows().then(rows => gridApi.setGridOption("rowData", mode.table.filterRows(rows, e.target.checked))); }));
 
       // charts and table (each guarded: a missing file leaves its block empty)
@@ -916,6 +948,12 @@
       }
     }
   })();
+  </script>
+  <script>
+    // Escape hides an open tip until the pointer or focus leaves it
+    document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return;
+      document.querySelectorAll(".i:hover,.i:focus").forEach(function (el) { el.classList.add("tip-off");
+        var back = function () { el.classList.remove("tip-off"); }; el.addEventListener("mouseleave", back, {once:true}); el.addEventListener("blur", back, {once:true}); }); });
   </script>
 </body>
 </html>

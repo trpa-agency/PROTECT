@@ -70,7 +70,7 @@
 
     .toolbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.5rem 0 .7rem;}
     .toolbar input.qf{flex:1;min-width:220px;padding:.5rem .75rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.9rem;color:var(--trpa-navy);}
-    .toolbar input.qf:focus{outline:none;border-color:var(--trpa-blue);box-shadow:0 0 0 2px rgba(0,114,206,.18);}
+    .toolbar input.qf:focus{border-color:var(--trpa-blue);box-shadow:0 0 0 2px rgba(0,114,206,.18);}
     .toolbar button{background:var(--trpa-navy);color:#fff;border:none;border-radius:6px;padding:.5rem .9rem;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;}
     .toolbar button:hover{background:var(--trpa-blue);}
     .seg{display:inline-flex;border:1px solid var(--gray-border);border-radius:6px;overflow:hidden;background:#fff;}
@@ -117,6 +117,17 @@
       header .header-meta{flex-shrink:0;}
       main{padding-left:.9rem;padding-right:.9rem;}
     }
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
+    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
+    .app-header :focus-visible,.dashboard-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
+    details.pages .menu :focus-visible{outline-color:#0072CE;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    .skip:focus{left:.5rem;}
+    main:focus,[role=main]:focus{outline:none;}
+    /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
+    button.i{border:0;padding:0;font-family:inherit;line-height:1;}
+    button.i::before{content:"";position:absolute;inset:-5px;}
+    .i.tip-off::after{display:none!important;}
   </style>
   <style>
     /* Pages menu in the header (replaces the site nav row) */
@@ -136,6 +147,7 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="app-header">
     <div class="header-content">
@@ -153,7 +165,7 @@
   </header>
 
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="intro">
       <p class="lede">
         One dated list of what has to land before Workshop 1, paced to the consultant checkpoints; the reasoning behind each item is in the
@@ -308,7 +320,14 @@
 
     // ---------- TASK GRID ----------
     const statusColor = {"Done":"#4A6118", "Open":"#0072CE", "Past due":"#9C3E27"};
-    function colorCell(map){ return p => { const c = map[p.value]; return c ? {color:c, background:c+"14", fontWeight:"600"} : null; }; }
+    // text shade of a category color: darkened until it reads at 4.5:1 on its own 8 percent tint (WCAG AA)
+    const ink = (() => { const memo = {}, lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+      const lum = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]);
+      return hex => { if (memo[hex]) return memo[hex]; const m = /^#([0-9a-f]{6})$/i.exec(hex); if (!m) return hex;
+        const rgb = [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16)), bg = lum(rgb.map(v => v * .08 + 255 * .92)); let k = 1, c = rgb;
+        while (k > 0 && (bg + .05) / (lum(c) + .05) < 4.6) { k -= .02; c = rgb.map(v => v * k); }
+        return memo[hex] = "#" + c.map(v => Math.round(v).toString(16).padStart(2, "0")).join(""); }; })();
+    function colorCell(map){ return p => { const c = map[p.value]; return c ? {color:ink(c), background:c+"14", fontWeight:"600"} : null; }; }
     const cols = [
       {field:"dueLabel", headerName:"Due", width:95, pinned:"left", cellStyle:{fontWeight:"700"}, comparator:(a,b,na,nb)=> na.data.due < nb.data.due ? -1 : (na.data.due > nb.data.due ? 1 : 0)},
       {field:"week", headerName:"Week", width:120},

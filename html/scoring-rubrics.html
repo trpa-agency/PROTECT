@@ -82,7 +82,8 @@
     .score-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1.1rem;align-items:start;}
     @media (max-width:980px){.score-wrap{grid-template-columns:minmax(0,1fr);}}
     .pair-title{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin-bottom:.3rem;}
-    .pair-title h3{font-size:1.1rem;font-weight:700;}
+    .pair-title h2{font-size:1.1rem;font-weight:700;}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
     .pair-title .w{font-size:.8rem;color:var(--gray-text);}
     .pair-title .sec-ref{font-size:.74rem;color:var(--gray-text);}
     .comp-head{display:flex;align-items:center;gap:.6rem;margin:1rem 0 .5rem;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
@@ -95,12 +96,12 @@
     .ind .name{flex:1;min-width:200px;font-size:.86rem;font-weight:600;}
     .ind .wpill{font-size:.72rem;font-weight:700;color:var(--trpa-navy);background:#eaf3fb;border-radius:999px;padding:.1rem .55rem;white-space:nowrap;}
     .ind .tag{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:.1rem .5rem;white-space:nowrap;}
-    .tag.proposal{background:#E8772218;color:var(--trpa-orange);}
-    .tag.interp{background:#7B6A8A18;color:var(--trpa-purple);}
-    .tag.pending{background:#B47E0018;color:var(--trpa-earth);}
+    .tag.proposal{background:#E8772218;color:#A55418;}
+    .tag.interp{background:#7B6A8A18;color:#6F5F7D;}
+    .tag.pending{background:#B47E0018;color:#8C6200;}
     .tag.locked{background:#5a657718;color:var(--gray-text);}
     .tag.default{background:#B5A64C33;color:#6e6320;}
-    .tag.decision{background:#0072CE14;color:var(--trpa-blue);}
+    .tag.decision{background:#0072CE14;color:#0067BA;}
     .tag.resolved{background:#4A611818;color:var(--trpa-forest);}
     .scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.4rem;margin:.55rem 0 .35rem;}
     .sc{background:#fff;border:1px solid var(--gray-border);border-radius:6px;padding:.4rem .5rem;text-align:left;font-family:inherit;cursor:pointer;color:var(--trpa-navy);display:flex;flex-direction:column;gap:.15rem;min-height:3.2rem;}
@@ -160,7 +161,7 @@
     /* Tables */
     .toolbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.5rem 0 .7rem;justify-content:flex-end;}
     .toolbar input.qf{flex:1;min-width:240px;padding:.5rem .75rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.9rem;color:var(--trpa-navy);}
-    .toolbar input.qf:focus{outline:none;border-color:var(--trpa-blue);box-shadow:0 0 0 2px rgba(0,114,206,.18);}
+    .toolbar input.qf:focus{border-color:var(--trpa-blue);box-shadow:0 0 0 2px rgba(0,114,206,.18);}
     .toolbar button{background:var(--trpa-navy);color:#fff;border:none;border-radius:6px;padding:.5rem .9rem;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;}
     .toolbar button:hover{background:var(--trpa-blue);}
     .ag-theme-quartz{--ag-font-family:'Open Sans',system-ui,sans-serif;--ag-foreground-color:var(--trpa-navy);--ag-header-foreground-color:#fff;--ag-header-background-color:var(--trpa-navy);--ag-row-hover-color:#eaf3fb;--ag-border-color:#e6e9ee;--ag-font-size:12.5px;}
@@ -189,7 +190,7 @@
     .i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;
        background:var(--trpa-ice);color:var(--trpa-navy);font-size:.6rem;font-weight:700;font-style:normal;
        cursor:help;position:relative;flex-shrink:0;vertical-align:1px;margin-left:.3rem;}
-    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;outline:none;}
+    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;}
     .i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
       background:var(--trpa-navy);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
       font-style:normal;line-height:1.45;width:max-content;max-width:min(280px,calc(100vw - 2rem));text-align:left;white-space:normal;
@@ -224,6 +225,17 @@
       header .header-meta{flex-shrink:0;}
       main{padding-left:.9rem;padding-right:.9rem;}
     }
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
+    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
+    .app-header :focus-visible,.dashboard-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
+    details.pages .menu :focus-visible{outline-color:#0072CE;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    .skip:focus{left:.5rem;}
+    main:focus,[role=main]:focus{outline:none;}
+    /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
+    button.i{border:0;padding:0;font-family:inherit;line-height:1;}
+    button.i::before{content:"";position:absolute;inset:-5px;}
+    .i.tip-off::after{display:none!important;}
   </style>
   <style>
     /* Pages menu in the header (replaces the site nav row) */
@@ -243,6 +255,7 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="app-header">
     <div class="header-content">
@@ -260,21 +273,21 @@
   </header>
 
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="intro">
       <p class="lede">
         How each road, bridge, culvert, active transport route (walking and biking), and transit center is
         scored for flooding, landslide, wildfire, debris flow, and avalanche: a vulnerability score from 0 to 3
         that combines exposure (how much of the hazard reaches the asset) and sensitivity (how badly the asset
         would fare). Every indicator value and score follows the consultant's draft methodology (Aug. 20, 2026);
-        anything TRPA adds or changes is tagged as a proposal.<i class="i" tabindex="0" data-tip="Interactive version of the v0.10 scoring rubrics (Nov. 3, 2026) for the system-wide, indicator-based vulnerability assessment. Source of record is docs/SCORING_RUBRICS.md in the repo. Version 0.3 adopts the draft's half-point score scale, its class breaks, and its direction for span type, span length, and drainage area. TRPA is not acquiring a flood depth model, so flood exposure is scored from FEMA flood zones and stream crossings (decision 19). No pair is scored until its rubric is agreed.">i</i>
+        anything TRPA adds or changes is tagged as a proposal.<button type="button" class="i" data-tip="Interactive version of the v0.10 scoring rubrics (Nov. 3, 2026) for the system-wide, indicator-based vulnerability assessment. Source of record is docs/SCORING_RUBRICS.md in the repo. Version 0.3 adopts the draft's half-point score scale, its class breaks, and its direction for span type, span length, and drainage area. TRPA is not acquiring a flood depth model, so flood exposure is scored from FEMA flood zones and stream crossings (decision 19). No pair is scored until its rubric is agreed." aria-label="More information" aria-describedby="tip-s1">i</button><span id="tip-s1" hidden>Interactive version of the v0.10 scoring rubrics (Nov. 3, 2026) for the system-wide, indicator-based vulnerability assessment. Source of record is docs/SCORING_RUBRICS.md in the repo. Version 0.3 adopts the draft's half-point score scale, its class breaks, and its direction for span type, span length, and drainage area. TRPA is not acquiring a flood depth model, so flood exposure is scored from FEMA flood zones and stream crossings (decision 19). No pair is scored until its rubric is agreed.</span>
       </p>
     </section>
 
     <section class="kpi-row">
-      <div class="kpi-card"><div class="kpi-value">15</div><div class="kpi-label">Hazard-asset pairs with a rubric in v0.3: five hazards, five asset types<i class="i" tabindex="0" data-tip="Culverts and bridges under flooding, landslide, and debris flow; roads under all five hazards; active transport and transit centers under flooding and wildfire. All 15 pairs are covered on one scale, so every pair samples the same classed hazard surfaces.">i</i></div></div>
+      <div class="kpi-card"><div class="kpi-value">15</div><div class="kpi-label">Hazard-asset pairs with a rubric in v0.3: five hazards, five asset types<button type="button" class="i" data-tip="Culverts and bridges under flooding, landslide, and debris flow; roads under all five hazards; active transport and transit centers under flooding and wildfire. All 15 pairs are covered on one scale, so every pair samples the same classed hazard surfaces." aria-label="More information" aria-describedby="tip-s2">i</button><span id="tip-s2" hidden>Culverts and bridges under flooding, landslide, and debris flow; roads under all five hazards; active transport and transit centers under flooding and wildfire. All 15 pairs are covered on one scale, so every pair samples the same classed hazard surfaces.</span></div></div>
       <div class="kpi-card"><div class="kpi-value">0 to 3</div><div class="kpi-label">Score scale in half-point steps; indicator weights sum to 1.0 within each pair</div></div>
-      <div class="kpi-card"><div class="kpi-value">3</div><div class="kpi-label">Vulnerability classes: Low under 1.0, Medium 1.0 to under 2.0, High 2.0 and over (wildfire: under 1.5, 1.5 to 2.0, over 2.0; debris flow: under 1.5, 1.5 to under 2.0, 2.0 and over)<i class="i" tabindex="0" data-tip="TRPA proposal (decisions 9, 26, and 34). Class breaks are held in config.yaml so that one change carries to every page and map layout.">i</i></div></div>
+      <div class="kpi-card"><div class="kpi-value">3</div><div class="kpi-label">Vulnerability classes: Low under 1.0, Medium 1.0 to under 2.0, High 2.0 and over (wildfire: under 1.5, 1.5 to 2.0, over 2.0; debris flow: under 1.5, 1.5 to under 2.0, 2.0 and over)<button type="button" class="i" data-tip="TRPA proposal (decisions 9, 26, and 34). Class breaks are held in config.yaml so that one change carries to every page and map layout." aria-label="More information" aria-describedby="tip-s3">i</button><span id="tip-s3" hidden>TRPA proposal (decisions 9, 26, and 34). Class breaks are held in config.yaml so that one change carries to every page and map layout.</span></div></div>
       <div class="kpi-card"><div class="kpi-value" id="dec-n">33</div><div class="kpi-label" id="dec-sum">Numbered notes: 26 adopted, 3 open, 2 resolved by the draft's tables, 1 superseded, 1 withdrawn</div></div>
     </section>
 
@@ -292,18 +305,18 @@
           <p class="lead">This tab scores one asset at a time from its asset type, hazard, and indicator values;
             the vulnerability score, its exposure and sensitivity parts, and the class (Low, Medium, High) update
             with each change. Where an attribute is unknown, the indicator takes its default and the record is
-            flagged partial or default, as the tool will show it.<i class="i" tabindex="0" data-tip="The arithmetic is the same as the scoring scripts: vulnerability is the sum over indicators of weight times score. The exposure and sensitivity components are shown weight-normalized, each on the 0 to 3 scale, so they can be read on their own. Criticality is not multiplied in; the criticality class selector shows where the asset falls on the two-axis read.">i</i></p>
+            flagged partial or default, as the tool will show it.<button type="button" class="i" data-tip="The arithmetic is the same as the scoring scripts: vulnerability is the sum over indicators of weight times score. The exposure and sensitivity components are shown weight-normalized, each on the 0 to 3 scale, so they can be read on their own. Criticality is not multiplied in; the criticality class selector shows where the asset falls on the two-axis read." aria-label="More information" aria-describedby="tip-s4">i</button><span id="tip-s4" hidden>The arithmetic is the same as the scoring scripts: vulnerability is the sum over indicators of weight times score. The exposure and sensitivity components are shown weight-normalized, each on the 0 to 3 scale, so they can be read on their own. Criticality is not multiplied in; the criticality class selector shows where the asset falls on the two-axis read.</span></p>
 
           <div class="ctl-row">
             <div class="ctl"><div class="lbl">Asset type</div><div class="seg" id="asset-seg"></div></div>
             <div class="ctl"><div class="lbl">Hazard</div><div class="seg" id="hazard-seg"></div></div>
-            <div class="ctl" id="horizon-ctl"><div class="lbl">Horizon<i class="i" tabindex="0" data-tip="The Nov. 9 workshop uses the historical horizon only. 2050 and 2080 columns are added in December. Sensitivity does not vary by horizon, and the FEMA flood term has no horizon; the precipitation change indicator scores 0 under the historical horizon by definition.">i</i></div><div class="seg" id="horizon-seg"></div></div>
+            <div class="ctl" id="horizon-ctl"><div class="lbl">Horizon<button type="button" class="i" data-tip="The Nov. 9 workshop uses the historical horizon only. 2050 and 2080 columns are added in December. Sensitivity does not vary by horizon, and the FEMA flood term has no horizon; the precipitation change indicator scores 0 under the historical horizon by definition." aria-label="More information" aria-describedby="tip-s5">i</button><span id="tip-s5" hidden>The Nov. 9 workshop uses the historical horizon only. 2050 and 2080 columns are added in December. Sensitivity does not vary by horizon, and the FEMA flood term has no horizon; the precipitation change indicator scores 0 under the historical horizon by definition.</span></div><div class="seg" id="horizon-seg"></div></div>
           </div>
           <div class="opt-row" id="opt-row"></div>
 
           <div class="score-wrap">
             <div id="ind-mount"></div>
-            <aside class="result" id="result"></aside>
+            <div class="result" id="result" role="region" aria-label="Score for this asset" aria-live="polite"></div>
           </div>
 
           <h2 class="sec" style="margin-top:1.4rem;">Scoring record</h2>
@@ -425,7 +438,7 @@
           <h2 class="sec">Notes</h2>
           <p class="lead">The numbered notes collect the calls TRPA made and where they depart from the draft. Three (11 and 12
             on bridges, 29 on flood horizons) state a working position on a question still open; three are resolved by the
-            draft's own tables.<i class="i" tabindex="0" data-tip="TRPA decisions of Oct. 21, 2026: no condition or blockage term in FL-C (1); DF-C sensitivity is opening size and condition (7); debris-flow exposure is option 1 for the workshop (15); flood exposure is FEMA zones and stream crossings on every flood pair (19). Earlier defaults, confirmed Oct. 8: the road-crossing rule applied to El Dorado and Washoe pipes; maximum-pair aggregation; avalanche scored by dominant uphill slope with a record flag and the TRPA zone layer counting as a record source.">i</i></p>
+            draft's own tables.<button type="button" class="i" data-tip="TRPA decisions of Oct. 21, 2026: no condition or blockage term in FL-C (1); DF-C sensitivity is opening size and condition (7); debris-flow exposure is option 1 for the workshop (15); flood exposure is FEMA zones and stream crossings on every flood pair (19). Earlier defaults, confirmed Oct. 8: the road-crossing rule applied to El Dorado and Washoe pipes; maximum-pair aggregation; avalanche scored by dominant uphill slope with a record flag and the TRPA zone layer counting as a record source." aria-label="More information" aria-describedby="tip-s6">i</button><span id="tip-s6" hidden>TRPA decisions of Oct. 21, 2026: no condition or blockage term in FL-C (1); DF-C sensitivity is opening size and condition (7); debris-flow exposure is option 1 for the workshop (15); flood exposure is FEMA zones and stream crossings on every flood pair (19). Earlier defaults, confirmed Oct. 8: the road-crossing rule applied to El Dorado and Washoe pipes; maximum-pair aggregation; avalanche scored by dominant uphill slope with a record flag and the TRPA zone layer counting as a record source.</span></p>
           <div class="toolbar"><button data-tablecsv="dec-table" data-filename="PROTECT_Rubric_Decisions.csv">Export CSV</button></div>
           <table class="ref" id="dec-table">
             <thead><tr><th style="width:3rem;">No.</th><th style="width:9rem;">Section</th><th>Decision</th><th style="width:16rem;">TRPA default</th><th style="width:6.5rem;">Status</th></tr></thead>
@@ -814,7 +827,7 @@
       const eq = pair.wS > 0
         ? 'Vulnerability = (Exposure Score &times; '+pair.wE.toFixed(1)+') + (Sensitivity Score &times; '+pair.wS.toFixed(1)+')'
         : 'Vulnerability = (Exposure Score &times; 1.0)';
-      let html = '<div class="pair-title"><h3>'+esc(pair.id)+' &middot; '+esc(pair.hazard)+' &times; '+esc(pair.assetLabel.toLowerCase())+'</h3>'
+      let html = '<div class="pair-title"><h2>'+esc(pair.id)+' &middot; '+esc(pair.hazard)+' &times; '+esc(pair.assetLabel.toLowerCase())+'</h2>'
         + '<span class="w">'+eq+'</span><span class="sec-ref">'+esc(pair.section)+'</span></div>';
       ["E","S"].forEach(comp => {
         const list = inds.filter(i => i.comp===comp);
@@ -836,7 +849,7 @@
               + mx.rows.map((r,i)=>'<button type="button" data-v="'+i+'" class="'+(!rec.def && rec.r===i?'on':'')+'"'+(locked?' disabled':'')+'>'+esc(r)+'</button>').join("")+'</div></div>'
               + '<div class="ctl"><div class="lbl">Majority landcover</div><div class="seg mx-seg" data-k="'+esc(ind.k)+'" data-axis="c">'
               + mx.cols.map((c,i)=>'<button type="button" data-v="'+i+'" class="'+(!rec.def && rec.c===i?'on':'')+'"'+(locked?' disabled':'')+'>'+esc(c)+'</button>').join("")+'</div></div></div>';
-            html += '<table class="mx-grid"><thead><tr><th></th>'+mx.cols.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'
+            html += '<table class="mx-grid"><thead><tr><th><span class="sr">Row</span></th>'+mx.cols.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'
               + mx.rows.map((r,i)=>'<tr><th class="rh">'+esc(r)+'</th>'+mx.m[i].map((v,j)=>'<td class="'+(!rec.def && rec.r===i && rec.c===j?'hit':'')+'">'+fmtScore(v)+'</td>').join("")+'</tr>').join("")
               + '</tbody></table>';
           } else {
@@ -900,13 +913,13 @@
         + '<div class="bar-legend"><span><i style="background:'+COMP.E.c+'"></i>Exposure</span><span><i style="background:'+COMP.S.c+'"></i>Sensitivity</span></div>';
       html += bar;
       html += '<div class="src-row">Record: <b>E_source '+r.Esrc+'</b>, <b>S_source '+r.Ssrc+'</b>. Horizon: <b>'+(pair.noHorizon ? "current conditions" : HORIZONS.find(h=>h[0]===state.horizon)[1])+'</b>.</div>';
-      html += '<h3 style="margin-top:.9rem;">Criticality (component 1)<i class="i" tabindex="0" data-tip="Criticality is assessed separately as component 1 and is not a multiplier in the vulnerability score. C_class is 0 to 3 on the road segment; bridges and culverts inherit the road segment\'s class. The hotspot lists rank assets by vulnerability within the High criticality class first.">i</i></h3>';
+      html += '<h3 style="margin-top:.9rem;">Criticality (component 1)<button type="button" class="i" data-tip="Criticality is assessed separately as component 1 and is not a multiplier in the vulnerability score. C_class is 0 to 3 on the road segment; bridges and culverts inherit the road segment\'s class. The hotspot lists rank assets by vulnerability within the High criticality class first." aria-label="More information" aria-describedby="tip-s7">i</button><span id="tip-s7" hidden>Criticality is assessed separately as component 1 and is not a multiplier in the vulnerability score. C_class is 0 to 3 on the road segment; bridges and culverts inherit the road segment\'s class. The hotspot lists rank assets by vulnerability within the High criticality class first.</span></h3>';
       html += '<div class="ctl"><div class="lbl">Criticality class of the road segment</div><div class="seg" id="crit-seg"></div></div>';
       const mc = matrixCounts(pair), ok = mc && typeof mc === "object" && !mc.error;
       const cols = [0,1,2,3].concat(ok && ["High","Medium","Low"].some(vb => mc[vb+"|none"]) ? ["none"] : []);
       const cell = (vb, c) => { if(!ok) return mc === "loading" ? "&hellip;" : "-"; const n = mc[vb+"|"+c] || 0;
         return n.toLocaleString() + '<div class="mx-pct">' + (mc.n ? (n / mc.n * 100).toFixed(1) : "0.0") + '%</div>'; };
-      html += '<table class="matrix"><thead><tr><th></th>' + cols.map(c => '<th>' + (c === "none" ? "No class" : "C " + c) + '</th>').join("") + '</tr></thead><tbody>';
+      html += '<table class="matrix"><thead><tr><th><span class="sr">Vulnerability class</span></th>' + cols.map(c => '<th>' + (c === "none" ? "No class" : "C " + c) + '</th>').join("") + '</tr></thead><tbody>';
       ["High","Medium","Low"].forEach(vb => {
         html += '<tr><th class="rh">V '+vb+'</th>';
         cols.forEach(c => { const hit = b && b.name===vb && state.cclass===c; html += '<td class="'+(hit?'hit':'')+'"'+(hit?' title="The asset scored above"':'')+'>'+(hit?'&#9679; ':'')+cell(vb, c)+'</td>'; });
@@ -972,7 +985,14 @@
     rubRows.push({pair:"FL-R", hazard:"Flooding", asset:"Roads, active transport, transit centers", code:"E2 (draft)", comp:"Exposure", name:"100-yr flood depth from a flood depth model (transit centers on lower thresholds: 3 at over 8 ft)", option:"Not applicable", weight:"0.35", scoring:"3: over 20 ft; 2.5: over 12 to 20 ft; 2: over 6 to 12 ft; 1.5: over 3 to 6 ft; 1: over 2 to 3 ft; 0.5: over 0 to 2 ft; 0: none", def:"", mods:"", sampling:"Maximum along the asset", status:"not applicable: no flood depth model is being acquired (decision 19)"});
     const compColor = {Exposure:"#E87722", Sensitivity:"#B47E00"};
     const hazardColor = {Flooding:"#0072CE", Landslide:"#9C3E27", "Debris flow":"#8B5A3C", Avalanche:"#5BA4DD"};
-    function colorCell(map){ return p => { const c = map[p.value]; return c ? {color:c, background:c+"14", fontWeight:"600"} : null; }; }
+    // text shade of a category color: darkened until it reads at 4.5:1 on its own 8 percent tint (WCAG AA)
+    const ink = (() => { const memo = {}, lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+      const lum = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]);
+      return hex => { if (memo[hex]) return memo[hex]; const m = /^#([0-9a-f]{6})$/i.exec(hex); if (!m) return hex;
+        const rgb = [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16)), bg = lum(rgb.map(v => v * .08 + 255 * .92)); let k = 1, c = rgb;
+        while (k > 0 && (bg + .05) / (lum(c) + .05) < 4.6) { k -= .02; c = rgb.map(v => v * k); }
+        return memo[hex] = "#" + c.map(v => Math.round(v).toString(16).padStart(2, "0")).join(""); }; })();
+    function colorCell(map){ return p => { const c = map[p.value]; return c ? {color:ink(c), background:c+"14", fontWeight:"600"} : null; }; }
     const rubCols = [
       {field:"pair", headerName:"Pair", width:80, pinned:"left", cellStyle:{fontWeight:"700"}},
       {field:"hazard", headerName:"Hazard", width:110, cellStyle:colorCell(hazardColor)},
@@ -1062,6 +1082,12 @@
     (function(){ const p = document.getElementById("pages"); if (!p) return;
       document.addEventListener("click", e => { if (p.open && !p.contains(e.target)) p.open = false; });
       document.addEventListener("keydown", e => { if (e.key === "Escape") p.open = false; }); })();
+  </script>
+  <script>
+    // Escape hides an open tip until the pointer or focus leaves it
+    document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return;
+      document.querySelectorAll(".i:hover,.i:focus").forEach(function (el) { el.classList.add("tip-off");
+        var back = function () { el.classList.remove("tip-off"); }; el.addEventListener("mouseleave", back, {once:true}); el.addEventListener("blur", back, {once:true}); }); });
   </script>
 </body>
 </html>
