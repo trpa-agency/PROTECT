@@ -18,6 +18,8 @@
     :root {
       --trpa-blue:#0072CE; --trpa-navy:#003B71; --trpa-earth:#B47E00; --trpa-forest:#4A6118;
       --trpa-brick:#9C3E27; --trpa-olive:#B5A64C; --trpa-orange:#E87722; --trpa-purple:#7B6A8A;
+      /* text shades of the brand colors: 4.5:1 or better on white and on their own tints */
+      --ink-orange:#A55418; --ink-blue:#0067BA; --ink-purple:#6F5F7D;
       --trpa-ice:#B4CBE8; --gray-text:#5a6577; --gray-border:#DDDDDD; --page-bg:#f4f6f9; --white:#fff;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -87,7 +89,7 @@
     .panel p{font-size:.9rem;margin:.4rem 0;max-width:72rem;}
     /* Next-milestone banner */
     .banner{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;background:var(--white);border:1px solid var(--gray-border);border-left:5px solid var(--trpa-orange);border-radius:8px;padding:.8rem 1.2rem;margin:.2rem 0 1rem;}
-    .banner .when{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--trpa-orange);}
+    .banner .when{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-orange);}
     .banner .what{font-size:1rem;font-weight:700;}
     .banner .checks{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.78rem;color:var(--gray-text);margin-left:auto;}
     .banner .checks span b{color:var(--trpa-navy);}
@@ -99,7 +101,7 @@
     .milestone.next::before{background:var(--trpa-orange);}
     .milestone .when{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gray-text);}
     .milestone.done .when{color:var(--trpa-forest);}
-    .milestone.next .when{color:var(--trpa-orange);}
+    .milestone.next .when{color:var(--ink-orange);}
     .milestone .what{font-size:.85rem;font-weight:600;}
     .milestone .detail{font-size:.78rem;color:var(--gray-text);}
     /* Status table */
@@ -112,16 +114,16 @@
     table.ref tr:nth-child(even) td{background:#f8fafc;}
     .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.1rem .55rem;border-radius:999px;white-space:nowrap;}
     .tag.live{background:#4A611814;color:var(--trpa-forest);}
-    .tag.progress{background:#0072CE14;color:var(--trpa-blue);}
-    .tag.scoped{background:#E8772214;color:var(--trpa-orange);}
-    .tag.open{background:#7B6A8A14;color:var(--trpa-purple);}
+    .tag.progress{background:#0072CE14;color:var(--ink-blue);}
+    .tag.scoped{background:#E8772214;color:var(--ink-orange);}
+    .tag.open{background:#7B6A8A14;color:var(--ink-purple);}
     footer{max-width:1240px;margin:0 auto;padding:0 1.75rem 2rem;font-size:.78rem;color:var(--gray-text);}
     footer a{color:var(--trpa-blue);}
     /* Hover/focus info affordance: detail lives here instead of on the page */
     .i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;
        background:var(--trpa-ice);color:var(--trpa-navy);font-size:.6rem;font-weight:700;font-style:normal;
        cursor:help;position:relative;flex-shrink:0;vertical-align:1px;margin-left:.3rem;}
-    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;outline:none;}
+    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;}
     .i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
       background:var(--trpa-navy);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
       font-style:normal;line-height:1.45;width:max-content;max-width:min(260px,calc(100vw - 2rem));text-align:left;white-space:normal;
@@ -160,6 +162,17 @@
       header .header-meta{flex-shrink:0;}
       main{padding-left:.9rem;padding-right:.9rem;}
     }
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
+    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
+    .app-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
+    details.pages .menu :focus-visible{outline-color:#0072CE;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    .skip:focus{left:.5rem;}
+    main:focus,[role=main]:focus{outline:none;}
+    /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
+    button.i{border:0;padding:0;font-family:inherit;line-height:1;}
+    button.i::before{content:"";position:absolute;inset:-5px;}
+    .i.tip-off::after{display:none!important;}
   </style>
   <style>
     /* Pages menu in the header (replaces the site nav row) */
@@ -179,6 +192,7 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="app-header">
     <div class="header-content">
@@ -196,10 +210,10 @@
   </header>
 
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="intro summary-box">
       <p class="lede">
-        Working pages for each part of Connecting Tahoe, grouped the way the grant scope is.<i class="i" tabindex="0" data-tip="PROTECT is the FHWA Promoting Resilient Operations for Transformative, Efficient, and Cost-saving Transportation grant. The draft revised scope has four parts: stakeholder engagement, a review of past emergency responses, the Tahoe Resilience Improvement Plan (TRIP), and a regional emergency communications and transportation plan, which the public pages call the transportation communications strategy.">i</i>
+        Working pages for each part of Connecting Tahoe, grouped the way the grant scope is.<button type="button" class="i" data-tip="PROTECT is the FHWA Promoting Resilient Operations for Transformative, Efficient, and Cost-saving Transportation grant. The draft revised scope has four parts: stakeholder engagement, a review of past emergency responses, the Tahoe Resilience Improvement Plan (TRIP), and a regional emergency communications and transportation plan, which the public pages call the transportation communications strategy." aria-label="More information" aria-describedby="tip-s1">i</button><span id="tip-s1" hidden>PROTECT is the FHWA Promoting Resilient Operations for Transformative, Efficient, and Cost-saving Transportation grant. The draft revised scope has four parts: stakeholder engagement, a review of past emergency responses, the Tahoe Resilience Improvement Plan (TRIP), and a regional emergency communications and transportation plan, which the public pages call the transportation communications strategy.</span>
         Most of the work so far is the vulnerability assessment for the Resilience Improvement Plan; the other parts add pages here as they start.
       </p>
     </section>
@@ -217,12 +231,12 @@
     <section class="card-grid compact">
       <a class="page-card compact" href="vulnerability-assessment-feedback.html">
         <div class="card-head"><h3>Vulnerability assessment feedback</h3><span class="chip">new</span></div>
-        <p>The digital sticky notes for the Workshop 1 results activity: click an asset or drop a pin, rate the concern, say why.<i class="i" tabindex="0" data-tip="Five hazard stations; sends to a Survey123 layer once configured, CSV export and import until then; the Report out tab tallies everyone's notes by asset.">i</i></p>
+        <p>The digital sticky notes for the Workshop 1 results activity: click an asset or drop a pin, rate the concern, say why.<button type="button" class="i" data-tip="Five hazard stations; sends to a Survey123 layer once configured, CSV export and import until then; the Report out tab tallies everyone's notes by asset." aria-label="More information" aria-describedby="tip-s2">i</button><span id="tip-s2" hidden>Five hazard stations; sends to a Survey123 layer once configured, CSV export and import until then; the Report out tab tallies everyone's notes by asset.</span></p>
         <span class="open">Open &rarr;</span>
       </a>
       <a class="page-card compact" href="workshop-feedback-explorer.html">
         <div class="card-head"><h3>Feedback explorer</h3><span class="chip">new</span></div>
-        <p>What participants sent at Workshop 1: every note, flooded area, and station answer, by hazard, concern, asset, and person.<i class="i" tabindex="0" data-tip="Duplicate notes carried forward between sends on one browser, and test notes, removed Nov. 10, 2026. Map, filters, and four tables with CSV export.">i</i></p>
+        <p>What participants sent at Workshop 1: every note, flooded area, and station answer, by hazard, concern, asset, and person.<button type="button" class="i" data-tip="Duplicate notes carried forward between sends on one browser, and test notes, removed Nov. 10, 2026. Map, filters, and four tables with CSV export." aria-label="More information" aria-describedby="tip-s3">i</button><span id="tip-s3" hidden>Duplicate notes carried forward between sends on one browser, and test notes, removed Nov. 10, 2026. Map, filters, and four tables with CSV export.</span></p>
         <span class="open">Open &rarr;</span>
       </a>
     </section>
@@ -230,7 +244,7 @@
     <div class="banner">
       <div>
         <div class="when">Next milestone</div>
-        <div class="what">Workshop 1 &middot; Nov. 9, 2026<i class="i" tabindex="0" data-tip="Partners review the draft historical-horizon results for all 15 hazard-asset pairs, the two disruption scenarios, and the interactive mapping tool. Print maps and the tool freeze on Nov. 4.">i</i></div>
+        <div class="what">Workshop 1 &middot; Nov. 9, 2026<button type="button" class="i" data-tip="Partners review the draft historical-horizon results for all 15 hazard-asset pairs, the two disruption scenarios, and the interactive mapping tool. Print maps and the tool freeze on Nov. 4." aria-label="More information" aria-describedby="tip-s4">i</button><span id="tip-s4" hidden>Partners review the draft historical-horizon results for all 15 hazard-asset pairs, the two disruption scenarios, and the interactive mapping tool. Print maps and the tool freeze on Nov. 4.</span></div>
       </div>
       <div class="checks">
         <span><b>Oct. 9</b> rubrics to the consultant</span>
@@ -245,7 +259,7 @@
     <section class="card-grid compact">
       <a class="page-card compact" href="baseline-assessment.html">
         <div class="card-head"><h3>Baseline assessment</h3><span class="chip">new</span></div>
-        <p>How transportation and communication held up in past emergencies: the consultant draft's 14 findings and proposed actions for Workshop 1.<i class="i" tabindex="0" data-tip="Summarizes ICF's draft Baseline Assessment and Incident Review of Oct. 13, 2026, mostly the Caldor Fire and recent winter storms. The report's recommendations section is not written yet; the actions on the page are proposed for discussion.">i</i></p>
+        <p>How transportation and communication held up in past emergencies: the consultant draft's 14 findings and proposed actions for Workshop 1.<button type="button" class="i" data-tip="Summarizes ICF's draft Baseline Assessment and Incident Review of Oct. 13, 2026, mostly the Caldor Fire and recent winter storms. The report's recommendations section is not written yet; the actions on the page are proposed for discussion." aria-label="More information" aria-describedby="tip-s5">i</button><span id="tip-s5" hidden>Summarizes ICF's draft Baseline Assessment and Incident Review of Oct. 13, 2026, mostly the Caldor Fire and recent winter storms. The report's recommendations section is not written yet; the actions on the page are proposed for discussion.</span></p>
         <span class="open">Open &rarr;</span>
       </a>
     </section>
@@ -258,9 +272,9 @@
       <table class="ref" id="trip-table">
         <thead><tr><th>Piece of work</th><th>Lead</th><th>Status</th><th>Pages or next step</th></tr></thead>
         <tbody>
-          <tr><td>Review of existing plans<i class="i" tabindex="0" data-tip="State and local hazard mitigation plans, vulnerability assessments, extreme weather plans, and EIP and TIP documents: what has been done and by whom, what the plan can reuse, what is still needed, and how the plan will differ.">i</i></td><td>ICF</td><td><span class="tag progress">Draft</span></td><td>Draft literature review of 41 plans; not on the site yet.</td></tr>
-          <tr><td>Risk index ratings: the vulnerability assessment<i class="i" tabindex="0" data-tip="The risk-based assessment the plan requires: the chance an asset is affected (vulnerability) and the consequences if it is (criticality).">i</i></td><td>TRPA, ICF review</td><td><span class="tag live">First pass live</span></td><td><a href="vulnerability-assessment.html">Vulnerability assessment</a>, <a href="vulnerability-assessment-guide.html">Vulnerability assessment guide</a>, <a href="criticality-assessment.html">Criticality assessment</a>, , <a href="od-services-index.html">Access to services</a>, <a href="scoring-rubrics.html">Scoring rubrics</a></td></tr>
-          <tr><td>Pinch points and priority zones<i class="i" tabindex="0" data-tip="Hazard-prone areas, vulnerable neighborhoods, and travel patterns read together to set priority zones for resilience improvements that support emergency response.">i</i></td><td>TRPA</td><td><span class="tag open">Not started</span></td><td>Builds on the assessment results and the review of past emergencies.</td></tr>
+          <tr><td>Review of existing plans<button type="button" class="i" data-tip="State and local hazard mitigation plans, vulnerability assessments, extreme weather plans, and EIP and TIP documents: what has been done and by whom, what the plan can reuse, what is still needed, and how the plan will differ." aria-label="More information" aria-describedby="tip-s6">i</button><span id="tip-s6" hidden>State and local hazard mitigation plans, vulnerability assessments, extreme weather plans, and EIP and TIP documents: what has been done and by whom, what the plan can reuse, what is still needed, and how the plan will differ.</span></td><td>ICF</td><td><span class="tag progress">Draft</span></td><td>Draft literature review of 41 plans; not on the site yet.</td></tr>
+          <tr><td>Risk index ratings: the vulnerability assessment<button type="button" class="i" data-tip="The risk-based assessment the plan requires: the chance an asset is affected (vulnerability) and the consequences if it is (criticality)." aria-label="More information" aria-describedby="tip-s7">i</button><span id="tip-s7" hidden>The risk-based assessment the plan requires: the chance an asset is affected (vulnerability) and the consequences if it is (criticality).</span></td><td>TRPA, ICF review</td><td><span class="tag live">First pass live</span></td><td><a href="vulnerability-assessment.html">Vulnerability assessment</a>, <a href="vulnerability-assessment-guide.html">Vulnerability assessment guide</a>, <a href="criticality-assessment.html">Criticality assessment</a>, , <a href="od-services-index.html">Access to services</a>, <a href="scoring-rubrics.html">Scoring rubrics</a></td></tr>
+          <tr><td>Pinch points and priority zones<button type="button" class="i" data-tip="Hazard-prone areas, vulnerable neighborhoods, and travel patterns read together to set priority zones for resilience improvements that support emergency response." aria-label="More information" aria-describedby="tip-s8">i</button><span id="tip-s8" hidden>Hazard-prone areas, vulnerable neighborhoods, and travel patterns read together to set priority zones for resilience improvements that support emergency response.</span></td><td>TRPA</td><td><span class="tag open">Not started</span></td><td>Builds on the assessment results and the review of past emergencies.</td></tr>
           <tr><td>Resilience projects and funding strategy</td><td>TRPA</td><td><span class="tag scoped">2027</span></td><td>Prioritized project list with cost estimates and funding options; Workshop 2, May 2027.</td></tr>
           <tr><td>Additional needs and next steps</td><td>TRPA</td><td><span class="tag scoped">2027</span></td><td>Needs outside this scope of work, recorded in the final plan.</td></tr>
         </tbody>
@@ -271,7 +285,7 @@
     <section class="card-grid">
       <a class="page-card featured" href="vulnerability-assessment.html">
         <div class="card-head"><h3>Vulnerability assessment</h3><span class="chip blue">v0.3 draft</span></div>
-        <p>The draft vulnerability assessment: every asset scored by both vulnerability to hazards and criticality to the transportation network, with one tab per hazard.<i class="i" tabindex="0" data-tip="Overview tab: V_max per road, culvert, bridge, path, and transit hub, vulnerability by criticality, and the hotspot list. Hazard tabs: flooding (culverts and bridges, drainage area on click), wildfire (roads, paths, hubs, the 300 ft sampling footprint), landslide, debris flow, and avalanche. Reads data/processed/results written by scripts/publish_results.py.">i</i></p>
+        <p>The draft vulnerability assessment: every asset scored by both vulnerability to hazards and criticality to the transportation network, with one tab per hazard.<button type="button" class="i" data-tip="Overview tab: V_max per road, culvert, bridge, path, and transit hub, vulnerability by criticality, and the hotspot list. Hazard tabs: flooding (culverts and bridges, drainage area on click), wildfire (roads, paths, hubs, the 300 ft sampling footprint), landslide, debris flow, and avalanche. Reads data/processed/results written by scripts/publish_results.py." aria-label="More information" aria-describedby="tip-s9">i</button><span id="tip-s9" hidden>Overview tab: V_max per road, culvert, bridge, path, and transit hub, vulnerability by criticality, and the hotspot list. Hazard tabs: flooding (culverts and bridges, drainage area on click), wildfire (roads, paths, hubs, the 300 ft sampling footprint), landslide, debris flow, and avalanche. Reads data/processed/results written by scripts/publish_results.py.</span></p>
         <ul><li>Overview: every asset's highest vulnerability, one view per hazard, criticality, hotspots</li><li>Flooding, wildfire, landslide, debris flow, avalanche tabs</li><li>Maps, distributions by miles, tables with CSV export</li></ul>
         <span class="open">Open &rarr;</span>
       </a>
@@ -284,17 +298,17 @@
       </a>
       <a class="page-card compact" href="criticality-assessment.html">
         <div class="card-head"><h3>Criticality assessment</h3><span class="chip">live</span></div>
-        <p>Component 1: which roads matter most based on equity, traffic, detours, and access to critical places. Interactive sliders allow for adjustable weights to explore the impact of weighting variables differently (traffic, detour, trips, equity).<i class="i" tabindex="0" data-tip="The criticality assessment on the Overture street network: four sub-indices, adjustable weights, hazard filters, CSV export. Bridges and culverts inherit the road segment's class.">i</i></p>
+        <p>Component 1: which roads matter most based on equity, traffic, detours, and access to critical places. Interactive sliders allow for adjustable weights to explore the impact of weighting variables differently (traffic, detour, trips, equity).<button type="button" class="i" data-tip="The criticality assessment on the Overture street network: four sub-indices, adjustable weights, hazard filters, CSV export. Bridges and culverts inherit the road segment's class." aria-label="More information" aria-describedby="tip-s10">i</button><span id="tip-s10" hidden>The criticality assessment on the Overture street network: four sub-indices, adjustable weights, hazard filters, CSV export. Bridges and culverts inherit the road segment's class.</span></p>
         <span class="open">Open &rarr;</span>
       </a>
       <a class="page-card compact" href="od-services-index.html">
         <div class="card-head"><h3>Access to services</h3><span class="chip">live</span></div>
-        <p>The access-to-critical-locations factor of criticality: routed trips to evacuation, medical, shelter, school, and food destinations.<i class="i" tabindex="0" data-tip="Origin-destination routing in RA2CE on the street network; criticality factor 4.">i</i></p>
+        <p>The access-to-critical-locations factor of criticality: routed trips to evacuation, medical, shelter, school, and food destinations.<button type="button" class="i" data-tip="Origin-destination routing in RA2CE on the street network; criticality factor 4." aria-label="More information" aria-describedby="tip-s11">i</button><span id="tip-s11" hidden>Origin-destination routing in RA2CE on the street network; criticality factor 4.</span></p>
         <span class="open">Open &rarr;</span>
       </a>
       <a class="page-card compact" href="scoring-rubrics.html">
         <div class="card-head"><h3>Scoring rubrics</h3><span class="chip">v0.4</span></div>
-        <p>How every hazard-asset pair is scored: indicators, breaks, weights, defaults, and the 24 decisions open with the consultant.<i class="i" tabindex="0" data-tip="Interactive per-pair scoring on the consultant's half-point scale, rubric tables, the framework, the decisions list, and TRPA's departures from the Aug. 20 draft. Mirrors docs/SCORING_RUBRICS.md.">i</i></p>
+        <p>How every hazard-asset pair is scored: indicators, breaks, weights, defaults, and the 24 decisions open with the consultant.<button type="button" class="i" data-tip="Interactive per-pair scoring on the consultant's half-point scale, rubric tables, the framework, the decisions list, and TRPA's departures from the Aug. 20 draft. Mirrors docs/SCORING_RUBRICS.md." aria-label="More information" aria-describedby="tip-s12">i</button><span id="tip-s12" hidden>Interactive per-pair scoring on the consultant's half-point scale, rubric tables, the framework, the decisions list, and TRPA's departures from the Aug. 20 draft. Mirrors docs/SCORING_RUBRICS.md.</span></p>
         <span class="open">Open &rarr;</span>
       </a>
     </section>
@@ -308,22 +322,22 @@
       </a>
       <a class="page-card compact" href="reference-hub.html">
         <div class="card-head"><h3>Reference hub</h3><span class="chip">v0.6</span></div>
-        <p>The 15 hazard-asset pairs, the data and model inventory, the framework, and the exposure dataset evaluation.<i class="i" tabindex="0" data-tip="Source-of-record tabs for pairs, inventory readiness, methods, and the hazard impact and sensitivity matrix.">i</i></p>
+        <p>The 15 hazard-asset pairs, the data and model inventory, the framework, and the exposure dataset evaluation.<button type="button" class="i" data-tip="Source-of-record tabs for pairs, inventory readiness, methods, and the hazard impact and sensitivity matrix." aria-label="More information" aria-describedby="tip-s13">i</button><span id="tip-s13" hidden>Source-of-record tabs for pairs, inventory readiness, methods, and the hazard impact and sensitivity matrix.</span></p>
         <span class="open">Open &rarr;</span>
       </a>
       <a class="page-card compact" href="climate-data.html">
         <div class="card-head"><h3>Climate inputs</h3><span class="chip">v0.2</span></div>
-        <p>The climate projections and storm statistics behind the future horizons: sources, metrics, and the Atlas 14 depth-duration-frequency extract.<i class="i" tabindex="0" data-tip="LOCA2 and WRF from the cadcat archive, NOAA Atlas 14, and the decisions on horizons and scenarios.">i</i></p>
+        <p>The climate projections and storm statistics behind the future horizons: sources, metrics, and the Atlas 14 depth-duration-frequency extract.<button type="button" class="i" data-tip="LOCA2 and WRF from the cadcat archive, NOAA Atlas 14, and the decisions on horizons and scenarios." aria-label="More information" aria-describedby="tip-s14">i</button><span id="tip-s14" hidden>LOCA2 and WRF from the cadcat archive, NOAA Atlas 14, and the decisions on horizons and scenarios.</span></p>
         <span class="open">Open &rarr;</span>
       </a>
       <a class="page-card compact" href="historic-hazards.html">
         <div class="card-head"><h3>Historic hazards</h3><span class="chip">v0.1</span></div>
-        <p>Where hazards have already happened: fire perimeters, mapped landslides, and earthquake epicenters.<i class="i" tabindex="0" data-tip="CAL FIRE perimeters with a year filter, the USGS landslide inventory, and USGS earthquake epicenters of magnitude 2.5 and over. The record the predictive surfaces are checked against.">i</i></p>
+        <p>Where hazards have already happened: fire perimeters, mapped landslides, and earthquake epicenters.<button type="button" class="i" data-tip="CAL FIRE perimeters with a year filter, the USGS landslide inventory, and USGS earthquake epicenters of magnitude 2.5 and over. The record the predictive surfaces are checked against." aria-label="More information" aria-describedby="tip-s15">i</button><span id="tip-s15" hidden>CAL FIRE perimeters with a year filter, the USGS landslide inventory, and USGS earthquake epicenters of magnitude 2.5 and over. The record the predictive surfaces are checked against.</span></p>
         <span class="open">Open &rarr;</span>
       </a>
       <a class="page-card compact" href="tahoe-precip-events.html">
         <div class="card-head"><h3>Storm events</h3><span class="chip">live</span></div>
-        <p>Recorded storms and the July 14, 2026 debris-flow event against the WRF one-hour intensity grid and the culvert layer.<i class="i" tabindex="0" data-tip="Storm events explorer with the embedded culvert layer and WRF 1-hr intensity grid; the hindcast for the debris-flow pairs.">i</i></p>
+        <p>Recorded storms and the July 14, 2026 debris-flow event against the WRF one-hour intensity grid and the culvert layer.<button type="button" class="i" data-tip="Storm events explorer with the embedded culvert layer and WRF 1-hr intensity grid; the hindcast for the debris-flow pairs." aria-label="More information" aria-describedby="tip-s16">i</button><span id="tip-s16" hidden>Storm events explorer with the embedded culvert layer and WRF 1-hr intensity grid; the hindcast for the debris-flow pairs.</span></p>
         <span class="open">Open &rarr;</span>
       </a>
     </section>
@@ -333,35 +347,35 @@
       <div class="timeline">
         <div class="milestone done">
           <div class="when">Jun 2026 &middot; done</div>
-          <div class="what">Phase 1 MVP<i class="i" tabindex="0" data-tip="Map tool MVP live; consultant and TRPA sync held June 3.">i</i></div>
+          <div class="what">Phase 1 MVP<button type="button" class="i" data-tip="Map tool MVP live; consultant and TRPA sync held June 3." aria-label="More information" aria-describedby="tip-s17">i</button><span id="tip-s17" hidden>Map tool MVP live; consultant and TRPA sync held June 3.</span></div>
         </div>
         <div class="milestone done">
           <div class="when">Jul 2026 &middot; done</div>
-          <div class="what">Pipelines stood up<i class="i" tabindex="0" data-tip="Climate extraction running; Wildcat debris-flow modeling scoped and verified.">i</i></div>
+          <div class="what">Pipelines stood up<button type="button" class="i" data-tip="Climate extraction running; Wildcat debris-flow modeling scoped and verified." aria-label="More information" aria-describedby="tip-s18">i</button><span id="tip-s18" hidden>Climate extraction running; Wildcat debris-flow modeling scoped and verified.</span></div>
         </div>
         <div class="milestone done">
           <div class="when">Aug 2026 &middot; done</div>
-          <div class="what">Criticality live; Steering Committee<i class="i" tabindex="0" data-tip="Interactive segment scoring published; RA2CE selected as the disruption engine; first Steering Committee meeting held.">i</i></div>
+          <div class="what">Criticality live; Steering Committee<button type="button" class="i" data-tip="Interactive segment scoring published; RA2CE selected as the disruption engine; first Steering Committee meeting held." aria-label="More information" aria-describedby="tip-s19">i</button><span id="tip-s19" hidden>Interactive segment scoring published; RA2CE selected as the disruption engine; first Steering Committee meeting held.</span></div>
         </div>
         <div class="milestone next">
           <div class="when">Oct 2026 &middot; now</div>
-          <div class="what">Rubrics and scoring<i class="i" tabindex="0" data-tip="Rubrics v0.2 to the consultant Oct. 9; exposure surfaces classed 0 to 3; bridge and culvert sensitivity; methods and first results Oct. 16; all results final Oct. 30.">i</i></div>
+          <div class="what">Rubrics and scoring<button type="button" class="i" data-tip="Rubrics v0.2 to the consultant Oct. 9; exposure surfaces classed 0 to 3; bridge and culvert sensitivity; methods and first results Oct. 16; all results final Oct. 30." aria-label="More information" aria-describedby="tip-s20">i</button><span id="tip-s20" hidden>Rubrics v0.2 to the consultant Oct. 9; exposure surfaces classed 0 to 3; bridge and culvert sensitivity; methods and first results Oct. 16; all results final Oct. 30.</span></div>
         </div>
         <div class="milestone">
           <div class="when">Nov. 9, 2026</div>
-          <div class="what">Workshop 1<i class="i" tabindex="0" data-tip="Partners vet the draft results and the interactive mapping tool.">i</i></div>
+          <div class="what">Workshop 1<button type="button" class="i" data-tip="Partners vet the draft results and the interactive mapping tool." aria-label="More information" aria-describedby="tip-s21">i</button><span id="tip-s21" hidden>Partners vet the draft results and the interactive mapping tool.</span></div>
         </div>
         <div class="milestone">
           <div class="when">Dec 2026</div>
-          <div class="what">VA and tool final<i class="i" tabindex="0" data-tip="Vulnerability assessment results and the interactive mapping tool finalized; 2050 and 2080 horizons added.">i</i></div>
+          <div class="what">VA and tool final<button type="button" class="i" data-tip="Vulnerability assessment results and the interactive mapping tool finalized; 2050 and 2080 horizons added." aria-label="More information" aria-describedby="tip-s22">i</button><span id="tip-s22" hidden>Vulnerability assessment results and the interactive mapping tool finalized; 2050 and 2080 horizons added.</span></div>
         </div>
         <div class="milestone">
           <div class="when">May 2027</div>
-          <div class="what">Workshop 2<i class="i" tabindex="0" data-tip="Adaptation action prioritization.">i</i></div>
+          <div class="what">Workshop 2<button type="button" class="i" data-tip="Adaptation action prioritization." aria-label="More information" aria-describedby="tip-s23">i</button><span id="tip-s23" hidden>Adaptation action prioritization.</span></div>
         </div>
         <div class="milestone">
           <div class="when">2027</div>
-          <div class="what">Final plan<i class="i" tabindex="0" data-tip="The Tahoe Resilience Improvement Plan, with the risk index as its analytical core.">i</i></div>
+          <div class="what">Final plan<button type="button" class="i" data-tip="The Tahoe Resilience Improvement Plan, with the risk index as its analytical core." aria-label="More information" aria-describedby="tip-s24">i</button><span id="tip-s24" hidden>The Tahoe Resilience Improvement Plan, with the risk index as its analytical core.</span></div>
         </div>
       </div>
     </div>
@@ -374,19 +388,19 @@
       <table class="ref" id="status-table">
         <thead><tr><th>Workstream</th><th>Status</th><th>Next step</th></tr></thead>
         <tbody>
-          <tr><td>Scoring rubrics<i class="i" tabindex="0" data-tip="scoring-rubrics.html and docs/SCORING_RUBRICS.md">i</i></td><td><span class="tag progress">v0.4 drafted</span></td><td>Goes to the consultant Oct. 12 with every pair scored and 24 decisions open; the Oct. 15 meeting settles the inputs and the debris-flow floor.<i class="i" tabindex="0" data-tip="All 15 pairs on the draft's half-point scale; 20 decisions open; flood exposure on FEMA zones with no depth model.">i</i></td></tr>
-          <tr><td>Criticality assessment<i class="i" tabindex="0" data-tip="criticality-assessment.html and od-services-index.html">i</i></td><td><span class="tag live">Live</span></td><td>Final weights and classes go onto the road layer (due Oct. 7, to confirm), and the segment layer with stable IDs follows Oct. 9.<i class="i" tabindex="0" data-tip="Final weights and the 0 to 3 criticality class written to the road layer; segment layer with stable segment IDs Oct. 9.">i</i></td></tr>
-          <tr><td>Exposure surfaces<i class="i" tabindex="0" data-tip="Flooding, landslide, wildfire, debris flow, and avalanche, each classed 0 to 3 with breaks held in configuration; every pair samples the same surfaces">i</i></td><td><span class="tag live">Live</span></td><td>All five surfaces built and every pair scored on the historical horizon (Oct. 11). The contracted fire package and the Wildcat debris-flow run replace the stand-ins in December.<i class="i" tabindex="0" data-tip="Flood on the FEMA four-value scale; wildfire from the TRPA burn probability and high-severity layers; debris flow is a proxy surface for the workshop.">i</i></td></tr>
-          <tr><td>Bridges layer<i class="i" tabindex="0" data-tip="40 National Bridge Inventory structures inside the TRPA boundary, five of them culvert-type; scripts/build_bridges.py">i</i></td><td><span class="tag live">Scored</span></td><td>Exposure and vulnerability scored for flooding, landslide, and debris flow; the span-length direction (decision 12) is with the consultant.</td></tr>
-          <tr><td>Culvert layer and profile<i class="i" tabindex="0" data-tip="Six jurisdictions, 7,858 assets with a condition table; docs/METHODS_culverts.md and scripts/culvert_profile.py">i</i></td><td><span class="tag live">Scored</span></td><td>Profile of record Oct. 9; exposure and vulnerability for flooding, landslide, and debris flow; the owner review list is out; the Nevada regression choice is open.<i class="i" tabindex="0" data-tip="Rerun with the DEM breached through the culvert inventory Oct. 9; road-crossing rule for El Dorado and Washoe pipes; NLCD land cover Oct. 12.">i</i></td></tr>
-          <tr><td>Vulnerability scoring<i class="i" tabindex="0" data-tip="scripts/score_exposure.py, score_vulnerability.py, publish_results.py">i</i></td><td><span class="tag live">First pass live</span></td><td>Every asset class scored Oct. 11 (score_exposure.py, score_vulnerability.py, publish_results.py). Debris flow revised Nov. 2 and 3 (decisions 33 to 35: drainage size is a gate, own class breaks, and the pairs count in the combined class); landslide sampled by area share (decision 36) and the flood run redone on the stream-crossing rule (decision 32), both Nov. 3. Open: the criticality class rule and the 2050 and 2080 columns in December.<i class="i" tabindex="0" data-tip="Vulnerability rating v0.1 and hotspots Oct. 16.">i</i></td></tr>
-          <tr><td>Vulnerability Assessment page<i class="i" tabindex="0" data-tip="vulnerability-assessment.html: overview plus one tab per hazard; the December single-page app grows from it">i</i></td><td><span class="tag live">Live</span></td><td>Overview plus a tab per hazard live Oct. 11, with charts, tables, and CSV export on every tab; the tool freezes Nov. 4.<i class="i" tabindex="0" data-tip="UI skeleton against the v2 schema Oct. 16; live scores, hotspots panel, and asset controls Oct. 23; table and charts tabs Oct. 30; freeze Nov. 4.">i</i></td></tr>
-          <tr><td>Disruption scenarios<i class="i" tabindex="0" data-tip="RA2CE on the Overture network; scripts/ra2ce">i</i></td><td><span class="tag live">RA2CE selected</span></td><td>Two scenarios are picked from the hotspots Oct. 21, with runs and fact sheets by Oct. 30.</td></tr>
-          <tr><td>Debris-flow modeling<i class="i" tabindex="0" data-tip="USGS Wildcat; the debris-flow/ pipeline folder">i</i></td><td><span class="tag progress">Stand-in scored</span></td><td>Option 1 with the fire severity surface standing in for soil burn severity is scored; the Wildcat model is the December path, pending environment approval.<i class="i" tabindex="0" data-tip="USGS Wildcat environment approval pending (Oct. 12); a proxy surface serves the workshop.">i</i></td></tr>
-          <tr><td>Climate pipeline<i class="i" tabindex="0" data-tip="climate-data.html and the climate/ pipeline folder">i</i></td><td><span class="tag live">Validated run</span></td><td>After consultant review the projections are published, and the design-storm change factors feed the culvert capacity check.<i class="i" tabindex="0" data-tip="DDF (depth-duration-frequency) change factors feed the culvert loading ratio.">i</i></td></tr>
-          <tr><td>Storm events and WEPP chain<i class="i" tabindex="0" data-tip="tahoe-precip-events.html">i</i></td><td><span class="tag live">Built</span></td><td>The culvert screening links to the culvert flood results, and the page header matches the site by Nov. 4.<i class="i" tabindex="0" data-tip="Link the culvert screening to the FL-C (flooding, culverts) pair results; match the page header to the site (Nov. 4).">i</i></td></tr>
-          <tr><td>Workshop materials<i class="i" tabindex="0" data-tip="workshop-punchlist.html lists the 12 print maps, the slides, and the feedback layer">i</i></td><td><span class="tag scoped">Planned</span></td><td>Map styling Nov. 2, print and screen maps Nov. 4, posters and slides Nov. 5, and the feedback layer Nov. 6.<i class="i" tabindex="0" data-tip="Symbology Nov. 2.">i</i></td></tr>
-          <tr><td>Pavement condition<i class="i" tabindex="0" data-tip="Not used for scoring: roads carry no sensitivity (rubrics decision 25), so every road pair is exposure only. Bridge condition comes from the National Bridge Inventory; culvert condition is compiled.">i</i></td><td><span class="tag open">Source TBD</span></td><td>Jurisdictions are asked after the workshop; until then roads default to fair with the source flagged as partial.</td></tr>
+          <tr><td>Scoring rubrics<button type="button" class="i" data-tip="scoring-rubrics.html and docs/SCORING_RUBRICS.md" aria-label="More information" aria-describedby="tip-s25">i</button><span id="tip-s25" hidden>scoring-rubrics.html and docs/SCORING_RUBRICS.md</span></td><td><span class="tag progress">v0.4 drafted</span></td><td>Goes to the consultant Oct. 12 with every pair scored and 24 decisions open; the Oct. 15 meeting settles the inputs and the debris-flow floor.<button type="button" class="i" data-tip="All 15 pairs on the draft's half-point scale; 20 decisions open; flood exposure on FEMA zones with no depth model." aria-label="More information" aria-describedby="tip-s26">i</button><span id="tip-s26" hidden>All 15 pairs on the draft's half-point scale; 20 decisions open; flood exposure on FEMA zones with no depth model.</span></td></tr>
+          <tr><td>Criticality assessment<button type="button" class="i" data-tip="criticality-assessment.html and od-services-index.html" aria-label="More information" aria-describedby="tip-s27">i</button><span id="tip-s27" hidden>criticality-assessment.html and od-services-index.html</span></td><td><span class="tag live">Live</span></td><td>Final weights and classes go onto the road layer (due Oct. 7, to confirm), and the segment layer with stable IDs follows Oct. 9.<button type="button" class="i" data-tip="Final weights and the 0 to 3 criticality class written to the road layer; segment layer with stable segment IDs Oct. 9." aria-label="More information" aria-describedby="tip-s28">i</button><span id="tip-s28" hidden>Final weights and the 0 to 3 criticality class written to the road layer; segment layer with stable segment IDs Oct. 9.</span></td></tr>
+          <tr><td>Exposure surfaces<button type="button" class="i" data-tip="Flooding, landslide, wildfire, debris flow, and avalanche, each classed 0 to 3 with breaks held in configuration; every pair samples the same surfaces" aria-label="More information" aria-describedby="tip-s29">i</button><span id="tip-s29" hidden>Flooding, landslide, wildfire, debris flow, and avalanche, each classed 0 to 3 with breaks held in configuration; every pair samples the same surfaces</span></td><td><span class="tag live">Live</span></td><td>All five surfaces built and every pair scored on the historical horizon (Oct. 11). The contracted fire package and the Wildcat debris-flow run replace the stand-ins in December.<button type="button" class="i" data-tip="Flood on the FEMA four-value scale; wildfire from the TRPA burn probability and high-severity layers; debris flow is a proxy surface for the workshop." aria-label="More information" aria-describedby="tip-s30">i</button><span id="tip-s30" hidden>Flood on the FEMA four-value scale; wildfire from the TRPA burn probability and high-severity layers; debris flow is a proxy surface for the workshop.</span></td></tr>
+          <tr><td>Bridges layer<button type="button" class="i" data-tip="40 National Bridge Inventory structures inside the TRPA boundary, five of them culvert-type; scripts/build_bridges.py" aria-label="More information" aria-describedby="tip-s31">i</button><span id="tip-s31" hidden>40 National Bridge Inventory structures inside the TRPA boundary, five of them culvert-type; scripts/build_bridges.py</span></td><td><span class="tag live">Scored</span></td><td>Exposure and vulnerability scored for flooding, landslide, and debris flow; the span-length direction (decision 12) is with the consultant.</td></tr>
+          <tr><td>Culvert layer and profile<button type="button" class="i" data-tip="Six jurisdictions, 7,858 assets with a condition table; docs/METHODS_culverts.md and scripts/culvert_profile.py" aria-label="More information" aria-describedby="tip-s32">i</button><span id="tip-s32" hidden>Six jurisdictions, 7,858 assets with a condition table; docs/METHODS_culverts.md and scripts/culvert_profile.py</span></td><td><span class="tag live">Scored</span></td><td>Profile of record Oct. 9; exposure and vulnerability for flooding, landslide, and debris flow; the owner review list is out; the Nevada regression choice is open.<button type="button" class="i" data-tip="Rerun with the DEM breached through the culvert inventory Oct. 9; road-crossing rule for El Dorado and Washoe pipes; NLCD land cover Oct. 12." aria-label="More information" aria-describedby="tip-s33">i</button><span id="tip-s33" hidden>Rerun with the DEM breached through the culvert inventory Oct. 9; road-crossing rule for El Dorado and Washoe pipes; NLCD land cover Oct. 12.</span></td></tr>
+          <tr><td>Vulnerability scoring<button type="button" class="i" data-tip="scripts/score_exposure.py, score_vulnerability.py, publish_results.py" aria-label="More information" aria-describedby="tip-s34">i</button><span id="tip-s34" hidden>scripts/score_exposure.py, score_vulnerability.py, publish_results.py</span></td><td><span class="tag live">First pass live</span></td><td>Every asset class scored Oct. 11 (score_exposure.py, score_vulnerability.py, publish_results.py). Debris flow revised Nov. 2 and 3 (decisions 33 to 35: drainage size is a gate, own class breaks, and the pairs count in the combined class); landslide sampled by area share (decision 36) and the flood run redone on the stream-crossing rule (decision 32), both Nov. 3. Open: the criticality class rule and the 2050 and 2080 columns in December.<button type="button" class="i" data-tip="Vulnerability rating v0.1 and hotspots Oct. 16." aria-label="More information" aria-describedby="tip-s35">i</button><span id="tip-s35" hidden>Vulnerability rating v0.1 and hotspots Oct. 16.</span></td></tr>
+          <tr><td>Vulnerability Assessment page<button type="button" class="i" data-tip="vulnerability-assessment.html: overview plus one tab per hazard; the December single-page app grows from it" aria-label="More information" aria-describedby="tip-s36">i</button><span id="tip-s36" hidden>vulnerability-assessment.html: overview plus one tab per hazard; the December single-page app grows from it</span></td><td><span class="tag live">Live</span></td><td>Overview plus a tab per hazard live Oct. 11, with charts, tables, and CSV export on every tab; the tool freezes Nov. 4.<button type="button" class="i" data-tip="UI skeleton against the v2 schema Oct. 16; live scores, hotspots panel, and asset controls Oct. 23; table and charts tabs Oct. 30; freeze Nov. 4." aria-label="More information" aria-describedby="tip-s37">i</button><span id="tip-s37" hidden>UI skeleton against the v2 schema Oct. 16; live scores, hotspots panel, and asset controls Oct. 23; table and charts tabs Oct. 30; freeze Nov. 4.</span></td></tr>
+          <tr><td>Disruption scenarios<button type="button" class="i" data-tip="RA2CE on the Overture network; scripts/ra2ce" aria-label="More information" aria-describedby="tip-s38">i</button><span id="tip-s38" hidden>RA2CE on the Overture network; scripts/ra2ce</span></td><td><span class="tag live">RA2CE selected</span></td><td>Two scenarios are picked from the hotspots Oct. 21, with runs and fact sheets by Oct. 30.</td></tr>
+          <tr><td>Debris-flow modeling<button type="button" class="i" data-tip="USGS Wildcat; the debris-flow/ pipeline folder" aria-label="More information" aria-describedby="tip-s39">i</button><span id="tip-s39" hidden>USGS Wildcat; the debris-flow/ pipeline folder</span></td><td><span class="tag progress">Stand-in scored</span></td><td>Option 1 with the fire severity surface standing in for soil burn severity is scored; the Wildcat model is the December path, pending environment approval.<button type="button" class="i" data-tip="USGS Wildcat environment approval pending (Oct. 12); a proxy surface serves the workshop." aria-label="More information" aria-describedby="tip-s40">i</button><span id="tip-s40" hidden>USGS Wildcat environment approval pending (Oct. 12); a proxy surface serves the workshop.</span></td></tr>
+          <tr><td>Climate pipeline<button type="button" class="i" data-tip="climate-data.html and the climate/ pipeline folder" aria-label="More information" aria-describedby="tip-s41">i</button><span id="tip-s41" hidden>climate-data.html and the climate/ pipeline folder</span></td><td><span class="tag live">Validated run</span></td><td>After consultant review the projections are published, and the design-storm change factors feed the culvert capacity check.<button type="button" class="i" data-tip="DDF (depth-duration-frequency) change factors feed the culvert loading ratio." aria-label="More information" aria-describedby="tip-s42">i</button><span id="tip-s42" hidden>DDF (depth-duration-frequency) change factors feed the culvert loading ratio.</span></td></tr>
+          <tr><td>Storm events and WEPP chain<button type="button" class="i" data-tip="tahoe-precip-events.html" aria-label="More information" aria-describedby="tip-s43">i</button><span id="tip-s43" hidden>tahoe-precip-events.html</span></td><td><span class="tag live">Built</span></td><td>The culvert screening links to the culvert flood results, and the page header matches the site by Nov. 4.<button type="button" class="i" data-tip="Link the culvert screening to the FL-C (flooding, culverts) pair results; match the page header to the site (Nov. 4)." aria-label="More information" aria-describedby="tip-s44">i</button><span id="tip-s44" hidden>Link the culvert screening to the FL-C (flooding, culverts) pair results; match the page header to the site (Nov. 4).</span></td></tr>
+          <tr><td>Workshop materials<button type="button" class="i" data-tip="workshop-punchlist.html lists the 12 print maps, the slides, and the feedback layer" aria-label="More information" aria-describedby="tip-s45">i</button><span id="tip-s45" hidden>workshop-punchlist.html lists the 12 print maps, the slides, and the feedback layer</span></td><td><span class="tag scoped">Planned</span></td><td>Map styling Nov. 2, print and screen maps Nov. 4, posters and slides Nov. 5, and the feedback layer Nov. 6.<button type="button" class="i" data-tip="Symbology Nov. 2." aria-label="More information" aria-describedby="tip-s46">i</button><span id="tip-s46" hidden>Symbology Nov. 2.</span></td></tr>
+          <tr><td>Pavement condition<button type="button" class="i" data-tip="Not used for scoring: roads carry no sensitivity (rubrics decision 25), so every road pair is exposure only. Bridge condition comes from the National Bridge Inventory; culvert condition is compiled." aria-label="More information" aria-describedby="tip-s47">i</button><span id="tip-s47" hidden>Not used for scoring: roads carry no sensitivity (rubrics decision 25), so every road pair is exposure only. Bridge condition comes from the National Bridge Inventory; culvert condition is compiled.</span></td><td><span class="tag open">Source TBD</span></td><td>Jurisdictions are asked after the workshop; until then roads default to fair with the source flagged as partial.</td></tr>
         </tbody>
       </table>
     </div>
@@ -394,19 +408,19 @@
     <h3 class="section">How the assessment works</h3>
     <div class="panel">
       <div class="flow">
-        <span class="step">Source data<i class="i" tabindex="0" data-tip="Source layers and pipelines: the street network built from Overture data (the base network for criticality and RA2CE), climate projections and trigger-storm climatology, the compiled bridge and culvert layers, and the hazard exposure surfaces classed 0 to 3.">i</i></span><span class="arrow">&rarr;</span>
+        <span class="step">Source data<button type="button" class="i" data-tip="Source layers and pipelines: the street network built from Overture data (the base network for criticality and RA2CE), climate projections and trigger-storm climatology, the compiled bridge and culvert layers, and the hazard exposure surfaces classed 0 to 3." aria-label="More information" aria-describedby="tip-s48">i</button><span id="tip-s48" hidden>Source layers and pipelines: the street network built from Overture data (the base network for criticality and RA2CE), climate projections and trigger-storm climatology, the compiled bridge and culvert layers, and the hazard exposure surfaces classed 0 to 3.</span></span><span class="arrow">&rarr;</span>
         <span class="stack">
-          <span class="step">1. Criticality: which roads matter most<i class="i" tabindex="0" data-tip="Component 1, the criticality assessment. Road segment criticality is defined by equity, traffic, detour length, and access to critical locations; 18,285 segments on the clean Overture street layer, scored on traffic, detour length, trips to exits and services, and equity, with adjustable weights. Bridges and culverts inherit the road segment's score.">i</i></span>
-          <span class="step">2a. Hazard maps: how exposed<i class="i" tabindex="0" data-tip="Exposure surfaces. Each hazard surface is classed 0 to 3 with breaks held in configuration: flooding, landslide, wildfire, debris flow, and avalanche. Assets sample the classed surfaces so every pair uses the same classes.">i</i></span>
+          <span class="step">1. Criticality: which roads matter most<button type="button" class="i" data-tip="Component 1, the criticality assessment. Road segment criticality is defined by equity, traffic, detour length, and access to critical locations; 18,285 segments on the clean Overture street layer, scored on traffic, detour length, trips to exits and services, and equity, with adjustable weights. Bridges and culverts inherit the road segment's score." aria-label="More information" aria-describedby="tip-s49">i</button><span id="tip-s49" hidden>Component 1, the criticality assessment. Road segment criticality is defined by equity, traffic, detour length, and access to critical locations; 18,285 segments on the clean Overture street layer, scored on traffic, detour length, trips to exits and services, and equity, with adjustable weights. Bridges and culverts inherit the road segment's score.</span></span>
+          <span class="step">2a. Hazard maps: how exposed<button type="button" class="i" data-tip="Exposure surfaces. Each hazard surface is classed 0 to 3 with breaks held in configuration: flooding, landslide, wildfire, debris flow, and avalanche. Assets sample the classed surfaces so every pair uses the same classes." aria-label="More information" aria-describedby="tip-s50">i</button><span id="tip-s50" hidden>Exposure surfaces. Each hazard surface is classed 0 to 3 with breaks held in configuration: flooding, landslide, wildfire, debris flow, and avalanche. Assets sample the classed surfaces so every pair uses the same classes.</span></span>
         </span><span class="arrow">&rarr;</span>
-        <span class="step">2. Vulnerability: exposure plus sensitivity<i class="i" tabindex="0" data-tip="Component 2, the system-wide, indicator-based vulnerability assessment (indicator screening). V = (E x wE) + (S x wS), that is, Vulnerability = (Exposure Score x wE) + (Sensitivity Score x wS), weights set per hazard-asset pair (consultant draft methodology, Aug. 20, 2026). Asset-level scores on a 0 to 3 scale, classed High, Medium, and Low. Criticality is assessed separately and read alongside vulnerability.">i</i></span><span class="arrow">&rarr;</span>
-        <span class="step">3. Disruption scenarios: what a closure costs<i class="i" tabindex="0" data-tip="Component 3, scenario-based disruption analyses in RA2CE on the Overture street network: detours, travel-time change, blocked assets, and populations affected. Two scenarios are selected from the high-criticality and high-vulnerability results in October 2026.">i</i></span><span class="arrow">&rarr;</span>
+        <span class="step">2. Vulnerability: exposure plus sensitivity<button type="button" class="i" data-tip="Component 2, the system-wide, indicator-based vulnerability assessment (indicator screening). V = (E x wE) + (S x wS), that is, Vulnerability = (Exposure Score x wE) + (Sensitivity Score x wS), weights set per hazard-asset pair (consultant draft methodology, Aug. 20, 2026). Asset-level scores on a 0 to 3 scale, classed High, Medium, and Low. Criticality is assessed separately and read alongside vulnerability." aria-label="More information" aria-describedby="tip-s51">i</button><span id="tip-s51" hidden>Component 2, the system-wide, indicator-based vulnerability assessment (indicator screening). V = (E x wE) + (S x wS), that is, Vulnerability = (Exposure Score x wE) + (Sensitivity Score x wS), weights set per hazard-asset pair (consultant draft methodology, Aug. 20, 2026). Asset-level scores on a 0 to 3 scale, classed High, Medium, and Low. Criticality is assessed separately and read alongside vulnerability.</span></span><span class="arrow">&rarr;</span>
+        <span class="step">3. Disruption scenarios: what a closure costs<button type="button" class="i" data-tip="Component 3, scenario-based disruption analyses in RA2CE on the Overture street network: detours, travel-time change, blocked assets, and populations affected. Two scenarios are selected from the high-criticality and high-vulnerability results in October 2026." aria-label="More information" aria-describedby="tip-s52">i</button><span id="tip-s52" hidden>Component 3, scenario-based disruption analyses in RA2CE on the Overture street network: detours, travel-time change, blocked assets, and populations affected. Two scenarios are selected from the high-criticality and high-vulnerability results in October 2026.</span></span><span class="arrow">&rarr;</span>
         <span class="step">2027 TRIP</span>
       </div>
     </div>
     <h2 class="part" id="communications">Transportation communications strategy</h2>
     <div class="panel empty">
-      <p>No pages yet. The intelligent transportation system needs assessment and project list, and the strategy for transit during an evacuation, go here.<i class="i" tabindex="0" data-tip="The draft revised scope calls this the Regional Emergency Communications and Transportation Plan: communication infrastructure (ITS needs, a prioritized ITS project list, and gaps for people who do not speak English or lack transportation) and transportation coordination (a transportation resource inventory and a transit evacuation strategy for zero-car households, seniors, people with disabilities, and low-income households).">i</i></p>
+      <p>No pages yet. The intelligent transportation system needs assessment and project list, and the strategy for transit during an evacuation, go here.<button type="button" class="i" data-tip="The draft revised scope calls this the Regional Emergency Communications and Transportation Plan: communication infrastructure (ITS needs, a prioritized ITS project list, and gaps for people who do not speak English or lack transportation) and transportation coordination (a transportation resource inventory and a transit evacuation strategy for zero-car households, seniors, people with disabilities, and low-income households)." aria-label="More information" aria-describedby="tip-s53">i</button><span id="tip-s53" hidden>The draft revised scope calls this the Regional Emergency Communications and Transportation Plan: communication infrastructure (ITS needs, a prioritized ITS project list, and gaps for people who do not speak English or lack transportation) and transportation coordination (a transportation resource inventory and a transit evacuation strategy for zero-car households, seniors, people with disabilities, and low-income households).</span></p>
     </div>
   </main>
 
@@ -457,6 +471,12 @@
     (function(){ const p = document.getElementById("pages"); if (!p) return;
       document.addEventListener("click", e => { if (p.open && !p.contains(e.target)) p.open = false; });
       document.addEventListener("keydown", e => { if (e.key === "Escape") p.open = false; }); })();
+  </script>
+  <script>
+    // Escape hides an open tip until the pointer or focus leaves it
+    document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return;
+      document.querySelectorAll(".i:hover,.i:focus").forEach(function (el) { el.classList.add("tip-off");
+        var back = function () { el.classList.remove("tip-off"); }; el.addEventListener("mouseleave", back, {once:true}); el.addEventListener("blur", back, {once:true}); }); });
   </script>
 </body>
 </html>

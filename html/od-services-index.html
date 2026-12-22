@@ -80,7 +80,7 @@
 
       --text:       #003B71;
       --text-mid:   #3a5278;
-      --text-dim:   #7a90aa;
+      --text-dim:   #566a84;   /* 4.5:1 or better on white and on the panel tints */
 
       --font-display: 'Open Sans', 'Segoe UI', sans-serif;
       --font-body:    'Open Sans', 'Segoe UI', sans-serif;
@@ -382,7 +382,7 @@
       width: 100%; height: 4px;
       border-radius: 2px;
       background: var(--border);
-      outline: none; cursor: pointer;
+      cursor: pointer;
     }
     input[type=range]::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -550,19 +550,33 @@
       #feat-count,.live-badge{display:none;}   /* leaves room for the Pages menu */
       .sym-bar{left:8px;right:8px;transform:none;overflow-x:auto;}
     }
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
+    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
+    .app-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
+    button.chevron{background:none;border:0;padding:4px 2px;cursor:pointer;font-family:inherit;}
+    h1.hdr-title{margin:0;}
+    details.pages .menu :focus-visible{outline-color:#0072CE;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    .skip:focus{left:.5rem;}
+    main:focus,[role=main]:focus{outline:none;}
+    /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
+    button.i{border:0;padding:0;font-family:inherit;line-height:1;}
+    button.i::before{content:"";position:absolute;inset:-5px;}
+    .i.tip-off::after{display:none!important;}
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
 
 <!-- ── HEADER ──────────────────────────────────────────── -->
-<div class="app-header">
+<header class="app-header">
   <div class="hdr-l">
     <a class="hdr-logo" href="https://www.trpa.gov" target="_blank" rel="noopener">
       <img src="trpa-logo-color.png" alt="TRPA"/>
     </a>
     <div class="hdr-titles">
-      <div class="hdr-title">Origin Destination Index for Services</div>
+      <h1 class="hdr-title">Origin Destination Index for Services</h1>
       <div class="hdr-sub">PROTECT &middot; Access to Critical Locations &middot; RA2CE Routed Trips</div>
     </div>
   </div>
@@ -571,9 +585,9 @@
     <div class="live-badge"><div class="live-dot"></div>Live</div>
     <details class="pages" id="pages"><summary>Pages</summary><nav class="menu" aria-label="Site"><div class="g"><a href="../index.html">Home</a><a href="index.html">All pages</a></div><div class="g"><b>Engagement</b><a href="vulnerability-assessment-feedback.html">Vulnerability assessment feedback</a><a href="workshop-feedback-explorer.html">Feedback explorer</a></div><div class="g"><b>Lessons from past emergencies</b><a href="baseline-assessment.html">Baseline assessment</a></div><div class="g"><b>Resilience plan (TRIP)</b><a href="vulnerability-assessment.html">Vulnerability assessment</a><a href="vulnerability-assessment-guide.html">Vulnerability assessment guide</a><a href="criticality-assessment.html">Criticality assessment</a><a href="od-services-index.html" class="on" aria-current="page">Access to services</a><a href="scoring-rubrics.html">Scoring rubrics</a></div><div class="g"><b>TRIP data and evidence</b><a href="references.html">References</a><a href="reference-hub.html">Reference hub</a><a href="climate-data.html">Climate inputs</a><a href="historic-hazards.html">Historic hazards</a><a href="tahoe-precip-events.html">Storm events</a></div></nav></details>
   </div>
-</div>
+</header>
 
-<div class="app-body">
+<main class="app-body" id="main" tabindex="-1">
 
   <!-- ── LEFT PANEL ──────────────────────────────────────── -->
   <div class="left-panel">
@@ -581,8 +595,8 @@
     <div class="norm-bar">
       <span class="norm-lbl">Trip Ranking<button class="info-btn" data-info="ranking"></button></span>
       <div class="norm-btns">
-        <button class="rank-btn active" data-rank="traffic">Traffic</button>
-        <button class="rank-btn" data-rank="prioritarian">Prioritarian</button>
+        <button class="rank-btn active" data-rank="traffic" aria-pressed="true">Traffic</button>
+        <button class="rank-btn" data-rank="prioritarian" aria-pressed="false">Prioritarian</button>
       </div>
       <div class="norm-note" id="rank-note">
         Every resident counts once: the routed trip counts with no weighting.
@@ -593,7 +607,7 @@
       <span class="norm-lbl">Map View<button class="info-btn" data-info="view"></button></span>
       <div class="view-btns" id="view-btns"></div>
       <div class="norm-btns" style="margin-top:6px">
-        <button class="map-btn" id="hillshade-btn">Terrain (hillshade)</button>
+        <button class="map-btn" id="hillshade-btn" aria-pressed="false">Terrain (hillshade)</button>
       </div>
     </div>
 
@@ -636,9 +650,9 @@
     </div>
   </div>
 
-</div><!-- /app-body -->
+</main><!-- /app-body -->
 
-<div class="info-pop hidden" id="info-pop"></div>
+<div class="info-pop hidden" id="info-pop" role="status" aria-live="polite"></div>
 
 <script>
 require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers/TileLayer","esri/popup/content/CustomContent"], (Map, MapView, GeoJSONLayer, TileLayer, CustomContent) => {
@@ -669,17 +683,17 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
           <span class="si-name">${d.label}</span>
           <button class="info-btn" data-info="${d.key}"></button>
           <span class="si-badge" id="sidisp-${d.key}">${w}</span>
-          <span class="chevron">&#9660;</span>
+          <button type="button" class="chevron" id="chev-${d.key}" aria-expanded="true" aria-controls="body-${d.key}" aria-label="${d.label}: show or hide the weight">&#9660;</button>
         </div>
-        <div class="si-body">
+        <div class="si-body" id="body-${d.key}">
           <div class="si-wt-row">
             <span class="si-wt-label">Weight</span>
-            <input type="range" id="siw-${d.key}" min="0" max="1" step="0.01" value="${w}" style="flex:1">
+            <input type="range" id="siw-${d.key}" min="0" max="1" step="0.01" value="${w}" style="flex:1" aria-label="${d.label} weight">
             <span class="si-wt-val" id="siwv-${d.key}">${w}</span>
           </div>
           <div class="si-meta">
             <span class="si-field" id="field-${d.key}">traffic_${d.base}</span>
-            <button class="invert-pill off" id="inv-${d.key}">INV</button>
+            <button class="invert-pill off" id="inv-${d.key}" aria-pressed="false" aria-label="Invert ${d.label}">INV</button>
           </div>
           <div class="si-stat" id="stat-${d.key}"></div>
         </div>
@@ -687,9 +701,9 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
   }).join("");
 
   document.getElementById("view-btns").innerHTML =
-    `<button class="view-btn wide active" data-sym="od" style="--sym-color: var(--navy)">
+    `<button class="view-btn wide active" data-sym="od" aria-pressed="true" style="--sym-color: var(--navy)">
        <span class="sym-swatch"></span>OD Services Index</button>`
-    + DESTS.map(d => `<button class="view-btn" data-sym="${d.key}" style="--sym-color: ${d.color}">
+    + DESTS.map(d => `<button class="view-btn" data-sym="${d.key}" aria-pressed="false" style="--sym-color: ${d.color}">
        <span class="sym-swatch"></span>${d.short}</button>`).join("");
 
   // ═══════════════════════════════════════════════════════
@@ -862,6 +876,7 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
       e.stopPropagation();
       invertFlags[d.key] = !invertFlags[d.key];
       e.currentTarget.className = `invert-pill ${invertFlags[d.key] ? 'on' : 'off'}`;
+      e.currentTarget.setAttribute("aria-pressed", String(invertFlags[d.key]));
       updateMap();
     });
   });
@@ -869,15 +884,16 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
   document.querySelectorAll(".rank-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       rankMode = btn.dataset.rank;
-      document.querySelectorAll(".rank-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      document.querySelectorAll(".rank-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+      btn.classList.add("active"); btn.setAttribute("aria-pressed", "true");
       document.getElementById("rank-note").textContent = RANKINGS[rankMode].note;
       renderFieldStats();
       updateMap();
     });
   });
 
-  window.toggleCard = key => document.getElementById(`card-${key}`).classList.toggle("collapsed");
+  window.toggleCard = key => { const shut = document.getElementById(`card-${key}`).classList.toggle("collapsed");
+    document.getElementById(`chev-${key}`).setAttribute("aria-expanded", String(!shut)); };
 
   // ═══════════════════════════════════════════════════════
   //  INFO POPOVERS
@@ -984,7 +1000,7 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
 
   function hideInfo() {
     infoPop.classList.add("hidden");
-    document.querySelectorAll(".info-btn.open").forEach(b => b.classList.remove("open"));
+    document.querySelectorAll(".info-btn.open").forEach(b => { b.classList.remove("open"); b.setAttribute("aria-expanded", "false"); });
     infoAnchor = null;
   }
 
@@ -993,8 +1009,8 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
     if (!item) return;
     infoPop.innerHTML = `<h4>${item.title}</h4>${item.body}`;
     infoPop.classList.remove("hidden");
-    document.querySelectorAll(".info-btn.open").forEach(b => b.classList.remove("open"));
-    btn.classList.add("open");
+    document.querySelectorAll(".info-btn.open").forEach(b => { b.classList.remove("open"); b.setAttribute("aria-expanded", "false"); });
+    btn.classList.add("open"); btn.setAttribute("aria-expanded", "true");
     infoAnchor = btn;
 
     // Prefer the right of the button, fall back to the left, then clamp on screen.
@@ -1011,6 +1027,8 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
   }
 
   document.querySelectorAll(".info-btn").forEach(btn => {
+    btn.type = "button"; btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "About " + ((INFO[btn.dataset.info] || {}).title || "this control"));
     btn.addEventListener("click", e => {
       e.stopPropagation();          // card headers toggle on click
       if (infoAnchor === btn) hideInfo();
@@ -1032,8 +1050,8 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
     const style      = `font-family:'Open Sans','Segoe UI',sans-serif;font-size:12px;color:#003B71;line-height:1.6;`;
     const hrStyle    = `border:none;border-top:1px solid #d0d8e4;margin:6px 0;`;
     const scoreStyle = `font-size:15px;font-weight:700;color:#0072CE;`;
-    const nStyle     = `color:#7a90aa;font-size:11px;`;
-    const metaStyle  = `color:#7a90aa;font-size:11px;margin-bottom:6px;`;
+    const nStyle     = `color:#566a84;font-size:11px;`;
+    const metaStyle  = `color:#566a84;font-size:11px;margin-bottom:6px;`;
     const tripWord   = rankMode === "prioritarian" ? "weighted trips" : "trips";
 
     let html = `<div style="${style}">`;
@@ -1054,7 +1072,7 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
         const raw = attrs[f] != null ? Math.round(attrs[f]).toLocaleString() : "N/A";
         const inv = invertFlags[d.key] ? " &#8597;" : "";
         html += `<div style="color:${d.color};font-weight:700;">${d.label}${inv} `
-             +  `<span style="font-weight:400;font-size:11px;color:#7a90aa;">(wt=${weights[d.key].toFixed(2)})</span></div>`;
+             +  `<span style="font-weight:400;font-size:11px;color:#566a84;">(wt=${weights[d.key].toFixed(2)})</span></div>`;
         html += `<div style="padding-left:10px;color:#3a5278;">${raw} ${tripWord} `
              +  `<span style="${nStyle}">(z=${normValue(f, attrs[f]).toFixed(2)}, `
              +  `score ${destScore(d.key, attrs).toFixed(2)})</span></div>`;
@@ -1125,8 +1143,8 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
   document.querySelectorAll(".view-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       currentSym = btn.dataset.sym;
-      document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      document.querySelectorAll(".view-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+      btn.classList.add("active"); btn.setAttribute("aria-pressed", "true");
       updateMap();
     });
   });
@@ -1143,6 +1161,7 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
   document.getElementById("hillshade-btn").addEventListener("click", e => {
     hillshade.visible = !hillshade.visible;
     e.currentTarget.classList.toggle("active", hillshade.visible);
+    e.currentTarget.setAttribute("aria-pressed", String(hillshade.visible));
   });
 
   const map  = new Map({ basemap: "gray-vector", layers: [hillshade] });
@@ -1209,9 +1228,10 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
       weights[d.key] = 1 / DESTS.length;
       invertFlags[d.key] = false;
       document.getElementById(`inv-${d.key}`).className = "invert-pill off";
+      document.getElementById(`inv-${d.key}`).setAttribute("aria-pressed", "false");
     });
     rankMode = "traffic";
-    document.querySelectorAll(".rank-btn").forEach(b => b.classList.toggle("active", b.dataset.rank === "traffic"));
+    document.querySelectorAll(".rank-btn").forEach(b => { b.classList.toggle("active", b.dataset.rank === "traffic"); b.setAttribute("aria-pressed", String(b.dataset.rank === "traffic")); });
     document.getElementById("rank-note").textContent = RANKINGS.traffic.note;
     renderFieldStats();
     syncSliders();

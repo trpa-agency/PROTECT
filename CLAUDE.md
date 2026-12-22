@@ -233,7 +233,11 @@ PROTECT/
   the tip). Button groups that toggle carry `aria-pressed`, Plotly charts get `role="img"` and an
   `aria-label` from `chartAlt()`, and a grid whose rows do something on click does the same on Enter
   (`onCellKeyDown`; do not set `suppressCellFocus`). The switch off-state track is `#76808c` (3:1 on
-  white). The gated draft pages have not had this pass.
+  white). The 12 gated draft pages had the same pass the same day. Brand colors used as small text
+  fail on white and on their own tints (TRPA Orange is 2.96:1): use the text shades (`#A55418` orange,
+  `#0067BA` blue, `#6F5F7D` purple, `#8C6200` earth) and keep the brand color for fills, borders, and
+  tints. `colorCell()` does this with the `ink()` helper. A Calcite switch, select, or slider needs its
+  own `label` (slider: `min-label`, `max-label`); a wrapping `<label>` does not name it.
 - **Punctuation**: no em-dashes (use a hyphen or colon), following the Reporting house style.
 - **Copy register (all pages, revised Oct. 9, 2026)**: readers are workshop attendees first,
   the consultant and the data team second. Plain, direct, third person: everyday words in the

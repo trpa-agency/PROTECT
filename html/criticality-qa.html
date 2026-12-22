@@ -74,10 +74,9 @@
     .lg-head{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-text);margin:.7rem 0 .1rem;}
     .lg-head:first-child{margin-top:0;}
     .lg-line{flex:0 0 22px;height:4px;border-radius:2px;display:inline-block;box-shadow:0 0 0 1px rgba(4,35,51,.18);}
-    .sw{appearance:none;-webkit-appearance:none;width:30px;height:16px;border-radius:999px;background:#c9d1da;position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;outline:none;}
+    .sw{appearance:none;-webkit-appearance:none;width:30px;height:16px;border-radius:999px;background:#76808c;position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;}
     .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.25);}
     .sw:checked{background:var(--trpa-blue);} .sw:checked::after{left:16px;}
-    .sw:focus-visible{box-shadow:0 0 0 2px var(--trpa-ice);}
     #map-view{flex:1;height:600px;}
     .btn{font:600 .8rem 'Open Sans',sans-serif;color:var(--trpa-blue);background:#fff;border:1px solid var(--trpa-blue);border-radius:6px;padding:.4rem .8rem;cursor:pointer;}
     .btn:hover{background:var(--trpa-blue);color:#fff;}
@@ -130,6 +129,17 @@
       main{padding-left:.9rem;padding-right:.9rem;}
       .cards{grid-template-columns:1fr;}
     }
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
+    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
+    .app-header :focus-visible,.dashboard-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
+    details.pages .menu :focus-visible{outline-color:#0072CE;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    .skip:focus{left:.5rem;}
+    main:focus,[role=main]:focus{outline:none;}
+    /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
+    button.i{border:0;padding:0;font-family:inherit;line-height:1;}
+    button.i::before{content:"";position:absolute;inset:-5px;}
+    .i.tip-off::after{display:none!important;}
   </style>
   <style>
     /* Pages menu in the header (replaces the site nav row) */
@@ -149,6 +159,7 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="app-header">
     <div class="header-content">
@@ -165,7 +176,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <div class="banner">Internal review draft. Three input errors were fixed on Oct. 30, 2026; the segments below are the ones nobody has fixed yet.</div>
     <p class="lead">Each check looks for a street segment whose criticality score does not fit the road: a driveway ranked like a highway, a lone bright block in a quiet neighborhood. Open items come first; click a card to show only those segments on the map and in the table.</p>
     <div class="empty" id="empty" style="display:none"></div>
@@ -347,7 +358,8 @@
         {headerName:"All checks", width:420, valueGetter:p => p.data.flags.map(lbl).join("; ")}];
       // fixed widths with a horizontal scroll: 17 columns do not fit the page width
       gridApi = agGrid.createGrid($("grid"), {columnDefs:cols, rowData:[], defaultColDef:{sortable:true, resizable:true, filter:true, wrapHeaderText:true, autoHeaderHeight:true},
-        animateRows:false, onRowClicked:e => zoomTo(e.data.id)});
+        animateRows:false, onRowClicked:e => zoomTo(e.data.id),
+        onCellKeyDown:e => { if (e.event && e.event.key === "Enter" && e.data) zoomTo(e.data.id); }});
       $("qf").addEventListener("input", e => gridApi.setGridOption("quickFilterText", e.target.value));
       $("csv").addEventListener("click", () => gridApi.exportDataAsCsv({fileName:"criticality_qa.csv"}));
     }

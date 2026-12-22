@@ -80,7 +80,7 @@
     .i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;
        background:var(--trpa-ice);color:var(--trpa-navy);font-size:.6rem;font-weight:700;font-style:normal;
        cursor:help;position:relative;flex-shrink:0;vertical-align:1px;margin-left:.3rem;}
-    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;outline:none;}
+    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;}
     .i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
       background:var(--trpa-navy);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
       font-style:normal;line-height:1.45;width:max-content;max-width:min(280px,calc(100vw - 2rem));text-align:left;white-space:normal;
@@ -119,6 +119,17 @@
       header .header-meta{flex-shrink:0;}
       main{padding-left:.9rem;padding-right:.9rem;}
     }
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
+    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
+    .app-header :focus-visible,.dashboard-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
+    details.pages .menu :focus-visible{outline-color:#0072CE;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    .skip:focus{left:.5rem;}
+    main:focus,[role=main]:focus{outline:none;}
+    /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
+    button.i{border:0;padding:0;font-family:inherit;line-height:1;}
+    button.i::before{content:"";position:absolute;inset:-5px;}
+    .i.tip-off::after{display:none!important;}
   </style>
   <style>
     /* Pages menu in the header (replaces the site nav row) */
@@ -138,6 +149,26 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <script>
+    // text alternative for every Plotly chart: one image named by its heading, traces, and values
+    (function () { if (!window.Plotly) return;
+      const num = v => +(+v).toFixed(1);
+      const alt = gd => { if (!gd || !gd.data) return;
+        const box = gd.closest(".chart-container,.chart"), h = box && box.querySelector("h3"), sub = box && box.querySelector(".chart-sub,.sub");
+        const lt = gd.layout && gd.layout.title && (gd.layout.title.text || gd.layout.title);
+        const title = (h && h.textContent.trim()) || (typeof lt === "string" ? lt : "") || "Chart";
+        const parts = gd.data.slice(0, 6).map(t => { const y = [].filter.call(t.y || t.x || [], v => typeof v === "number" && isFinite(v));
+          if (!y.length) return t.name || "";
+          const body = y.length <= 8 ? y.map(num).join(", ") : num(Math.min.apply(null, y)) + " to " + num(Math.max.apply(null, y)) + " across " + y.length + " points";
+          return (t.name ? t.name + ": " : "") + body; }).filter(Boolean);
+        gd.setAttribute("role", "img");
+        gd.setAttribute("aria-label", (title + ". " + (sub ? sub.textContent.replace(/\s*i\s*$/, "").trim().slice(0, 220) + " " : "") + parts.join("; ")).trim().slice(0, 700)); };
+      ["newPlot", "react"].forEach(fn => { const orig = Plotly[fn];
+        Plotly[fn] = function (div) { const p = orig.apply(this, arguments), gd = typeof div === "string" ? document.getElementById(div) : div;
+          Promise.resolve(p).then(() => alt(gd)).catch(() => {}); return p; }; });
+    })();
+  </script>
 
   <header class="app-header">
     <div class="header-content">
@@ -155,12 +186,12 @@
   </header>
 
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="intro">
       <p class="lede">
         Where the climate numbers behind the <strong>exposure scores</strong> come from, and what is still being decided.
         The page covers the sources, the metrics computed from them, the NOAA Atlas 14 design storms, and the open
-        decisions.<i class="i" tabindex="0" data-tip="Data preparation runs in the climate/ pipeline of the PROTECT repository. Raw downloads are never published; only reviewed summary products reach this page.">i</i>
+        decisions.<button type="button" class="i" data-tip="Data preparation runs in the climate/ pipeline of the PROTECT repository. Raw downloads are never published; only reviewed summary products reach this page." aria-label="More information" aria-describedby="tip-s1">i</button><span id="tip-s1" hidden>Data preparation runs in the climate/ pipeline of the PROTECT repository. Raw downloads are never published; only reviewed summary products reach this page.</span>
       </p>
     </section>
 
@@ -188,7 +219,7 @@
         <div class="panel">
           <h2>What the climate data is for</h2>
           <p>
-            Climate data sets the <strong>exposure</strong> side of each vulnerability score: how much each climate stressor is expected to change at each asset's location under future scenarios. Sensitivity describes the asset as it is today, and criticality is reported alongside the score, never multiplied into it.<i class="i" tabindex="0" data-tip="Component 2, the system-wide indicator-based vulnerability assessment, scores each hazard-asset pair as Vulnerability = (Exposure Score x wE) + (Sensitivity Score x wS), with weights set per pair. Sensitivity is based on asset attributes such as material, size, and condition. Criticality (component 1) comes from the separate network assessment and is never a multiplier. Network redundancy is handled in the component 3 disruption scenarios (RA2CE), not as a separate sub-index.">i</i>
+            Climate data sets the <strong>exposure</strong> side of each vulnerability score: how much each climate stressor is expected to change at each asset's location under future scenarios. Sensitivity describes the asset as it is today, and criticality is reported alongside the score, never multiplied into it.<button type="button" class="i" data-tip="Component 2, the system-wide indicator-based vulnerability assessment, scores each hazard-asset pair as Vulnerability = (Exposure Score x wE) + (Sensitivity Score x wS), with weights set per pair. Sensitivity is based on asset attributes such as material, size, and condition. Criticality (component 1) comes from the separate network assessment and is never a multiplier. Network redundancy is handled in the component 3 disruption scenarios (RA2CE), not as a separate sub-index." aria-label="More information" aria-describedby="tip-s2">i</button><span id="tip-s2" hidden>Component 2, the system-wide indicator-based vulnerability assessment, scores each hazard-asset pair as Vulnerability = (Exposure Score x wE) + (Sensitivity Score x wS), with weights set per pair. Sensitivity is based on asset attributes such as material, size, and condition. Criticality (component 1) comes from the separate network assessment and is never a multiplier. Network redundancy is handled in the component 3 disruption scenarios (RA2CE), not as a separate sub-index.</span>
           </p>
           <div class="flow">
             <span class="step">Sources (LOCA2, WRF, gridMET, Atlas 14)</span><span class="arrow">&rarr;</span>
@@ -221,11 +252,11 @@
           <h2>How climate data becomes an exposure score</h2>
           <p>Raw grids never reach the Risk Index Tool. Five pipeline steps turn projections into a per-asset exposure score.</p>
           <div class="flow" style="margin:.9rem 0 1.1rem;">
-            <span class="step">1. Downscale to the basin<i class="i" tabindex="0" data-tip="CMIP6 global models are downscaled statistically (LOCA2, 6 km daily, full bi-state area) and dynamically (WRF, hourly, explicit storm physics). The pipeline pulls the TRPA boundary plus a 10 km buffer, which keeps US-50, SR-89, SR-28, SR-207, SR-267, and SR-431 inside the analysis.">i</i></span><span class="arrow">&rarr;</span>
-            <span class="step">2. Compute metrics<i class="i" tabindex="0" data-tip="Each model's 156 years of simulated daily weather compress into a small set of metrics per grid cell: growth in the extreme storm, shift in the hottest day, loss of snowpack. Each metric is computed for three 30-year horizons against the 1981-2010 baseline under SSP2-4.5 and SSP3-7.0.">i</i></span><span class="arrow">&rarr;</span>
-            <span class="step">3. Ensemble<i class="i" tabindex="0" data-tip="Five models selected for skill over California (the Cal-Adapt General Use Projections) run through every metric. Exposure scoring uses the ensemble median; the 10th to 90th percentile spread is carried alongside as the uncertainty band.">i</i></span><span class="arrow">&rarr;</span>
-            <span class="step">4. Sample per asset<i class="i" tabindex="0" data-tip="Each culvert, bridge, road segment, and transit facility samples the metric grids at its location. The resulting climate columns are added to the asset table that carries condition and criticality attributes.">i</i></span><span class="arrow">&rarr;</span>
-            <span class="step">5. Score exposure<i class="i" tabindex="0" data-tip="Per hazard, the climate columns are classed to an exposure score and combined with sensitivity through the per-pair weights to give the vulnerability score. Criticality is assessed separately. Exposure is where the future enters; sensitivity and criticality describe the asset as it is today.">i</i></span>
+            <span class="step">1. Downscale to the basin<button type="button" class="i" data-tip="CMIP6 global models are downscaled statistically (LOCA2, 6 km daily, full bi-state area) and dynamically (WRF, hourly, explicit storm physics). The pipeline pulls the TRPA boundary plus a 10 km buffer, which keeps US-50, SR-89, SR-28, SR-207, SR-267, and SR-431 inside the analysis." aria-label="More information" aria-describedby="tip-s3">i</button><span id="tip-s3" hidden>CMIP6 global models are downscaled statistically (LOCA2, 6 km daily, full bi-state area) and dynamically (WRF, hourly, explicit storm physics). The pipeline pulls the TRPA boundary plus a 10 km buffer, which keeps US-50, SR-89, SR-28, SR-207, SR-267, and SR-431 inside the analysis.</span></span><span class="arrow">&rarr;</span>
+            <span class="step">2. Compute metrics<button type="button" class="i" data-tip="Each model's 156 years of simulated daily weather compress into a small set of metrics per grid cell: growth in the extreme storm, shift in the hottest day, loss of snowpack. Each metric is computed for three 30-year horizons against the 1981-2010 baseline under SSP2-4.5 and SSP3-7.0." aria-label="More information" aria-describedby="tip-s4">i</button><span id="tip-s4" hidden>Each model's 156 years of simulated daily weather compress into a small set of metrics per grid cell: growth in the extreme storm, shift in the hottest day, loss of snowpack. Each metric is computed for three 30-year horizons against the 1981-2010 baseline under SSP2-4.5 and SSP3-7.0.</span></span><span class="arrow">&rarr;</span>
+            <span class="step">3. Ensemble<button type="button" class="i" data-tip="Five models selected for skill over California (the Cal-Adapt General Use Projections) run through every metric. Exposure scoring uses the ensemble median; the 10th to 90th percentile spread is carried alongside as the uncertainty band." aria-label="More information" aria-describedby="tip-s5">i</button><span id="tip-s5" hidden>Five models selected for skill over California (the Cal-Adapt General Use Projections) run through every metric. Exposure scoring uses the ensemble median; the 10th to 90th percentile spread is carried alongside as the uncertainty band.</span></span><span class="arrow">&rarr;</span>
+            <span class="step">4. Sample per asset<button type="button" class="i" data-tip="Each culvert, bridge, road segment, and transit facility samples the metric grids at its location. The resulting climate columns are added to the asset table that carries condition and criticality attributes." aria-label="More information" aria-describedby="tip-s6">i</button><span id="tip-s6" hidden>Each culvert, bridge, road segment, and transit facility samples the metric grids at its location. The resulting climate columns are added to the asset table that carries condition and criticality attributes.</span></span><span class="arrow">&rarr;</span>
+            <span class="step">5. Score exposure<button type="button" class="i" data-tip="Per hazard, the climate columns are classed to an exposure score and combined with sensitivity through the per-pair weights to give the vulnerability score. Criticality is assessed separately. Exposure is where the future enters; sensitivity and criticality describe the asset as it is today." aria-label="More information" aria-describedby="tip-s7">i</button><span id="tip-s7" hidden>Per hazard, the climate columns are classed to an exposure score and combined with sensitivity through the per-pair weights to give the vulnerability score. Criticality is assessed separately. Exposure is where the future enters; sensitivity and criticality describe the asset as it is today.</span></span>
           </div>
           <h3>Worked example: a culvert on SR-89</h3>
           <p>
@@ -237,7 +268,7 @@
               depth near four inches. The LOCA2 ensemble projects that mid-century storms of that rank carry more
               water, so the change factor scales the design depth up and the culvert's capacity margin shrinks. The
               margin change sets the exposure score. Combined with the culvert's condition (sensitivity), it gives
-              the vulnerability score. The criticality of the road it drains is read alongside that score.<i class="i" tabindex="0" data-tip="Where WRF hourly intensity is available, the same logic applies to short-duration bursts instead of daily totals. Short bursts are what overtop inlets.">i</i>
+              the vulnerability score. The criticality of the road it drains is read alongside that score.<button type="button" class="i" data-tip="Where WRF hourly intensity is available, the same logic applies to short-duration bursts instead of daily totals. Short bursts are what overtop inlets." aria-label="More information" aria-describedby="tip-s8">i</button><span id="tip-s8" hidden>Where WRF hourly intensity is available, the same logic applies to short-duration bursts instead of daily totals. Short bursts are what overtop inlets.</span>
             </p>
           </calcite-block>
           <h3>Where it lands</h3>
@@ -268,7 +299,7 @@
           <h2>What the pipeline computes</h2>
           <p>
             The numbers derived from the climate grids and the hazard each one feeds. Every value is the median
-            (middle value) of the five models, with the 10th to 90th percentile range kept as the uncertainty band.<i class="i" tabindex="0" data-tip="Each metric is computed per scenario and horizon on the common grid, then summarized across the ensemble as the median with 10th and 90th percentile bounds.">i</i>
+            (middle value) of the five models, with the 10th to 90th percentile range kept as the uncertainty band.<button type="button" class="i" data-tip="Each metric is computed per scenario and horizon on the common grid, then summarized across the ensemble as the median with 10th and 90th percentile bounds." aria-label="More information" aria-describedby="tip-s9">i</button><span id="tip-s9" hidden>Each metric is computed per scenario and horizon on the common grid, then summarized across the ensemble as the median with 10th and 90th percentile bounds.</span>
           </p>
           <table class="ref">
             <thead><tr><th>Metric</th><th>Definition</th><th>Primary hazard-asset use</th><th>Source</th><th>Phase</th></tr></thead>
@@ -295,7 +326,7 @@
           <p>
             The basin-wide value of each metric under each scenario and horizon: the median of the five models
             with the 10th to 90th percentile band. These are averages over the whole study area; the per-asset
-            values in the Risk Index Tool vary around them.<i class="i" tabindex="0" data-tip="Values are spatial means over the clipped study area (the TRPA boundary plus a 10 km buffer), per scenario and 30-year horizon, summarized across GCMs as the ensemble median with the 10th to 90th percentile band.">i</i>
+            values in the Risk Index Tool vary around them.<button type="button" class="i" data-tip="Values are spatial means over the clipped study area (the TRPA boundary plus a 10 km buffer), per scenario and 30-year horizon, summarized across GCMs as the ensemble median with the 10th to 90th percentile band." aria-label="More information" aria-describedby="tip-s10">i</button><span id="tip-s10" hidden>Values are spatial means over the clipped study area (the TRPA boundary plus a 10 km buffer), per scenario and 30-year horizon, summarized across GCMs as the ensemble median with the 10th to 90th percentile band.</span>
           </p>
           <div id="proj-pending" class="note" style="display:none;">
             The first full pipeline run has not been published here; the charts fill in when the reviewed summary from <code>climate/notebooks/05_transform.ipynb</code> (final cell) is embedded.
@@ -317,10 +348,10 @@
           <p>
             How much rain the historical record says falls at eight basin locations for storms of a given length
             and rarity, from NOAA Atlas 14. Depths are in inches as published, with a millimeter conversion for
-            the pipeline.<i class="i" tabindex="0" data-tip="Precipitation depth-duration-frequency estimates from the NWS Precipitation Frequency Data Server (partial duration series, mean estimates). California points fall in Atlas 14 Volume 6, Nevada points in Volume 1.">i</i>
+            the pipeline.<button type="button" class="i" data-tip="Precipitation depth-duration-frequency estimates from the NWS Precipitation Frequency Data Server (partial duration series, mean estimates). California points fall in Atlas 14 Volume 6, Nevada points in Volume 1." aria-label="More information" aria-describedby="tip-s11">i</button><span id="tip-s11" hidden>Precipitation depth-duration-frequency estimates from the NWS Precipitation Frequency Data Server (partial duration series, mean estimates). California points fall in Atlas 14 Volume 6, Nevada points in Volume 1.</span>
           </p>
           <div class="note">
-            Atlas 14 assumes the past represents the future, so the pipeline scales its depths by a change factor from the LOCA2 ensemble until the non-stationary NOAA Atlas 15 is published for California and Nevada (currently pilot only).<i class="i" tabindex="0" data-tip="Atlas 14 is stationary: it assumes the historical record represents the future. Atlas 15 is its non-stationary successor.">i</i>
+            Atlas 14 assumes the past represents the future, so the pipeline scales its depths by a change factor from the LOCA2 ensemble until the non-stationary NOAA Atlas 15 is published for California and Nevada (currently pilot only).<button type="button" class="i" data-tip="Atlas 14 is stationary: it assumes the historical record represents the future. Atlas 15 is its non-stationary successor." aria-label="More information" aria-describedby="tip-s12">i</button><span id="tip-s12" hidden>Atlas 14 is stationary: it assumes the historical record represents the future. Atlas 15 is its non-stationary successor.</span>
           </div>
           <div class="toolbar">
             <input id="ddf-qf" class="qf" type="text" placeholder="Filter by point, duration, or return period" aria-label="Filter design-storm depths" />
@@ -338,21 +369,21 @@
           <p>
             The California-only product (LOCA2-Hybrid) would leave the Nevada side of the basin unscored, so every
             asset is scored from the LOCA2 North America product, about 6 km cells, which covers the whole study
-            area.<i class="i" tabindex="0" data-tip="Unscored areas would include the east shore, Incline Village, Kingsbury, and the Mt. Rose corridor. The LOCA2 North America product is the 1/16-degree grid on a western-US domain, pulled from the Cal-Adapt open S3 archive. LOCA2-Hybrid is retained as an optional California-side sensitivity layer only; it is the same 1/16-degree grid, not 3 km as often described.">i</i>
+            area.<button type="button" class="i" data-tip="Unscored areas would include the east shore, Incline Village, Kingsbury, and the Mt. Rose corridor. The LOCA2 North America product is the 1/16-degree grid on a western-US domain, pulled from the Cal-Adapt open S3 archive. LOCA2-Hybrid is retained as an optional California-side sensitivity layer only; it is the same 1/16-degree grid, not 3 km as often described." aria-label="More information" aria-describedby="tip-s13">i</button><span id="tip-s13" hidden>Unscored areas would include the east shore, Incline Village, Kingsbury, and the Mt. Rose corridor. The LOCA2 North America product is the 1/16-degree grid on a western-US domain, pulled from the Cal-Adapt open S3 archive. LOCA2-Hybrid is retained as an optional California-side sensitivity layer only; it is the same 1/16-degree grid, not 3 km as often described.</span>
           </p>
           <h3>WRF covers one future scenario</h3>
           <p>
-            The dynamically downscaled WRF data exists for the historical period and SSP3-7.0 only.<i class="i" tabindex="0" data-tip="This affects hourly precipitation intensity, snow water equivalent, and wind. Any WRF-derived metric shown beside two-scenario LOCA2 results carries this footnote.">i</i>
+            The dynamically downscaled WRF data exists for the historical period and SSP3-7.0 only.<button type="button" class="i" data-tip="This affects hourly precipitation intensity, snow water equivalent, and wind. Any WRF-derived metric shown beside two-scenario LOCA2 results carries this footnote." aria-label="More information" aria-describedby="tip-s14">i</button><span id="tip-s14" hidden>This affects hourly precipitation intensity, snow water equivalent, and wind. Any WRF-derived metric shown beside two-scenario LOCA2 results carries this footnote.</span>
           </p>
           <h3>Units and conversions</h3>
           <p>
-            Every unit conversion is checked automatically on each run.<i class="i" tabindex="0" data-tip="LOCA2 precipitation arrives as kg m-2 s-1 and converts to mm/day by a factor of 86,400. Temperatures arrive in Kelvin and convert to degrees C. WRF precipitation is run-accumulated and is differenced to hourly rates.">i</i>
+            Every unit conversion is checked automatically on each run.<button type="button" class="i" data-tip="LOCA2 precipitation arrives as kg m-2 s-1 and converts to mm/day by a factor of 86,400. Temperatures arrive in Kelvin and convert to degrees C. WRF precipitation is run-accumulated and is differenced to hourly rates." aria-label="More information" aria-describedby="tip-s15">i</button><span id="tip-s15" hidden>LOCA2 precipitation arrives as kg m-2 s-1 and converts to mm/day by a factor of 86,400. Temperatures arrive in Kelvin and convert to degrees C. WRF precipitation is run-accumulated and is differenced to hourly rates.</span>
           </p>
           <h3>Record keeping</h3>
           <p>
             Every download is logged in a manifest, and raw subsets stay on local disk; full methods are in
             <a href="https://github.com/trpa-agency/PROTECT/blob/main/climate/docs/METHODS.md" target="_blank" rel="noopener" style="color:var(--trpa-blue);font-weight:600;">climate/docs/METHODS.md</a>.
-            The extraction spec is a <strong>placeholder pending consultant review</strong>.<i class="i" tabindex="0" data-tip="The manifest records source URL, size, checksum, and retrieval date. Only reviewed summary products are published. The spec (scenarios, ensemble, metrics) lives in climate/config.yaml.">i</i>
+            The extraction spec is a <strong>placeholder pending consultant review</strong>.<button type="button" class="i" data-tip="The manifest records source URL, size, checksum, and retrieval date. Only reviewed summary products are published. The spec (scenarios, ensemble, metrics) lives in climate/config.yaml." aria-label="More information" aria-describedby="tip-s16">i</button><span id="tip-s16" hidden>The manifest records source URL, size, checksum, and retrieval date. Only reviewed summary products are published. The spec (scenarios, ensemble, metrics) lives in climate/config.yaml.</span>
           </p>
           <h3>Known caveats</h3>
           <ul>
@@ -372,11 +403,11 @@
           <table class="ref">
             <thead><tr><th>No.</th><th>Decision</th><th>Current lean</th><th>Who</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td>Headline scenario for exposure scoring<i class="i" tabindex="0" data-tip="The scenario-mismatch concern came from a commercial flood dataset that offered SSP1-2.6, SSP2-4.5, and SSP5-8.5. That dataset is not being acquired (decided Oct. 8, 2026), so the pipeline's own pair of scenarios stands. The landslide precipitation-change indicator in the draft methodology cites RCP4.5/SSP2-4.5 and RCP8.5/SSP5-8.5; SSP2-4.5 is shared, and SSP3-7.0 is the pipeline's high pathway.">i</i></td><td>SSP3-7.0 as the headline, SSP2-4.5 as the sensitivity case; confirm with the consultant for the landslide precipitation indicator</td><td>TRPA and ICF</td></tr>
+              <tr><td>1</td><td>Headline scenario for exposure scoring<button type="button" class="i" data-tip="The scenario-mismatch concern came from a commercial flood dataset that offered SSP1-2.6, SSP2-4.5, and SSP5-8.5. That dataset is not being acquired (decided Oct. 8, 2026), so the pipeline's own pair of scenarios stands. The landslide precipitation-change indicator in the draft methodology cites RCP4.5/SSP2-4.5 and RCP8.5/SSP5-8.5; SSP2-4.5 is shared, and SSP3-7.0 is the pipeline's high pathway." aria-label="More information" aria-describedby="tip-s17">i</button><span id="tip-s17" hidden>The scenario-mismatch concern came from a commercial flood dataset that offered SSP1-2.6, SSP2-4.5, and SSP5-8.5. That dataset is not being acquired (decided Oct. 8, 2026), so the pipeline's own pair of scenarios stands. The landslide precipitation-change indicator in the draft methodology cites RCP4.5/SSP2-4.5 and RCP8.5/SSP5-8.5; SSP2-4.5 is shared, and SSP3-7.0 is the pipeline's high pathway.</span></td><td>SSP3-7.0 as the headline, SSP2-4.5 as the sensitivity case; confirm with the consultant for the landslide precipitation indicator</td><td>TRPA and ICF</td></tr>
               <tr><td>2</td><td>Headline planning horizon</td><td>2040-2069, with 2020-2049 for near-term priorities</td><td>TRPA and ICF</td></tr>
               <tr><td>3</td><td>How raw exposure values become scores</td><td>Fixed physical thresholds per hazard (defensible in workshops) or percentile rank across assets</td><td>ICF proposal, TRPA review</td></tr>
               <tr><td>4</td><td>SWE summary metric for snow and avalanche exposure</td><td>Candidates: April 1 SWE, peak SWE, snow-season length; to be confirmed at the consultant sync</td><td>ICF</td></tr>
-              <tr><td>5</td><td>Atlas 14 change-factor method<i class="i" tabindex="0" data-tip="With no commercial flood model (decided Oct. 8, 2026) the double-counting concern is closed. The change factor scales the Atlas 14 intensities that feed the culvert loading ratio for the 2050 and 2080 horizons, and is the only climate adjustment on the flood pairs.">i</i></td><td>Scale published depths by the ensemble change in extreme daily precipitation; provisional until Atlas 15</td><td>TRPA</td></tr>
+              <tr><td>5</td><td>Atlas 14 change-factor method<button type="button" class="i" data-tip="With no commercial flood model (decided Oct. 8, 2026) the double-counting concern is closed. The change factor scales the Atlas 14 intensities that feed the culvert loading ratio for the 2050 and 2080 horizons, and is the only climate adjustment on the flood pairs." aria-label="More information" aria-describedby="tip-s18">i</button><span id="tip-s18" hidden>With no commercial flood model (decided Oct. 8, 2026) the double-counting concern is closed. The change factor scales the Atlas 14 intensities that feed the culvert loading ratio for the 2050 and 2080 horizons, and is the only climate adjustment on the flood pairs.</span></td><td>Scale published depths by the ensemble change in extreme daily precipitation; provisional until Atlas 15</td><td>TRPA</td></tr>
               <tr><td>6</td><td>Hourly-intensity model subset</td><td>Three of five GCMs to limit data volume; expand if intensity metrics prove decisive</td><td>TRPA</td></tr>
             </tbody>
           </table>
@@ -491,10 +522,17 @@
     // ---------- HELPERS ----------
     // AG Grid 31.3.2 in this environment does not render cellRenderer output,
     // so color category columns via cellStyle instead.
+    // text shade of a category color: darkened until it reads at 4.5:1 on its own 8 percent tint (WCAG AA)
+    const ink = (() => { const memo = {}, lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+      const lum = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]);
+      return hex => { if (memo[hex]) return memo[hex]; const m = /^#([0-9a-f]{6})$/i.exec(hex); if (!m) return hex;
+        const rgb = [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16)), bg = lum(rgb.map(v => v * .08 + 255 * .92)); let k = 1, c = rgb;
+        while (k > 0 && (bg + .05) / (lum(c) + .05) < 4.6) { k -= .02; c = rgb.map(v => v * k); }
+        return memo[hex] = "#" + c.map(v => Math.round(v).toString(16).padStart(2, "0")).join(""); }; })();
     function colorCell(map){
       return p => {
         const c = (typeof map === "function") ? map(p.value) : map[p.value];
-        return c ? { color:c, background:c+"14", fontWeight:"600" } : null;
+        return c ? { color:ink(c), background:c+"14", fontWeight:"600" } : null;
       };
     }
     const statusColor = {"In pipeline":"#4A6118", "Downloaded":"#0072CE", "Stub":"#E87722",
@@ -582,6 +620,12 @@
     (function(){ const p = document.getElementById("pages"); if (!p) return;
       document.addEventListener("click", e => { if (p.open && !p.contains(e.target)) p.open = false; });
       document.addEventListener("keydown", e => { if (e.key === "Escape") p.open = false; }); })();
+  </script>
+  <script>
+    // Escape hides an open tip until the pointer or focus leaves it
+    document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return;
+      document.querySelectorAll(".i:hover,.i:focus").forEach(function (el) { el.classList.add("tip-off");
+        var back = function () { el.classList.remove("tip-off"); }; el.addEventListener("mouseleave", back, {once:true}); el.addEventListener("blur", back, {once:true}); }); });
   </script>
 </body>
 </html>
