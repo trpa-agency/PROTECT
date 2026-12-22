@@ -15,6 +15,12 @@
    popup     false on a page that draws its own cards and has turned the view's popups off.
    describe  optional (event, graphic) => text for the screen reader announcement. Without it the
              popup's title is read, or the graphic's name.
+   keys      optional (keydown event) => true when the page handled the key itself. It runs before
+             everything else on the map, the ArcGIS tools included, so a page mode (drawing an area)
+             can take Enter, Backspace, and the like for as long as it lasts.
+
+   mapKeys returns a small controller: say(text) reads a message out, and hint(text) swaps the hint
+   bar and the map's label for a mode's own instructions and keeps the bar up (hint("") restores it).
 
    Enter looks at the center and at two small rings around it (6 and 12 px), so a thin road or a
    six-pixel culvert does not need a pixel-perfect stop. A marker in the ring wins over a line, and an
@@ -35,6 +41,7 @@
       "pointer-events:none;display:none;z-index:1;text-align:center}" +
     ".mk-on .mk-target,.mk-on .mk-hint{display:block}" +
     ".mk-on.mk-quiet .mk-hint{display:none}" +
+    ".mk-on.mk-keep .mk-hint{display:block}" +
     ".mk-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}";
 
   function addCss() {
@@ -53,15 +60,25 @@
   function attach(view, opts) {
     opts = opts || {};
     var handlers = [].concat(opts.click || []);
+    // usable at once: what is asked for before the view is ready is applied when it is
+    var pending = { hint: "" };
+    var api = { say: function () {}, hint: function (t) { pending.hint = t || ""; } };
     addCss();
     view.when(function () {
       var surface = view.container.querySelector(".esri-view-surface"); if (!surface) return;
       var root = surface.parentElement;
       var live = el("div", "mk-live"); live.setAttribute("role", "status"); live.setAttribute("aria-live", "polite");
-      root.appendChild(el("div", "mk-target")); root.appendChild(el("div", "mk-hint", HINT)); root.appendChild(live);
+      var hintEl = el("div", "mk-hint", HINT);
+      root.appendChild(el("div", "mk-target")); root.appendChild(hintEl); root.appendChild(live);
       surface.setAttribute("aria-label", opts.label || ("Map. " + HINT));
 
       var say = function (t) { live.textContent = ""; setTimeout(function () { live.textContent = t; }, 60); };
+      api.say = say;
+      api.hint = function (t) {
+        t = t || ""; hintEl.textContent = t || HINT; root.classList.toggle("mk-keep", !!t);
+        surface.setAttribute("aria-label", t ? "Map. " + t : (opts.label || ("Map. " + HINT)));
+      };
+      if (pending.hint) api.hint(pending.hint);
       var hintTimer = 0;
       var show = function (on) {
         if (on && !root.classList.contains("mk-on")) { root.classList.remove("mk-quiet"); clearTimeout(hintTimer); hintTimer = setTimeout(function () { root.classList.add("mk-quiet"); }, 8000); }
@@ -121,6 +138,12 @@
         }, function (e) { busy = false; console.warn("map-keys", e); });
       };
 
+      // a page mode gets the key first, on the way down to the map, so the ArcGIS tools never see it
+      if (opts.keys) root.addEventListener("keydown", function (e) {
+        if (e.target !== surface || e.altKey || e.ctrlKey || e.metaKey) return;
+        var took = false; try { took = opts.keys(e) === true; } catch (err) { console.warn("map-keys keys", err); }
+        if (took) { show(true); e.preventDefault(); e.stopPropagation(); }
+      }, true);
       surface.addEventListener("keydown", function (e) {
         if (e.target !== surface || e.altKey || e.ctrlKey || e.metaKey) return;
         show(true);
@@ -129,6 +152,7 @@
       });
       attach.views.push(view);
     });
+    return api;
   }
   attach.views = [];   // for the console and for tests
   window.mapKeys = attach;

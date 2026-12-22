@@ -245,8 +245,11 @@ PROTECT/
   that draw their own cards). A marker in the ring wins over a line; Escape closes the popup; the result
   is read out through a live region. A new map page does the same, and a click handler is a named
   function so it can be passed in. On `vulnerability-assessment.html` a table row runs the full click
-  action through `ctx.pick` (popup plus the drainage area or the 300 ft buffer). Not covered: drawing a
-  flooded area on the Feedback page still needs a pointer.
+  action through `ctx.pick` (popup plus the drainage area or the 300 ft buffer). A page mode can take
+  the keys for as long as it lasts (the `keys` option, and `hint()` on the controller `mapKeys` returns): on the
+  Feedback page, while a flooded area is being drawn, Enter sets a corner at the ring, Backspace removes the last
+  one, and Shift and Enter or the Finish area button closes the shape (`drawKeys`, `kbRing`). The ArcGIS sketch
+  tool cannot place a corner without a pointer, so any new drawing tool needs the same treatment.
 - **Punctuation**: no em-dashes (use a hyphen or colon), following the Reporting house style.
 - **Copy register (all pages, revised Oct. 9, 2026)**: readers are workshop attendees first,
   the consultant and the data team second. Plain, direct, third person: everyday words in the
