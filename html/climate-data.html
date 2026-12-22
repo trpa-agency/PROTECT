@@ -24,72 +24,76 @@
   <!-- Open Sans (TRPA web font) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
+    /* Connecting Tahoe palette (TRPA design system, tools repo assets/trpa-tokens.css, data-brand="connecting-tahoe").
+       The --trpa-* colors that remain are data colors. */
     :root {
-      --trpa-blue:#0072CE; --trpa-navy:#003B71; --trpa-earth:#B47E00; --trpa-forest:#4A6118;
+      --ct-blue:#2B94D1;--ct-blue-text:#2273A3; --ct-teal:#044554;--ct-red:#BA5B53;--ct-red-text:#A7524B;--ct-gold:#E4CB3F;--ct-blue-light:#E6F2F9; --trpa-earth:#B47E00; --trpa-forest:#4A6118;
       --trpa-brick:#9C3E27; --trpa-olive:#B5A64C; --trpa-orange:#E87722; --trpa-purple:#7B6A8A;
-      --trpa-ice:#B4CBE8; --gray-text:#5a6577; --gray-border:#DDDDDD; --page-bg:#f4f6f9; --white:#fff;
+      --ct-mist:#BFDDEE; --gray-text:#5A6C73; --gray-border:#DCE3E6; --page-bg:#F3F7F8; --white:#fff;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--trpa-navy);background:var(--page-bg);line-height:1.55;}
-    header.app-header{background:var(--trpa-navy);color:#fff;}
+    h1,h2,h3,h4,h5{color:#044554;} h2{font-weight:800;}   /* headings teal (section headings at 800), body text one step lighter */
+    .fs-head :is(h1,h2,h3,h4,h5),dialog .hd :is(h1,h2,h3,h4,h5),dialog .dh :is(h1,h2,h3,h4,h5){color:inherit;}   /* white on the teal heads */
+    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#2B5561;background:var(--page-bg);line-height:1.55;}
+    header.app-header{background:#fff;border-bottom:1px solid #DCE3E6;box-shadow:0 1px 6px rgba(4,69,84,.08);color:var(--ct-teal);}
     .header-content{max-width:1800px;margin:0 auto;width:100%;padding:.9rem 1.75rem 1rem;display:flex;align-items:center;gap:1.25rem;}
     .header-logo{flex-shrink:0;display:inline-block;line-height:0;}
     .header-logo img{height:52px;width:auto;display:block;}
     .header-text{flex:1;min-width:0;}
-    .header-text .agency{color:var(--trpa-ice);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
-    .header-text h1{font-size:1.45rem;font-weight:700;color:#fff;line-height:1.25;}
-    .header-text .header-sub{color:var(--trpa-ice);font-size:.85rem;}
+    .header-text .agency{color:var(--ct-blue-text);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+    .header-text h1{font-size:1.45rem;font-weight:700;color:var(--ct-teal);line-height:1.25;}
+    .header-text .header-sub{color:#5A6C73;font-size:.85rem;}
     header.app-header .header-meta{flex-shrink:0;display:flex;align-items:center;gap:.6rem;}
-    header.app-header .version{background:var(--trpa-blue);color:#fff;font-size:.72rem;font-weight:700;padding:.25rem .6rem;border-radius:999px;}
-    header.app-header a.navlink{color:var(--trpa-ice);text-decoration:none;font-size:.8rem;font-weight:600;white-space:nowrap;}
-    header.app-header a.navlink:hover{color:#fff;}
+    header.app-header .version{background:var(--ct-blue-text);color:#fff;font-size:.72rem;font-weight:700;padding:.25rem .6rem;border-radius:999px;}
+    header.app-header a.navlink{color:var(--ct-blue-text);text-decoration:none;font-size:.8rem;font-weight:600;white-space:nowrap;}
+    header.app-header a.navlink:hover{color:var(--ct-teal);}
     main{max-width:1800px;margin:0 auto;padding:1.25rem 1.75rem 3rem;}
     main p{max-width:56em;}   /* wide screens: the page widens, running text keeps a reading measure */
     .intro .lede{font-size:.98rem;max-width:64rem;margin:.4rem 0 1.1rem;}
-    .intro .lede strong{color:var(--trpa-navy);}
+    .intro .lede strong{color:var(--ct-teal);}
     .kpi-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem;}
-    .kpi-card{background:var(--white);border:1px solid var(--gray-border);border-top:4px solid var(--trpa-blue);border-radius:8px;padding:.8rem 1.2rem;min-width:150px;}
-    .kpi-card .kpi-value{font-size:1.9rem;font-weight:700;color:var(--trpa-navy);line-height:1;}
+    .kpi-card{background:var(--white);border:1px solid var(--gray-border);border-top:4px solid var(--ct-blue-text);border-radius:8px;padding:.8rem 1.2rem;min-width:150px;}
+    .kpi-card .kpi-value{font-size:1.9rem;font-weight:700;color:var(--ct-teal);line-height:1;}
     .kpi-card .kpi-label{font-size:.78rem;color:var(--gray-text);margin-top:.25rem;}
     .panel{background:var(--white);border:1px solid var(--gray-border);border-radius:8px;padding:1.1rem 1.3rem;margin:.9rem 0;}
-    .panel h2{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;}
+    .panel h2{font-size:1.05rem;font-weight:800;margin-bottom:.5rem;}
     .panel h3{font-size:.95rem;font-weight:700;margin:1rem 0 .45rem;}
     .panel p{font-size:.9rem;margin:.4rem 0;max-width:72rem;}
     .panel ul{font-size:.9rem;margin:.4rem 0 .4rem 1.2rem;}
     .panel li{margin:.25rem 0;}
-    .note{background:#fdf6ee;border-left:4px solid var(--trpa-orange);padding:.6rem .9rem;font-size:.85rem;border-radius:0 6px 6px 0;margin:.7rem 0;}
+    .note{background:#FAF6DC;border-left:4px solid var(--ct-gold);padding:.6rem .9rem;font-size:.85rem;border-radius:0 6px 6px 0;margin:.7rem 0;}
     .toolbar{display:flex;gap:.6rem;align-items:center;margin:.7rem 0;flex-wrap:wrap;}
-    .toolbar input.qf{flex:1;min-width:240px;padding:.5rem .75rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.9rem;color:var(--trpa-navy);}
-    .toolbar button{background:var(--trpa-navy);color:#fff;border:none;border-radius:6px;padding:.5rem .9rem;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;}
-    .toolbar button:hover{background:var(--trpa-blue);}
-    .ag-theme-quartz{--ag-font-family:'Open Sans',system-ui,sans-serif;--ag-foreground-color:var(--trpa-navy);--ag-header-foreground-color:#fff;--ag-header-background-color:var(--trpa-navy);--ag-row-hover-color:#eaf3fb;--ag-border-color:#e6e9ee;--ag-font-size:13px;}
+    .toolbar input.qf{flex:1;min-width:240px;padding:.5rem .75rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.9rem;color:var(--ct-teal);}
+    .toolbar button{background:var(--ct-teal);color:#fff;border:none;border-radius:6px;padding:.5rem .9rem;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;}
+    .toolbar button:hover{background:var(--ct-blue-text);}
+    .ag-theme-quartz{--ag-font-family:'Open Sans',system-ui,sans-serif;--ag-foreground-color:var(--ct-teal);--ag-header-foreground-color:#fff;--ag-header-background-color:var(--ct-teal);--ag-row-hover-color:#E6F2F9;--ag-border-color:#e6e9ee;--ag-font-size:13px;}
     /* Wrapped cells: AG Grid sets line-height to the row height, which triple-spaces wrapped text */
     .ag-theme-quartz .ag-cell-wrap-text{line-height:1.45;padding-top:7px;padding-bottom:7px;}
     table.ref{width:100%;border-collapse:collapse;font-size:.85rem;margin:.6rem 0 1rem;}
-    table.ref th{background:var(--trpa-navy);color:#fff;text-align:left;padding:.55rem .8rem;font-weight:600;}
+    table.ref th{background:var(--ct-teal);color:#fff;text-align:left;padding:.55rem .8rem;font-weight:600;}
     table.ref td{border:1px solid #e6e9ee;padding:.5rem .8rem;vertical-align:top;}
     table.ref tr:nth-child(even) td{background:#f8fafc;}
     .flow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-size:.82rem;font-weight:600;margin:.8rem 0;}
-    .flow .step{background:#eaf3fb;border:1px solid var(--trpa-ice);border-radius:6px;padding:.45rem .7rem;color:var(--trpa-navy);}
+    .flow .step{background:#E6F2F9;border:1px solid var(--ct-mist);border-radius:6px;padding:.45rem .7rem;color:var(--ct-teal);}
     .flow .arrow{color:var(--gray-text);}
     .phase{display:inline-block;font-size:.7rem;font-weight:700;padding:.1rem .5rem;border-radius:999px;background:#eef1f5;color:var(--gray-text);margin-left:.4rem;}
     /* Hover/focus info affordance: detail lives here instead of on the page */
     .i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;
-       background:var(--trpa-ice);color:var(--trpa-navy);font-size:.6rem;font-weight:700;font-style:normal;
+       background:var(--ct-mist);color:var(--ct-teal);font-size:.6rem;font-weight:700;font-style:normal;
        cursor:help;position:relative;flex-shrink:0;vertical-align:1px;margin-left:.3rem;}
-    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;}
+    .i:hover,.i:focus{background:var(--ct-blue-text);color:#fff;}
     .i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
-      background:var(--trpa-navy);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
+      background:var(--ct-teal);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
       font-style:normal;line-height:1.45;width:max-content;max-width:min(280px,calc(100vw - 2rem));text-align:left;white-space:normal;
       opacity:0;visibility:hidden;transition:opacity .12s;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.22);pointer-events:none;}
     .i:hover::after,.i:focus::after{opacity:1;visibility:visible;}
     .i.tip-right::after{left:auto;right:0;transform:none;}
     .i.tip-left::after{left:0;right:auto;transform:none;}
     footer.app-footer{max-width:1240px;margin:0 auto;padding:1.25rem 1.75rem 2.5rem;border-top:1px solid var(--gray-border);color:var(--gray-text);font-size:.82rem;}
-    footer.app-footer a{color:var(--trpa-blue);font-weight:600;}
+    footer.app-footer a{color:var(--ct-blue-text);font-weight:600;}
     footer.app-footer code{background:#eef1f5;padding:1px 5px;border-radius:3px;}
     /* Phone widths: nav wraps under the title, tables scroll inside themselves */
     @media (max-width:700px){
@@ -99,13 +103,13 @@
       .toolbar input.qf,.toolbar .qf{min-width:0;flex-basis:100%;}
     }
       /* site nav: five groups */
-    .sitenav{background:#fff;border-bottom:1px solid #DDDDDD;}
+    .sitenav{background:#fff;border-bottom:1px solid #DCE3E6;}
     .sitenav .inner{max-width:1320px;margin:0 auto;padding:.35rem 1.6rem;display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.78rem;font-family:'Open Sans',system-ui,sans-serif;}
     .sitenav .g{display:flex;gap:.5rem;align-items:baseline;}
-    .sitenav .g b{color:#5a6577;font-weight:600;text-transform:uppercase;font-size:.66rem;letter-spacing:.06em;}
-    .sitenav a{color:#003B71;text-decoration:none;font-weight:600;}
-    .sitenav a:hover{color:#0072CE;}
-    .sitenav a.on{color:#0072CE;}
+    .sitenav .g b{color:#5A6C73;font-weight:600;text-transform:uppercase;font-size:.66rem;letter-spacing:.06em;}
+    .sitenav a{color:#044554;text-decoration:none;font-weight:600;}
+    .sitenav a:hover{color:#2273A3;}
+    .sitenav a.on{color:#2273A3;}
     /* responsive pass (Oct. 29, 2026): a hidden tip no longer widens the page on phones */
     .i::after{display:none;}
     .i:hover::after,.i:focus::after{display:block;}
@@ -119,13 +123,11 @@
       header .header-meta{flex-shrink:0;}
       main{padding-left:.9rem;padding-right:.9rem;}
     }
-    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
-    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
-    .app-header :focus-visible,.dashboard-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
-    details.pages .menu :focus-visible{outline-color:#0072CE;}
-    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring. Dec. 2026: the Connecting Tahoe ring, gold with a teal band, which shows on white and on teal */
+    :focus-visible{outline:3px solid #E4CB3F;outline-offset:2px;box-shadow:0 0 0 2px #044554 !important;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#044554;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(3,50,61,.3);}
     .skip:focus{left:.5rem;}
-    main:focus,[role=main]:focus{outline:none;}
+    main:focus,[role=main]:focus{outline:none;box-shadow:none !important;}
     /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
     button.i{border:0;padding:0;font-family:inherit;line-height:1;}
     button.i::before{content:"";position:absolute;inset:-5px;}
@@ -134,21 +136,38 @@
   <style>
     /* Pages menu in the header (replaces the site nav row) */
     details.pages{position:relative;display:inline-block;}
-    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#fff;border:1px solid rgba(180,203,232,.55);border-radius:999px;padding:.22rem .75rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#044554;border:1px solid #2273A3;border-radius:999px;padding:.3rem .85rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
     details.pages > summary::-webkit-details-marker{display:none;}
-    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #B4CBE8;}
-    details.pages[open] > summary,details.pages > summary:hover{background:rgba(255,255,255,.1);border-color:#fff;}
-    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#003B71;border:1px solid #DDDDDD;border-radius:8px;box-shadow:0 8px 24px rgba(0,43,85,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
+    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #044554;}
+    details.pages[open] > summary,details.pages > summary:hover{background:#E6F2F9;border-color:#044554;}
+    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#044554;border:1px solid #DCE3E6;border-radius:8px;box-shadow:0 8px 24px rgba(3,50,61,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
     details.pages .menu .g{padding:.15rem .5rem .35rem;}
     details.pages .menu .g + .g{border-top:1px solid #eef0f3;padding-top:.4rem;}
-    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a6577;margin-bottom:.1rem;}
-    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#003B71 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
-    details.pages .menu a:hover{background:#eef4fb;color:#0072CE !important;}
-    details.pages .menu a.on{color:#0072CE !important;}
-    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5a6577;}
+    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6C73;margin-bottom:.1rem;}
+    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#044554 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
+    details.pages .menu a:hover{background:#E6F2F9;color:#2273A3 !important;}
+    details.pages .menu a.on{color:#2273A3 !important;}
+    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5A6C73;}
+    /* Connecting Tahoe header (Dec. 2026, TRPA design system): a white bar with the Connecting Tahoe logo first
+       and the TRPA logo last, after a hairline. The Connecting Tahoe logo has dark lettering: keep it off dark bars. */
+    header.app-header .header-content,.dashboard-header{padding-top:.4rem;padding-bottom:.4rem;}
+    .header-logo.program img{height:62px;}
+    .header-logo.agency-logo{padding-left:1rem;border-left:1px solid #DCE3E6;}
+    .header-logo.agency-logo img{height:46px;}
+    .app-header .agency,.dashboard-header .agency{font-weight:700;}
+    header.app-header .header-meta,header.app-header .right{flex-basis:auto;}   /* the menu cluster stays beside the TRPA logo when the row wraps */
+    @media (max-width:700px){   /* phones: both logos and the menu on one row, the title on its own row under them */
+      header.app-header .header-content,.dashboard-header{flex-wrap:wrap;row-gap:.1rem;}
+      .header-logo.program{margin-right:auto;}
+      .header-logo.program img{height:44px;}
+      .header-logo.agency-logo{padding-left:.6rem;}
+      .header-logo.agency-logo img{height:32px;}
+      header.app-header .header-text,.dashboard-header .header-text{order:5;flex:1 0 100%;}
+    }
+    @media print{ .header-logo.program img,.header-logo.agency-logo img{height:26pt;} }
   </style>
 </head>
-<body>
+<body data-brand="connecting-tahoe">
   <a class="skip" href="#main">Skip to content</a>
   <script>
     // text alternative for every Plotly chart: one image named by its heading, traces, and values
@@ -172,9 +191,9 @@
 
   <header class="app-header">
     <div class="header-content">
-      <a class="header-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo-color.png" alt="TRPA" /></a>
+      <a class="header-logo program" href="../index.html"><img src="connecting-tahoe-logo.png" alt="Connecting Tahoe home" /></a>
       <div class="header-text">
-        <div class="agency">Tahoe Regional Planning Agency</div>
+        <div class="agency">Connecting Tahoe</div>
         <h1>PROTECT Climate Data</h1>
         <div class="header-sub">Task 3 &middot; Climate inputs for the Risk Index</div>
       </div>
@@ -182,6 +201,7 @@
         <span class="version">v0.2</span>
         <details class="pages" id="pages"><summary>Pages</summary><nav class="menu" aria-label="Site"><div class="g"><a href="../index.html">Home</a><a href="index.html">All pages</a></div><div class="g"><b>Engagement</b><a href="vulnerability-assessment-feedback.html">Vulnerability assessment feedback</a><a href="workshop-feedback-explorer.html">Feedback explorer</a></div><div class="g"><b>Lessons from past emergencies</b><a href="baseline-assessment.html">Baseline assessment</a></div><div class="g"><b>Resilience plan (TRIP)</b><a href="vulnerability-assessment.html">Vulnerability assessment</a><a href="vulnerability-assessment-guide.html">Vulnerability assessment guide</a><a href="criticality-assessment.html">Criticality assessment</a><a href="od-services-index.html">Access to services</a><a href="scoring-rubrics.html">Scoring rubrics</a></div><div class="g"><b>TRIP data and evidence</b><a href="references.html">References</a><a href="reference-hub.html">Reference hub</a><a href="climate-data.html" class="on" aria-current="page">Climate inputs</a><a href="historic-hazards.html">Historic hazards</a><a href="tahoe-precip-events.html">Storm events</a></div></nav></details>
       </div>
+      <a class="header-logo agency-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo.png" alt="Tahoe Regional Planning Agency" /></a>
     </div>
   </header>
 
@@ -333,7 +353,7 @@
           </div>
           <div id="proj-controls" class="toolbar" style="display:none;">
             <label style="font-size:.85rem;font-weight:600;">Metric:
-              <select id="proj-metric" style="margin-left:.4rem;padding:.4rem .6rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.85rem;color:var(--trpa-navy);"></select>
+              <select id="proj-metric" style="margin-left:.4rem;padding:.4rem .6rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.85rem;color:var(--ct-teal);"></select>
             </label>
             <button id="proj-export">Export CSV</button>
           </div>
@@ -382,7 +402,7 @@
           <h3>Record keeping</h3>
           <p>
             Every download is logged in a manifest, and raw subsets stay on local disk; full methods are in
-            <a href="https://github.com/trpa-agency/PROTECT/blob/main/climate/docs/METHODS.md" target="_blank" rel="noopener" style="color:var(--trpa-blue);font-weight:600;">climate/docs/METHODS.md</a>.
+            <a href="https://github.com/trpa-agency/PROTECT/blob/main/climate/docs/METHODS.md" target="_blank" rel="noopener" style="color:var(--ct-blue-text);font-weight:600;">climate/docs/METHODS.md</a>.
             The extraction spec is a <strong>placeholder pending consultant review</strong>.<button type="button" class="i" data-tip="The manifest records source URL, size, checksum, and retrieval date. Only reviewed summary products are published. The spec (scenarios, ensemble, metrics) lives in climate/config.yaml." aria-label="More information" aria-describedby="tip-s16">i</button><span id="tip-s16" hidden>The manifest records source URL, size, checksum, and retrieval date. Only reviewed summary products are published. The spec (scenarios, ensemble, metrics) lives in climate/config.yaml.</span>
           </p>
           <h3>Known caveats</h3>
@@ -451,7 +471,7 @@
       mean_tasmin:         {label:"Mean daily minimum temperature", unit:"degC"}
     };
     const SCEN_META = {
-      baseline: {label:"Baseline 1981-2010", color:"#5a6577"},
+      baseline: {label:"Baseline 1981-2010", color:"#5A6C73"},
       ssp245:   {label:"SSP2-4.5", color:"#0072CE"},
       ssp370:   {label:"SSP3-7.0", color:"#E87722"}
     };
@@ -480,15 +500,15 @@
       const shapes = [], annotations = [];
       if (base) {
         shapes.push({type:"line", xref:"paper", x0:0, x1:1, y0:base.spatial_mean,
-                     y1:base.spatial_mean, line:{color:"#5a6577", width:1.5, dash:"dash"}});
+                     y1:base.spatial_mean, line:{color:"#5A6C73", width:1.5, dash:"dash"}});
         annotations.push({xref:"paper", x:1, y:base.spatial_mean, xanchor:"right",
-                          yanchor:"bottom", showarrow:false, font:{size:11, color:"#5a6577"},
+                          yanchor:"bottom", showarrow:false, font:{size:11, color:"#5A6C73"},
                           text:"baseline 1981-2010"});
       }
       Plotly.react("proj-chart", traces, {
         title:{text:`${meta.label}: basin mean (ensemble median, 10th to 90th pct band)`,
-               font:{size:15, family:"Open Sans, sans-serif", color:"#003B71"}},
-        barmode:"group", font:{family:"Open Sans, sans-serif", color:"#003B71"},
+               font:{size:15, family:"Open Sans, sans-serif", color:"#2B5561"}},
+        barmode:"group", font:{family:"Open Sans, sans-serif", color:"#2B5561"},
         yaxis:{title:{text:meta.unit}, zeroline:false, gridcolor:"#e6e9ee"},
         xaxis:{title:{text:"Horizon"}},
         plot_bgcolor:"#fff", paper_bgcolor:"#fff", shapes, annotations,
@@ -548,7 +568,7 @@
       {field:"status", headerName:"Status", width:120, filter:"agTextColumnFilter", cellStyle:colorCell(statusColor)},
       {field:"link", headerName:"Link", width:110,
         valueFormatter:() => "Open",
-        cellStyle:{color:"var(--trpa-blue)", fontWeight:"600", cursor:"pointer"},
+        cellStyle:{color:"var(--ct-blue-text)", fontWeight:"600", cursor:"pointer"},
         onCellClicked:p => { if(p.data.link) window.open(p.data.link, "_blank", "noopener"); }}
     ];
 

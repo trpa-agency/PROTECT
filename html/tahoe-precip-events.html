@@ -60,47 +60,51 @@
   </script>
   <script src="https://js.arcgis.com/4.31/"></script>
 
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    :root { --trpa-blue:#0072CE; --trpa-navy:#003B71; --trpa-orange:#E87722; --trpa-gray-border:#DDDDDD; --trpa-gray-light:#F5F5F5; }
-    html, body { margin:0; padding:0; font-family:'Open Sans',system-ui,sans-serif; color:var(--trpa-navy); background:#f8f9fa; }
-    .dashboard-header { background:var(--trpa-navy); color:#fff; padding:.9rem 2rem 1rem; display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; }
+    /* Connecting Tahoe palette (TRPA design system, tools repo assets/trpa-tokens.css, data-brand="connecting-tahoe").
+       The --trpa-* colors that remain are data colors. */
+    :root { --ct-blue:#2B94D1;--ct-blue-text:#2273A3; --ct-teal:#044554;--ct-red:#BA5B53;--ct-red-text:#A7524B;--ct-gold:#E4CB3F;--ct-blue-light:#E6F2F9; --trpa-orange:#E87722; --trpa-gray-border:#DCE3E6; --trpa-gray-light:#F5F5F5; }
+    h1,h2,h3,h4,h5{color:#044554;} h2{font-weight:800;}   /* headings teal (section headings at 800), body text one step lighter */
+    .fs-head :is(h1,h2,h3,h4,h5),dialog .hd :is(h1,h2,h3,h4,h5),dialog .dh :is(h1,h2,h3,h4,h5){color:inherit;}   /* white on the teal heads */
+    html, body { margin:0; padding:0; font-family:'Open Sans',system-ui,sans-serif; color:#2B5561; background:#f8f9fa; }
+    .dashboard-header { background:#fff;border-bottom:1px solid #DCE3E6;box-shadow:0 1px 6px rgba(4,69,84,.08); color:var(--ct-teal); padding:.9rem 2rem 1rem; display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; }
     .dashboard-header .header-logo { flex-shrink:0; display:inline-block; line-height:0; }
     .dashboard-header .header-logo img { height:52px; width:auto; display:block; }
-    .dashboard-header .header-text { flex:1; min-width:0; }
-    .dashboard-header .agency { color:#B4CBE8; font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+    .dashboard-header .header-text { flex:1 1 340px; min-width:0; }   /* the chip and menu wrap under the title before the title gets squeezed */
+    .dashboard-header .agency { color:var(--ct-blue-text); font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
     .dashboard-header h1 { font-size:1.4rem; font-weight:700; margin:0; line-height:1.25; }
-    .dashboard-header .header-sub { color:#B4CBE8; font-size:.85rem; }
-    .draft-chip { background:var(--trpa-orange); color:#00264A; font-size:0.72rem; font-weight:700; letter-spacing:0.04em; padding:4px 10px; border-radius:12px; text-transform:uppercase; }
+    .dashboard-header .header-sub { color:#5A6C73; font-size:.85rem; }
+    .draft-chip { background:var(--ct-gold); color:#044554; font-size:0.72rem; font-weight:700; letter-spacing:0.04em; padding:4px 10px; border-radius:12px; text-transform:uppercase; }
     /* Pages menu: same markup and look as every other page's header */
     details.pages{position:relative;display:inline-block;}
-    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#fff;border:1px solid rgba(180,203,232,.55);border-radius:999px;padding:.22rem .75rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#044554;border:1px solid #2273A3;border-radius:999px;padding:.3rem .85rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
     details.pages > summary::-webkit-details-marker{display:none;}
-    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #B4CBE8;}
-    details.pages[open] > summary,details.pages > summary:hover{background:rgba(255,255,255,.1);border-color:#fff;}
-    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#003B71;border:1px solid #DDDDDD;border-radius:8px;box-shadow:0 8px 24px rgba(0,43,85,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
+    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #044554;}
+    details.pages[open] > summary,details.pages > summary:hover{background:#E6F2F9;border-color:#044554;}
+    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#044554;border:1px solid #DCE3E6;border-radius:8px;box-shadow:0 8px 24px rgba(3,50,61,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
     details.pages .menu .g{padding:.15rem .5rem .35rem;}
     details.pages .menu .g + .g{border-top:1px solid #eef0f3;padding-top:.4rem;}
-    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a6577;margin-bottom:.1rem;}
-    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#003B71 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
-    details.pages .menu a:hover{background:#eef4fb;color:#0072CE !important;}
-    details.pages .menu a.on{color:#0072CE !important;}
-    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5a6577;}
+    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6C73;margin-bottom:.1rem;}
+    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#044554 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
+    details.pages .menu a:hover{background:#E6F2F9;color:#2273A3 !important;}
+    details.pages .menu a.on{color:#2273A3 !important;}
+    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5A6C73;}
     .kpi-row { display:flex; gap:1rem; padding:1.25rem 2rem 0.25rem; flex-wrap:wrap; }
-    .kpi-card { background:#fff; border-radius:8px; padding:1rem 1.25rem; flex:1; min-width:170px; box-shadow:0 1px 3px rgba(0,0,0,0.08); border-top:3px solid var(--trpa-blue); }
+    .kpi-card { background:#fff; border-radius:8px; padding:1rem 1.25rem; flex:1; min-width:170px; box-shadow:0 1px 3px rgba(0,0,0,0.08); border-top:3px solid var(--ct-blue-text); }
     .kpi-card .kpi-value { font-size:1.7rem; font-weight:700; }
-    .kpi-card .kpi-label { font-size:0.76rem; color:#5a6577; margin-top:0.2rem; line-height:1.35; }
+    .kpi-card .kpi-label { font-size:0.76rem; color:#5A6C73; margin-top:0.2rem; line-height:1.35; }
     .dashboard-content { padding:0.5rem 2rem 2rem; }
     .controls { display:flex; gap:1.25rem; align-items:flex-end; flex-wrap:wrap; background:#fff; border-radius:8px; padding:0.9rem 1.25rem; box-shadow:0 1px 3px rgba(0,0,0,0.08); margin-bottom:0.6rem; }
     .controls .ctl { min-width:210px; }
     .controls .ctl-slider { flex:1; min-width:300px; }
-    .ctl-label { font-size:0.74rem; font-weight:600; color:#5a6577; display:block; margin-bottom:0.25rem; }
-    .time-readout { font-weight:700; color:var(--trpa-blue); }
-    .context-bar { background:#E8F1F8; border-left:4px solid var(--trpa-blue); border-radius:0 8px 8px 0; padding:0.65rem 1rem; font-size:0.84rem; line-height:1.5; margin-bottom:1rem; }
+    .ctl-label { font-size:0.74rem; font-weight:600; color:#5A6C73; display:block; margin-bottom:0.25rem; }
+    .time-readout { font-weight:700; color:var(--ct-blue-text); }
+    .context-bar { background:#E8F1F8; border-left:4px solid var(--ct-blue-text); border-radius:0 8px 8px 0; padding:0.65rem 1rem; font-size:0.84rem; line-height:1.5; margin-bottom:1rem; }
     .chart-container { background:#fff; border-radius:8px; padding:1.1rem 1.25rem; box-shadow:0 1px 3px rgba(0,0,0,0.08); margin-bottom:1rem; }
     .chart-container h3 { margin:0 0 0.15rem 0; font-size:0.98rem; font-weight:600; }
-    .chart-sub { font-size:0.76rem; color:#5a6577; margin:0 0 0.6rem 0; }
+    .chart-sub { font-size:0.76rem; color:#5A6C73; margin:0 0 0.6rem 0; }
     .grid-container { background:#fff; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.08); overflow:hidden; padding:0.75rem; }
     #map-view { width:100%; height:560px; border-radius:8px; overflow:hidden; }
     .map-wrap { position:relative; }
@@ -112,30 +116,30 @@
     .methods-prose { background:#fff; border-radius:8px; padding:1.5rem 1.75rem; box-shadow:0 1px 3px rgba(0,0,0,0.08); max-width:940px; font-size:0.92rem; line-height:1.65; }
     .methods-prose h3 { margin-top:1.4rem; font-size:1.02rem; }
     .methods-prose h3:first-child { margin-top:0; }
-    .methods-prose a { color:var(--trpa-blue); }
+    .methods-prose a { color:var(--ct-blue-text); }
     calcite-tab { padding-top:1rem; }
     .map-overlays { position:absolute; top:12px; right:14px; z-index:5; background:rgba(255,255,255,0.95); border-radius:6px; padding:8px 12px; box-shadow:0 1px 4px rgba(0,0,0,0.25); font-size:0.76rem; display:flex; flex-direction:column; gap:6px; }
     .map-overlays label { display:flex; align-items:center; gap:8px; cursor:pointer; }
     .map-overlays .ovr { display:flex; align-items:center; gap:6px; }
     .chain { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin:0.75rem 0 1.25rem; }
-    .chain .step { background:#fff; border-radius:8px; padding:1rem 1.1rem; box-shadow:0 1px 3px rgba(0,0,0,0.08); border-top:3px solid var(--step-c,#0072CE); font-size:0.85rem; line-height:1.5; }
-    .chain .step h4 { margin:0 0 0.3rem; font-size:0.92rem; color:var(--trpa-navy); }
-    .chain .step .who { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; color:var(--step-c,#0072CE); }
+    .chain .step { background:#fff; border-radius:8px; padding:1rem 1.1rem; box-shadow:0 1px 3px rgba(0,0,0,0.08); border-top:3px solid var(--step-c,#2273A3); font-size:0.85rem; line-height:1.5; }
+    .chain .step h4 { margin:0 0 0.3rem; font-size:0.92rem; color:var(--ct-teal); }
+    .chain .step .who { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; color:var(--step-c,#2273A3); }
     /* Hover/focus info affordance: detail lives here instead of on the page */
     .i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;
-       background:var(--trpa-ice);color:var(--trpa-navy);font-size:.6rem;font-weight:700;font-style:normal;
+       background:var(--ct-mist);color:var(--ct-teal);font-size:.6rem;font-weight:700;font-style:normal;
        cursor:help;position:relative;flex-shrink:0;vertical-align:1px;margin-left:.3rem;}
-    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;}
+    .i:hover,.i:focus{background:var(--ct-blue-text);color:#fff;}
     .i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
-      background:var(--trpa-navy);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
+      background:var(--ct-teal);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
       font-style:normal;line-height:1.45;width:max-content;max-width:min(280px,calc(100vw - 2rem));text-align:left;white-space:normal;
       opacity:0;visibility:hidden;transition:opacity .12s;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.22);pointer-events:none;}
     .i:hover::after,.i:focus::after{opacity:1;visibility:visible;}
     .i.tip-right::after{left:auto;right:0;transform:none;}
     .i.tip-left::after{left:0;right:auto;transform:none;}
     .csv-row{display:flex;justify-content:flex-end;margin:.2rem 0 .4rem;}
-    .csv-btn{background:var(--trpa-navy);color:#fff;border:none;border-radius:6px;padding:.4rem .8rem;font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;}
-    .csv-btn:hover{background:var(--trpa-blue);}
+    .csv-btn{background:var(--ct-teal);color:#fff;border:none;border-radius:6px;padding:.4rem .8rem;font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer;}
+    .csv-btn:hover{background:var(--ct-blue-text);}
     /* Phone widths: the tab strip and reference tables scroll inside themselves */
     @media (max-width:700px){
       calcite-tab-nav{overflow-x:auto;}
@@ -144,13 +148,13 @@
       /* full screen map: the panel beside the map floats over it as a collapsible legend (same controls) */
     .fs-on{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#fff;display:block!important;z-index:1000;}
     .fs-on .fs-map{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;border-radius:0!important;}
-    .fs-on .fs-panel{position:absolute!important;top:12px;left:60px;z-index:20;display:block!important;flex:none!important;width:320px!important;max-width:calc(100% - 76px);height:auto!important;max-height:calc(100% - 120px)!important;overflow-y:auto!important;padding:0 .9rem .9rem!important;background:#fff;border:1px solid #DDDDDD!important;border-radius:8px;box-shadow:0 4px 18px rgba(0,43,85,.25);}
+    .fs-on .fs-panel{position:absolute!important;top:12px;left:60px;z-index:20;display:block!important;flex:none!important;width:320px!important;max-width:calc(100% - 76px);height:auto!important;max-height:calc(100% - 120px)!important;overflow-y:auto!important;padding:0 .9rem .9rem!important;background:#fff;border:1px solid #DCE3E6!important;border-radius:8px;box-shadow:0 4px 18px rgba(3,50,61,.25);}
     .fs-on .fs-hide{display:none!important;}
     .fs-head{display:none;}
     .fs-adopt{display:none;}
     .fs-on .fs-panel .controls{flex-direction:column;align-items:stretch;gap:.7rem;box-shadow:none;padding:0;margin:0;}
     .fs-on .fs-panel .controls .ctl{min-width:0!important;}
-    .fs-on .fs-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;margin:0 -.9rem .7rem;padding:.45rem .6rem .45rem .9rem;background:#003B71;color:#fff;font:600 .82rem 'Open Sans',sans-serif;letter-spacing:.03em;}
+    .fs-on .fs-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;margin:0 -.9rem .7rem;padding:.45rem .6rem .45rem .9rem;background:#044554;color:#fff;font:600 .82rem 'Open Sans',sans-serif;letter-spacing:.03em;}
     .fs-head button{border:0;background:transparent;color:#fff;font-size:1.05rem;line-height:1;cursor:pointer;padding:0 .3rem;}
     .fs-on .fs-panel.fs-min{padding-bottom:0!important;overflow:hidden!important;}
     .fs-on .fs-panel.fs-min .fs-head{margin-bottom:0;}
@@ -164,24 +168,45 @@
       .dashboard-header .header-logo img{height:34px;}
       .dashboard-header .agency,.dashboard-header .header-sub{display:none;}
       .dashboard-header h1{font-size:1.02rem;}
-      .dashboard-header > div:last-child{width:100%;min-width:0;}
+      .dashboard-header > div:not(.header-text){display:contents !important;}   /* the chip, padlock, and menu become items of the header row */
+      .draft-chip{order:6;}   /* under the title */
       .dashboard-header details.pages{margin-left:auto;}   /* keep the right-anchored menu on screen when the row wraps */
       .kpi-row,.dashboard-content{padding-left:.9rem;padding-right:.9rem;}
     }
-    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
-    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
-    .app-header :focus-visible,.dashboard-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
-    details.pages .menu :focus-visible{outline-color:#0072CE;}
-    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring. Dec. 2026: the Connecting Tahoe ring, gold with a teal band, which shows on white and on teal */
+    :focus-visible{outline:3px solid #E4CB3F;outline-offset:2px;box-shadow:0 0 0 2px #044554 !important;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#044554;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(3,50,61,.3);}
     .skip:focus{left:.5rem;}
-    main:focus,[role=main]:focus{outline:none;}
+    main:focus,[role=main]:focus{outline:none;box-shadow:none !important;}
     /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
     button.i{border:0;padding:0;font-family:inherit;line-height:1;}
     button.i::before{content:"";position:absolute;inset:-5px;}
     .i.tip-off::after{display:none!important;}
+    @media (max-width:1250px){   /* the draft chip drops under the header row so the title, menu, and TRPA logo fit on one row */
+      .dashboard-header > div:not(.header-text){display:contents !important;}
+      .dashboard-header::after{content:"";order:5;flex-basis:100%;height:0;}
+      .draft-chip{order:6;margin-bottom:.2rem;}
+    }
+    /* Connecting Tahoe header (Dec. 2026, TRPA design system): a white bar with the Connecting Tahoe logo first
+       and the TRPA logo last, after a hairline. The Connecting Tahoe logo has dark lettering: keep it off dark bars. */
+    header.app-header .header-content,.dashboard-header{padding-top:.4rem;padding-bottom:.4rem;}
+    .header-logo.program img{height:62px;}
+    .header-logo.agency-logo{padding-left:1rem;border-left:1px solid #DCE3E6;}
+    .header-logo.agency-logo img{height:46px;}
+    .app-header .agency,.dashboard-header .agency{font-weight:700;}
+    header.app-header .header-meta,header.app-header .right{flex-basis:auto;}   /* the menu cluster stays beside the TRPA logo when the row wraps */
+    @media (max-width:700px){   /* phones: both logos and the menu on one row, the title on its own row under them */
+      header.app-header .header-content,.dashboard-header{flex-wrap:wrap;row-gap:.1rem;}
+      .header-logo.program{margin-right:auto;}
+      .header-logo.program img{height:44px;}
+      .header-logo.agency-logo{padding-left:.6rem;}
+      .header-logo.agency-logo img{height:32px;}
+      header.app-header .header-text,.dashboard-header .header-text{order:5;flex:1 0 100%;}
+    }
+    @media print{ .header-logo.program img,.header-logo.agency-logo img{height:26pt;} }
   </style>
 </head>
-<body>
+<body data-brand="connecting-tahoe">
   <a class="skip" href="#main">Skip to content</a>
   <script>
     // text alternative for every Plotly chart: one image named by its heading, traces, and values
@@ -205,9 +230,9 @@
 
 
   <header class="dashboard-header">
-    <a class="header-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo-color.png" alt="TRPA" /></a>
+    <a class="header-logo program" href="../index.html"><img src="connecting-tahoe-logo.png" alt="Connecting Tahoe home" /></a>
     <div class="header-text">
-      <div class="agency">Tahoe Regional Planning Agency</div>
+      <div class="agency">Connecting Tahoe</div>
       <h1>Precipitation Event Explorer for Debris-Flow Trigger Storms</h1>
       <div class="header-sub">Tahoe Resilience Improvement Plan &middot; trigger storms, frequency, and the debris-flow chain</div>
     </div>
@@ -215,6 +240,7 @@
       <div class="draft-chip">Internal draft, projections pending review</div>
       <details class="pages" id="pages"><summary>Pages</summary><nav class="menu" aria-label="Site"><div class="g"><a href="../index.html">Home</a><a href="index.html">All pages</a></div><div class="g"><b>Engagement</b><a href="vulnerability-assessment-feedback.html">Vulnerability assessment feedback</a><a href="workshop-feedback-explorer.html">Feedback explorer</a></div><div class="g"><b>Lessons from past emergencies</b><a href="baseline-assessment.html">Baseline assessment</a></div><div class="g"><b>Resilience plan (TRIP)</b><a href="vulnerability-assessment.html">Vulnerability assessment</a><a href="vulnerability-assessment-guide.html">Vulnerability assessment guide</a><a href="criticality-assessment.html">Criticality assessment</a><a href="od-services-index.html">Access to services</a><a href="scoring-rubrics.html">Scoring rubrics</a></div><div class="g"><b>TRIP data and evidence</b><a href="references.html">References</a><a href="reference-hub.html">Reference hub</a><a href="climate-data.html">Climate inputs</a><a href="historic-hazards.html">Historic hazards</a><a href="tahoe-precip-events.html" class="on" aria-current="page">Storm events</a></div></nav></details>
     </div>
+    <a class="header-logo agency-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo.png" alt="Tahoe Regional Planning Agency" /></a>
   </header>
 
   <main id="main" tabindex="-1">
@@ -277,20 +303,20 @@
             <div class="ovr"><label><calcite-switch id="sw-wepp" scale="s" label="WEPP sediment, high-severity fire"></calcite-switch> WEPP sediment, high-severity fire</label></div>
             <div class="ovr"><label><calcite-switch id="sw-i1h" scale="s" label="Future 1-hr intensity (WRF, SSP3-7.0)"></calcite-switch> Future 1-hr intensity (WRF, SSP3-7.0)</label></div>
             <div id="i1h-ctl" style="display:none; margin:2px 0 2px 26px;">
-              <select id="i1h-horizon" aria-label="Future period" style="font-family:inherit; font-size:11px; color:#003B71; border:1px solid #DDDDDD; border-radius:4px; padding:2px 4px;">
+              <select id="i1h-horizon" aria-label="Future period" style="font-family:inherit; font-size:11px; color:#044554; border:1px solid #DCE3E6; border-radius:4px; padding:2px 4px;">
                 <option value="2049">2020 to 2049</option>
                 <option value="2069" selected>2040 to 2069</option>
                 <option value="2099">2070 to 2099</option>
               </select>
-              <button id="i1h-csv" aria-label="Download the intensity grid as CSV" style="font-family:inherit; font-size:11px; font-weight:600; color:#fff; background:#003B71; border:none; border-radius:4px; padding:2px 8px; cursor:pointer;">CSV</button>
+              <button id="i1h-csv" aria-label="Download the intensity grid as CSV" style="font-family:inherit; font-size:11px; font-weight:600; color:#fff; background:#044554; border:none; border-radius:4px; padding:2px 8px; cursor:pointer;">CSV</button>
               <div id="i1h-legend" style="margin-top:3px;"></div>
-              <div style="color:#5a6577; font-size:10px; max-width:230px;">Change factor relative to WY 1981 to 2010. UCLA WRF 9 km, three-model median. Cell popups show mm/hr.</div>
+              <div style="color:#5A6C73; font-size:10px; max-width:230px;">Change factor relative to WY 1981 to 2010. UCLA WRF 9 km, three-model median. Cell popups show mm/hr.</div>
             </div>
           </div>
           <div class="map-legend">
             <div class="lg-title" id="lg-title">-</div>
             <div id="lg-rows"></div>
-            <div style="color:#5a6577; margin-top:4px;" id="lg-note">MRMS MultiSensor QPE Pass 2, about 1 km</div>
+            <div style="color:#5A6C73; margin-top:4px;" id="lg-note">MRMS MultiSensor QPE Pass 2, about 1 km</div>
           </div>
         </div>
       </calcite-tab>
@@ -349,10 +375,10 @@
       <calcite-tab>
         <div class="context-bar">Two screening tools share the storms on this page: CULVERT ranks every road-stream crossing for flood and erosion hazards, and USGS WildCat adds the post-fire debris-flow case.</div>
         <calcite-block heading="The two tools and how they connect" collapsible scale="s" style="margin-bottom:.75rem">
-          <p class="chart-sub" style="font-size:.84rem;color:var(--trpa-navy);">Culvert and debris-flow risk screening runs on two complementary engines. <b>CULVERT</b> (<a href="https://culvert-at-risk.org/" target="_blank" rel="noopener">culvert-at-risk.org</a>, USDA Forest Service and FHWA) screens every road-stream crossing for four hazards (flood overtopping, upland erosion with WEPP and RUSLE, debris flow with WDFM, and bank erosion with SBEVA) into one EHVI score<button type="button" class="i" data-tip="EHVI: ensemble hydro-geomorphologic vulnerability index, the CULVERT tool's combined score for a crossing (University of Idaho). Values of 3 to 4 are severe and 4 to 5 extreme." aria-label="More information" aria-describedby="tip-s8">i</button><span id="tip-s8" hidden>EHVI: ensemble hydro-geomorphologic vulnerability index, the CULVERT tool's combined score for a crossing (University of Idaho). Values of 3 to 4 are severe and 4 to 5 extreme.</span> <b>USGS WildCat</b> covers the post-fire debris-flow case (likelihood and volume from soil burn severity) and is run in-house at TRPA. This page supplies the trigger climatology both engines need. WEPP and WEPPcloud hindcasts validate them against observed failures such as the July 14 event.</p>
+          <p class="chart-sub" style="font-size:.84rem;color:var(--ct-teal);">Culvert and debris-flow risk screening runs on two complementary engines. <b>CULVERT</b> (<a href="https://culvert-at-risk.org/" target="_blank" rel="noopener">culvert-at-risk.org</a>, USDA Forest Service and FHWA) screens every road-stream crossing for four hazards (flood overtopping, upland erosion with WEPP and RUSLE, debris flow with WDFM, and bank erosion with SBEVA) into one EHVI score<button type="button" class="i" data-tip="EHVI: ensemble hydro-geomorphologic vulnerability index, the CULVERT tool's combined score for a crossing (University of Idaho). Values of 3 to 4 are severe and 4 to 5 extreme." aria-label="More information" aria-describedby="tip-s8">i</button><span id="tip-s8" hidden>EHVI: ensemble hydro-geomorphologic vulnerability index, the CULVERT tool's combined score for a crossing (University of Idaho). Values of 3 to 4 are severe and 4 to 5 extreme.</span> <b>USGS WildCat</b> covers the post-fire debris-flow case (likelihood and volume from soil burn severity) and is run in-house at TRPA. This page supplies the trigger climatology both engines need. WEPP and WEPPcloud hindcasts validate them against observed failures such as the July 14 event.</p>
         </calcite-block>
         <div class="chain">
-          <div class="step" style="--step-c:#0072CE;"><span class="who">Trigger: this page</span><h4>Storm climatology</h4>MRMS burst catalog (about 1.4 episodes per year at or above the 10-yr level), Atlas 14 frequency anchor, and WRF future factors (moderate-burst hours up 2.9 times by late century).</div>
+          <div class="step" style="--step-c:#2273A3;"><span class="who">Trigger: this page</span><h4>Storm climatology</h4>MRMS burst catalog (about 1.4 episodes per year at or above the 10-yr level), Atlas 14 frequency anchor, and WRF future factors (moderate-burst hours up 2.9 times by late century).</div>
           <div class="step" style="--step-c:#B47E00;"><span class="who">Screening: CULVERT</span><h4>Every crossing, four hazards</h4>The TRPA culvert inventory is uploaded (or sites are auto-generated), watersheds are delineated, EHVI is scored per crossing, and ranked shapefiles are exported into the Risk Index (pairs FL-C<button type="button" class="i" data-tip="FL-C: flooding x small culverts, one of the 15 hazard-asset pairs in the scoring rubrics." aria-label="More information" aria-describedby="tip-s9">i</button><span id="tip-s9" hidden>FL-C: flooding x small culverts, one of the 15 hazard-asset pairs in the scoring rubrics.</span> and LS-C<button type="button" class="i" data-tip="LS-C: landslide x small culverts, one of the 15 hazard-asset pairs in the scoring rubrics." aria-label="More information" aria-describedby="tip-s10">i</button><span id="tip-s10" hidden>LS-C: landslide x small culverts, one of the 15 hazard-asset pairs in the scoring rubrics.</span>).</div>
           <div class="step" style="--step-c:#9C3E27;"><span class="who">Post-fire: WildCat</span><h4>Burn-conditioned debris flow</h4>USGS WildCat likelihood and volume from soil burn severity: the fire-compounding layer that CULVERT's stationary screening does not carry.</div>
           <div class="step" style="--step-c:#4A6118;"><span class="who">Validation: WEPP</span><h4>Hindcasts against observed failures</h4>Site-scale WEPP and WEPPcloud runs (July 14 hindcast: a storm below the 2-yr level, disturbed slope 2.8 t/ha, intact slope zero) check that the screening ranks the right places.</div>
@@ -367,7 +393,7 @@
       <calcite-tab>
         <style>
           table.wcref{width:100%;border-collapse:collapse;font-size:.84rem;margin:.4rem 0 1rem;background:#fff;}
-          table.wcref th{background:#003B71;color:#fff;text-align:left;padding:.5rem .75rem;font-weight:600;}
+          table.wcref th{background:#044554;color:#fff;text-align:left;padding:.5rem .75rem;font-weight:600;}
           table.wcref td{border:1px solid #e6e9ee;padding:.45rem .75rem;vertical-align:top;}
           table.wcref tr:nth-child(even) td{background:#f8fafc;}
         </style>
@@ -385,7 +411,7 @@
             </tbody>
           </table>
           <calcite-block heading="Why WildCat was chosen" collapsible scale="s" style="margin-top:.4rem">
-            <ul class="chart-sub" style="font-size:.84rem;color:var(--trpa-navy);margin:0;padding-left:1.2rem;">
+            <ul class="chart-sub" style="font-size:.84rem;color:var(--ct-teal);margin:0;padding-left:1.2rem;">
               <li>It is the USGS operational standard behind the USGS post-fire hazard portal.</li>
               <li>It supports pre-fire planning through constant burn-severity inputs.</li>
               <li>Every command writes a config record that reproduces its outputs exactly.</li>
@@ -397,7 +423,7 @@
           <h3>The plan, six stages</h3>
           <p class="chart-sub">Six stages take the model from setup to a reviewed debris-flow layer for Workshop 1 in November 2026. The three runs in the table are the validation case, the planning deliverable, and its climate-adjusted twin.</p>
           <calcite-block heading="The six stages" collapsible scale="s" style="margin-bottom:.6rem">
-            <ol class="chart-sub" style="font-size:.84rem;color:var(--trpa-navy);margin:0;padding-left:1.4rem;">
+            <ol class="chart-sub" style="font-size:.84rem;color:var(--ct-teal);margin:0;padding-left:1.4rem;">
               <li>A dedicated <code>wildcat</code> conda environment is stood up (rasterio and fiona cannot share arcpy's GDAL).</li>
               <li>The static inputs are acquired once: the USGS 3DEP 10 m DEM (the models are calibrated at 10 m, so finer lidar is deliberately not used), STATSGO KF-factors, and LANDFIRE EVT.</li>
               <li>The model is validated on the 2021 Caldor Fire with the real perimeter and dNBR against the published USGS assessment.</li>
@@ -437,7 +463,7 @@
           </table>
           <p class="chart-sub">Seven decisions are open before the first run; the references are the model papers and documentation.</p>
           <calcite-block heading="Open decisions and references" collapsible scale="s">
-            <ul class="chart-sub" style="font-size:.84rem;color:var(--trpa-navy);margin:0 0 .5rem;padding-left:1.2rem;">
+            <ul class="chart-sub" style="font-size:.84rem;color:var(--ct-teal);margin:0 0 .5rem;padding-left:1.2rem;">
               <li>Environment go-ahead.</li>
               <li>Caldor or Angora for S1.</li>
               <li>HUC12s or one basin-wide run for S2.</li>
@@ -446,7 +472,7 @@
               <li>Sediment-basin inventory inclusion.</li>
               <li>The publication path into the packaged Hazards REST service.</li>
             </ul>
-            <p class="chart-sub" style="font-size:.84rem;color:var(--trpa-navy);margin:0;">References: <a href="https://ghsc.code-pages.usgs.gov/lhp/wildcat/" target="_blank" rel="noopener">wildcat docs</a>, <a href="https://ghsc.code-pages.usgs.gov/lhp/pfdf/" target="_blank" rel="noopener">pfdf</a>, <a href="https://doi.org/10.1016/j.geomorph.2016.10.019" target="_blank" rel="noopener">Staley 2017</a>, <a href="https://doi.org/10.1016/j.enggeo.2014.04.008" target="_blank" rel="noopener">Gartner 2014</a>, and <a href="https://doi.org/10.1130/B26459.1" target="_blank" rel="noopener">Cannon 2010</a>.</p>
+            <p class="chart-sub" style="font-size:.84rem;color:var(--ct-teal);margin:0;">References: <a href="https://ghsc.code-pages.usgs.gov/lhp/wildcat/" target="_blank" rel="noopener">wildcat docs</a>, <a href="https://ghsc.code-pages.usgs.gov/lhp/pfdf/" target="_blank" rel="noopener">pfdf</a>, <a href="https://doi.org/10.1016/j.geomorph.2016.10.019" target="_blank" rel="noopener">Staley 2017</a>, <a href="https://doi.org/10.1016/j.enggeo.2014.04.008" target="_blank" rel="noopener">Gartner 2014</a>, and <a href="https://doi.org/10.1130/B26459.1" target="_blank" rel="noopener">Cannon 2010</a>.</p>
           </calcite-block>
         </div>
       </calcite-tab>
@@ -492,7 +518,7 @@
     const WEPP_SEDIMENT_LAYER_URL =
       "https://maps.trpa.org/server/rest/services/Watershed_Erosion_Prediction_Project_Tahoe_Basin/FeatureServer/7";
     const TRPA_FONT = 'Open Sans, system-ui, sans-serif';
-    const NAVY = '#003B71';
+    const NAVY = '#044554';   // chart and KPI text: Connecting Tahoe teal
 
     let ev = null, idx = 0, mode = 'hourly', playTimer = null;
 
@@ -606,7 +632,7 @@
           const map = new Map({ basemap: 'terrain', layers: [hillshade, mediaLayer] });  // Esri "Terrain with Labels"
           const boundary = new FeatureLayer({
             url: 'https://maps.trpa.org/server/rest/services/Boundaries/MapServer/4',
-            renderer: { type: 'simple', symbol: { type: 'simple-fill', color: [0,0,0,0], outline: { color: '#003B71', width: 1.6 } } },
+            renderer: { type: 'simple', symbol: { type: 'simple-fill', color: [0,0,0,0], outline: { color: '#044554', width: 1.6 } } },
             popupEnabled: false });
           map.add(boundary);
           boundary.load().catch(function() { map.remove(boundary); });
@@ -627,14 +653,14 @@
                 symbol: { type: 'simple-marker', style: 'circle', size: 10, color: '#C45C1A', outline: { color: '#fff', width: 1.4 } },
                 attributes: { e: D.toe.elev_m },
                 popupTemplate: { title: 'Runout toe, bottom of slide area',
-                  content: 'Deposit terminus at <b>{e} m</b> elevation.<br/><span style="color:#5a6577;">39.12547, -120.24116</span>' } }));
+                  content: 'Deposit terminus at <b>{e} m</b> elevation.<br/><span style="color:#5A6C73;">39.12547, -120.24116</span>' } }));
             }
             marks.add(new Graphic({
               geometry: { type: 'point', longitude: D.lon, latitude: D.lat },
               symbol: { type: 'simple-marker', style: 'triangle', size: 14, color: '#9C3E27', outline: { color: '#fff', width: 1.5 } },
               attributes: { tot: D.total_mm, m1: D.max1h, e: D.head_elev_m || '' },
               popupTemplate: { title: 'Debris flow initiation, July 14, 2026',
-                content: 'Head of the slide area at <b>{e} m</b>.<br/>Storm at this site: <b>{tot} mm total, {m1} mm/hr peak</b>, below the 2-yr 1-hr depth.<br/><span style="color:#5a6577;">An ordinary storm on a susceptible slope. The Storm Frequency tab holds the WEPP hindcast.</span>' } }));
+                content: 'Head of the slide area at <b>{e} m</b>.<br/>Storm at this site: <b>{tot} mm total, {m1} mm/hr peak</b>, below the 2-yr 1-hr depth.<br/><span style="color:#5A6C73;">An ordinary storm on a susceptible slope. The Storm Frequency tab holds the WEPP hindcast.</span>' } }));
           }
           marks.add(new Graphic({
             geometry: { type: 'point', longitude: ev.stats.max_cell_lon, latitude: ev.stats.max_cell_lat },
@@ -648,7 +674,7 @@
           const culvertPopup = { title: 'Culvert {culvert_id}',
             content: '{road_name}<br/>Span <b>{span_in} in</b>, length {length_ft} ft, {material}<br/>' +
                      'Condition: <b>{condition_rating}</b> ({condition_scheme})<br/>Blockage {blockage_pct} percent, inspected {inspection_date}<br/>' +
-                     '<span style="color:#5a6577;">{jurisdiction}, {data_source}</span>' };
+                     '<span style="color:#5A6C73;">{jurisdiction}, {data_source}</span>' };
           const culvertRenderer = { type: 'simple',
             symbol: { type: 'simple-marker', size: 4.5, color: [0, 59, 113, 0.85], outline: { color: [255, 255, 255, 0.8], width: 0.6 } } };
           try {
@@ -676,7 +702,7 @@
                 { minValue: 10000, maxValue: 25000, symbol: { type: 'simple-fill', color: [196,92,26,0.8], outline: null } },
                 { minValue: 25000, maxValue: 1e9, symbol: { type: 'simple-fill', color: [143,62,14,0.85], outline: null } } ] },
             popupTemplate: { title: 'WEPP catchment {TopazID}, {watershed}',
-              content: 'Sediment yield (high-severity fire): <b>{SdYd_kg_ha} kg/ha</b><br/>Runoff {Runoff_mm_} mm, slope {slope}, {landuse}<br/><span style="color:#5a6577;">TRPA basin-wide WEPP runs, maps.trpa.org</span>' } });
+              content: 'Sediment yield (high-severity fire): <b>{SdYd_kg_ha} kg/ha</b><br/>Runoff {Runoff_mm_} mm, slope {slope}, {landuse}<br/><span style="color:#5A6C73;">TRPA basin-wide WEPP runs, maps.trpa.org</span>' } });
           weppLayer.load().catch(() => { map.remove(weppLayer); weppLayer = null; });
           map.add(weppLayer, 2);
 
@@ -732,7 +758,7 @@
                   'Baseline WY 1981 to 2010: <b>' + a.base + ' mm/hr</b><br/>' +
                   I1H_HZ[tag] + ': <b>' + a['i1h_' + tag] + ' mm/hr</b> (' + a['lo_' + tag] + ' to ' + a['hi_' + tag] + ')<br/>' +
                   'Change factor: <b>' + a['cf_' + tag] + ' times</b> (' + a['cflo_' + tag] + ' to ' + a['cfhi_' + tag] + ')<br/>' +
-                  '<span style="color:#5a6577;">UCLA WRF d02, 9 km cell average (lower than point or 1 km rates), SSP3-7.0</span>'; } };
+                  '<span style="color:#5A6C73;">UCLA WRF d02, 9 km cell average (lower than point or 1 km rates), SSP3-7.0</span>'; } };
           }
           try {
             const i1hRaw = document.getElementById('wrfi1hdata').textContent;
@@ -779,7 +805,7 @@
       if (mode === 'total') return [];
       const x = localX()[idx];
       return [{ type: 'line', x0: x, x1: x, yref: 'paper', y0: 0, y1: 1,
-                line: { color: '#5a6577', width: 1, dash: 'dot' } }];
+                line: { color: '#5A6C73', width: 1, dash: 'dot' } }];
     }
     function localX() {
       return ev.times_utc.map(t => new Date(new Date(t).getTime() - 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' '));
@@ -788,22 +814,22 @@
       return { font: { family: TRPA_FONT, color: NAVY, size: 13 },
         paper_bgcolor: 'transparent', plot_bgcolor: 'transparent',
         margin: { t: 12, r: 20, b: 60, l: 55 },
-        xaxis: { gridcolor: '#e8e8e8', linecolor: '#DDDDDD', tickangle: -30 },
-        yaxis: { gridcolor: '#e8e8e8', linecolor: '#DDDDDD', title: { text: yTitle, font: { size: 12 } } },
+        xaxis: { gridcolor: '#e8e8e8', linecolor: '#DCE3E6', tickangle: -30 },
+        yaxis: { gridcolor: '#e8e8e8', linecolor: '#DCE3E6', title: { text: yTitle, font: { size: 12 } } },
         legend: { orientation: 'h', y: 1.1, x: 0 }, hovermode: 'x unified', shapes: hourShape() };
     }
     function drawCharts() {
       const xs = localX();
       Plotly.react('hyeto-chart', [
         { x: xs, y: ev.series.basin_mean, type: 'bar', name: 'Basin average',
-          marker: { color: '#0072CE' }, hovertemplate: '%{y} mm/hr, basin average<extra></extra>' },
+          marker: { color: '#2B94D1' }, hovertemplate: '%{y} mm/hr, basin average<extra></extra>' },
         { x: xs, y: ev.series.basin_max, type: 'scatter', mode: 'lines', name: 'Wettest cell',
           line: { color: '#C45C1A', width: 2 }, hovertemplate: '%{y} mm/hr, wettest cell<extra></extra>' }
       ], baseLayout('mm/hr'), PLOT_CFG);
       Plotly.react('cum-chart', [
         { x: xs, y: ev.series.cum_mean, type: 'scatter', mode: 'lines', name: 'Basin average cumulative',
           fill: 'tozeroy', fillcolor: 'rgba(0,114,206,0.12)',
-          line: { color: '#0072CE', width: 2 }, hovertemplate: '%{y} mm<extra></extra>' }
+          line: { color: '#2B94D1', width: 2 }, hovertemplate: '%{y} mm<extra></extra>' }
       ], baseLayout('mm'), PLOT_CFG);
     }
 
@@ -845,7 +871,7 @@
         { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: F.thresholds.t10yr_mm, y1: F.thresholds.t10yr_mm, line: { color: '#9C3E27', width: 1, dash: 'dot' } }
       ];
       lay1.hovermode = 'closest'; lay1.showlegend = false;
-      lay1.xaxis = { gridcolor: '#e8e8e8', linecolor: '#DDDDDD', type: 'category', tickangle: -50, tickfont: { size: 10 } };
+      lay1.xaxis = { gridcolor: '#e8e8e8', linecolor: '#DCE3E6', type: 'category', tickangle: -50, tickfont: { size: 10 } };
       Plotly.react('freq-timeline', [{
         x: days.map(d => d.date), y: days.map(d => d.max_1h_mm), type: 'bar',
         marker: { color: days.map(color) },
@@ -855,11 +881,11 @@
 
       const S = F.wrf_amax_series;
       const lay2 = baseLayout('mm/hr');
-      lay2.xaxis = { gridcolor: '#e8e8e8', linecolor: '#DDDDDD', range: [1980, 2100] };
+      lay2.xaxis = { gridcolor: '#e8e8e8', linecolor: '#DCE3E6', range: [1980, 2100] };
       lay2.shapes = [];
       Plotly.react('freq-wrf', [
         { x: S.hist_years, y: S.hist, type: 'scatter', mode: 'lines', name: 'Historical (WRF)',
-          line: { color: '#5A6577', width: 2 }, hovertemplate: '%{y} mm/hr<extra>historical</extra>' },
+          line: { color: '#5A6C73', width: 2 }, hovertemplate: '%{y} mm/hr<extra>historical</extra>' },
         { x: S.fut_years, y: S.fut, type: 'scatter', mode: 'lines', name: 'SSP3-7.0 (WRF)',
           line: { color: '#C45C1A', width: 2 }, hovertemplate: '%{y} mm/hr<extra>SSP3-7.0</extra>' }
       ], lay2, PLOT_CFG);
@@ -874,7 +900,7 @@
         const labs = D.hindcast.map(r => (r.veg === 'burned' ? 'Disturbed slope' : 'Intact slope') + ', ' + r.scen);
         const layD = baseLayout('event sediment (t/ha)');
         layD.shapes = []; layD.showlegend = false; layD.margin.t = 30;
-        layD.xaxis = { linecolor: '#DDDDDD', tickangle: -12, tickfont: { size: 11 } };
+        layD.xaxis = { linecolor: '#DCE3E6', tickangle: -12, tickfont: { size: 11 } };
         Plotly.react('dfsite-chart', [{
           x: labs, y: D.hindcast.map(r => r.sed_tha), type: 'bar',
           marker: { color: D.hindcast.map(r => r.veg === 'burned' ? (r.scen.includes('future') ? '#C45C1A' : '#9C3E27') : '#93BFE7') },
@@ -895,7 +921,7 @@
         return r ? [r.depth_mm, r.max1h_mm] : [null, null];
       });
       const layE = baseLayout('event sediment (t/ha)');
-      layE.shapes = []; layE.xaxis = { linecolor: '#DDDDDD', type: 'category' };
+      layE.shapes = []; layE.xaxis = { linecolor: '#DCE3E6', type: 'category' };
       layE.bargap = 0.25; layE.bargroupgap = 0.06; layE.margin.t = 30;
       Plotly.react('freq-events', [
         { x: dates, y: pick('unburned', 'observed'), customdata: cd('unburned', 'observed'), type: 'bar',
@@ -910,7 +936,7 @@
       const cases = ['1', '2', '3', '4'];
       const lay3 = baseLayout('sediment yield (t/ha/yr, log)');
       lay3.yaxis.type = 'log'; lay3.shapes = []; lay3.showlegend = false;
-      lay3.xaxis = { linecolor: '#DDDDDD', tickangle: -15, tickfont: { size: 11 } };
+      lay3.xaxis = { linecolor: '#DCE3E6', tickangle: -15, tickfont: { size: 11 } };
       lay3.margin.b = 80; lay3.margin.t = 30;
       Plotly.react('freq-wepp', [{
         x: cases.map(c => W[c].label), y: cases.map(c => Math.max(W[c].sed_tha, 0.01)), type: 'bar',
@@ -927,15 +953,15 @@
     function drawWildcat() {
       const pts = Object.keys(I15).filter(k => k !== 'aris' && k !== 'basin_median');
       const traces = pts.map(p => ({ x: I15.aris, y: I15[p], mode: 'lines', name: p.replaceAll('_', ' '),
-        line: { color: '#B4CBE8', width: 1.5 }, hovertemplate: '%{y} mm/hr<extra>' + p.replaceAll('_', ' ') + '</extra>' }));
+        line: { color: '#BFDDEE', width: 1.5 }, hovertemplate: '%{y} mm/hr<extra>' + p.replaceAll('_', ' ') + '</extra>' }));
       traces.push({ x: I15.aris, y: I15.basin_median, mode: 'lines+markers', name: 'basin median',
-        line: { color: '#003B71', width: 3 }, marker: { size: 7 }, hovertemplate: '%{y} mm/hr<extra>basin median</extra>' });
+        line: { color: '#044554', width: 3 }, marker: { size: 7 }, hovertemplate: '%{y} mm/hr<extra>basin median</extra>' });
       const shapes = [16, 20, 24, 40].map(v => ({ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: v, y1: v,
         line: { color: '#E87722', width: 1, dash: 'dot' } }));
       const annotations = [16, 20, 24, 40].map(v => ({ xref: 'paper', x: 1, y: v, xanchor: 'left', yanchor: 'middle',
         text: String(v), showarrow: false, font: { color: '#E87722', size: 11 } }));
       Plotly.newPlot('i15-chart', traces, {
-        font: { family: "'Open Sans', system-ui, sans-serif", color: '#003B71' },
+        font: { family: "'Open Sans', system-ui, sans-serif", color: '#2B5561' },
         xaxis: { title: { text: 'Return period (years)' }, type: 'log',
                  tickvals: [1, 2, 5, 10, 25, 50, 100, 200, 500, 1000], gridcolor: '#e6e9ee' },
         yaxis: { title: { text: '15-minute intensity (mm/hr)' }, gridcolor: '#e6e9ee', rangemode: 'tozero' },

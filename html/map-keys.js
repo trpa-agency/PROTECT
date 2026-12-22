@@ -31,13 +31,16 @@
 
   var HINT = "Arrow keys move the map, plus and minus zoom, Enter selects what is in the ring, Escape closes the popup.";
   var CSS =
-    ".esri-view .esri-view-surface:focus-visible{outline:2px solid #0072CE;outline-offset:-2px}" +
+    // the Connecting Tahoe focus ring drawn inside the map's edge: gold, then a teal band, so it shows on light and dark basemaps
+    ".esri-view .esri-view-surface:focus-visible{outline:3px solid #E4CB3F;outline-offset:-3px}" +
+    ".esri-view .esri-view-surface:focus-visible::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;box-sizing:border-box;" +
+      "outline:3px solid #E4CB3F;outline-offset:-3px;box-shadow:inset 0 0 0 5px #044554;pointer-events:none;z-index:999}" +
     ".mk-target{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;" +
-      "border:2px solid #fff;box-shadow:0 0 0 2px #003B71,inset 0 0 0 2px #003B71;pointer-events:none;display:none;z-index:1}" +
+      "border:2px solid #fff;box-shadow:0 0 0 2px #044554,inset 0 0 0 2px #044554;pointer-events:none;display:none;z-index:1}" +
     ".mk-target::after{content:'';position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;" +
-      "background:#003B71;box-shadow:0 0 0 1.5px #fff}" +
-    ".mk-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);max-width:calc(100% - 24px);background:#003B71;color:#fff;" +
-      "font:600 12px/1.4 'Open Sans',system-ui,sans-serif;padding:5px 10px;border-radius:6px;box-shadow:0 2px 8px rgba(0,43,85,.35);" +
+      "background:#044554;box-shadow:0 0 0 1.5px #fff}" +
+    ".mk-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);max-width:calc(100% - 24px);background:#044554;color:#fff;" +
+      "font:600 12px/1.4 'Open Sans',system-ui,sans-serif;padding:5px 10px;border-radius:6px;box-shadow:0 2px 8px rgba(3,50,61,.35);" +
       "pointer-events:none;display:none;z-index:1;text-align:center}" +
     ".mk-on .mk-target,.mk-on .mk-hint{display:block}" +
     ".mk-on.mk-quiet .mk-hint{display:none}" +

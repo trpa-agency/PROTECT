@@ -48,18 +48,20 @@
   </script>
   <script src="https://js.arcgis.com/4.30/"></script>
 
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* ─────────────────────────────────────────────
-       TRPA BRAND TOKENS
-       Navy  #003B71   Blue #0072CE   Ice #B4CBE8
+       CONNECTING TAHOE TOKENS
+       Teal  #044554   Blue (text step) #2273A3   Mist #BFDDEE
     ───────────────────────────────────────────── */
+    /* Connecting Tahoe palette (TRPA design system, tools repo assets/trpa-tokens.css, data-brand="connecting-tahoe").
+       The --trpa-* colors that remain are data colors. */
     :root {
-      --navy:       #003B71;
-      --blue:       #0072CE;
-      --blue-lt:    #2f92e0;
-      --ice:        #B4CBE8;
+      --ct-teal:       #044554;
+      --ct-blue-text:       #2273A3;
+      --blue-lt:    #2B94D1;
+      --ct-mist:        #BFDDEE;
       --green:      #4a7729;
       --green-lt:   #6b9c46;
       --red:        #B03A1A;
@@ -72,16 +74,16 @@
       --hz-fire:    #B03A1A;
       --hz-slide:   #7A5C2E;
 
-      --bg:         #f4f6f9;
+      --bg:         #F3F7F8;
       --panel:      #ffffff;
-      --panel-dk:   #eef1f6;
+      --panel-dk:   #F3F7F8;
       --card:       #ffffff;
-      --border:     #d0d8e4;
-      --border-lt:  #e4eaf2;
+      --border:     #D3DCE0;
+      --border-lt:  #E3EAED;
 
-      --text:       #003B71;
-      --text-mid:   #3a5278;
-      --text-dim:   #566a84;   /* 4.5:1 or better on white and on the panel tints */
+      --text:       #044554;
+      --text-mid:   #2B5561;
+      --text-dim:   #5A6C73;   /* 4.5:1 or better on white and on the panel tints */
 
       --font-display: 'Open Sans', 'Segoe UI', sans-serif;
       --font-body:    'Open Sans', 'Segoe UI', sans-serif;
@@ -101,27 +103,28 @@
 
     /* ── HEADER ───────────────────────────────── */
     .app-header {
-      background: var(--navy);
-      height: 56px;
+      background:#fff;border-bottom:1px solid #DCE3E6;box-shadow:0 1px 6px rgba(4,69,84,.08);
+      min-height: 76px;
       padding: 0 24px;
       display: flex; align-items: center; justify-content: space-between;
       flex-shrink: 0;
     }
     .hdr-l { display: flex; align-items: center; gap: 14px; }
-    .hdr-logo { height: 38px; flex-shrink: 0; display: flex; align-items: center; }
-    .hdr-logo img { height: 38px; width: auto; display: block; }
+    /* Connecting Tahoe header (Dec. 2026): white bar, the Connecting Tahoe logo first, the TRPA logo last after a hairline */
+    .hdr-logo { height: 62px; flex-shrink: 0; display: flex; align-items: center; }
+    .hdr-logo img { height: 62px; width: auto; display: block; }
+    .hdr-logo.agency-logo { height: 46px; padding-left: 1rem; border-left: 1px solid #DCE3E6; }
+    .hdr-logo.agency-logo img { height: 46px; }
 
     .hdr-title {
       font-family: var(--font-display);
-      font-size: 17px; font-weight: 700;
-      letter-spacing: 0.05em;
-      color: #ffffff;
-      text-transform: uppercase;
+      font-size: 18px; font-weight: 700;
+      color: var(--ct-teal);
       line-height: 1.15;
     }
     .hdr-sub {
-      font-size: 10px; font-weight: 400;
-      color: var(--ice);
+      font-size: 10px; font-weight: 600;
+      color: var(--text-dim);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -130,40 +133,40 @@
 
     /* Pages menu: same markup and look as every other page's header */
     details.pages{position:relative;display:inline-block;}
-    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#fff;border:1px solid rgba(180,203,232,.55);border-radius:999px;padding:.22rem .75rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#044554;border:1px solid #2273A3;border-radius:999px;padding:.3rem .85rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
     details.pages > summary::-webkit-details-marker{display:none;}
-    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #B4CBE8;}
-    details.pages[open] > summary,details.pages > summary:hover{background:rgba(255,255,255,.1);border-color:#fff;}
-    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#003B71;border:1px solid #DDDDDD;border-radius:8px;box-shadow:0 8px 24px rgba(0,43,85,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
+    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #044554;}
+    details.pages[open] > summary,details.pages > summary:hover{background:#E6F2F9;border-color:#044554;}
+    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#044554;border:1px solid #DCE3E6;border-radius:8px;box-shadow:0 8px 24px rgba(3,50,61,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
     details.pages .menu .g{padding:.15rem .5rem .35rem;}
     details.pages .menu .g + .g{border-top:1px solid #eef0f3;padding-top:.4rem;}
-    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a6577;margin-bottom:.1rem;}
-    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#003B71 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
-    details.pages .menu a:hover{background:#eef4fb;color:#0072CE !important;}
-    details.pages .menu a.on{color:#0072CE !important;}
-    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5a6577;}
+    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6C73;margin-bottom:.1rem;}
+    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#044554 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
+    details.pages .menu a:hover{background:#E6F2F9;color:#2273A3 !important;}
+    details.pages .menu a.on{color:#2273A3 !important;}
+    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5A6C73;}
 
     .live-badge {
       display: flex; align-items: center; gap: 6px;
       font-size: 10px; font-weight: 700;
-      color: var(--ice);
+      color: var(--ct-blue-text);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
     .live-dot {
       width: 7px; height: 7px;
-      background: var(--ice);
+      background: var(--blue-lt);
       border-radius: 50%;
       animation: pulse 2s infinite;
     }
     @keyframes pulse {
-      0%,100% { opacity:1; box-shadow: 0 0 0 0 rgba(180,203,232,.5); }
-      50%      { opacity:.8; box-shadow: 0 0 0 5px rgba(180,203,232,0); }
+      0%,100% { opacity:1; box-shadow: 0 0 0 0 rgba(43,148,209,.5); }
+      50%      { opacity:.8; box-shadow: 0 0 0 5px rgba(43,148,209,0); }
     }
 
     #feat-count {
       font-size: 11px; font-weight: 400;
-      color: rgba(255,255,255,0.6);
+      color: var(--text-dim);
       letter-spacing: 0.04em;
     }
 
@@ -175,7 +178,7 @@
       background: var(--panel);
       border-right: 1px solid var(--border);
       display: flex; flex-direction: column; overflow: hidden;
-      box-shadow: 2px 0 8px rgba(0,59,113,0.07);
+      box-shadow: 2px 0 8px rgba(4,69,84,0.07);
     }
 
     /* ── normalization switch ── */
@@ -208,7 +211,7 @@
     }
     .info-btn::before { content: 'i'; }
     .info-btn:hover, .info-btn.open {
-      border-color: var(--blue); background: var(--blue); color: #fff;
+      border-color: var(--ct-blue-text); background: var(--ct-blue-text); color: #fff;
     }
     .si-head .info-btn { margin-left: auto; }
     .legend-title .info-btn { margin-left: auto; }
@@ -218,17 +221,17 @@
       width: 272px; max-width: calc(100vw - 24px);
       background: var(--panel);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--blue);
+      border-left: 4px solid var(--ct-blue-text);
       border-radius: 6px;
       padding: 12px 14px;
-      box-shadow: 0 6px 22px rgba(0,59,113,0.22);
+      box-shadow: 0 6px 22px rgba(4,69,84,0.22);
     }
     .info-pop.hidden { display: none; }
     .info-pop h4 {
       font-family: var(--font-display);
       font-size: 10px; font-weight: 700;
       letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--navy);
+      color: var(--ct-teal);
       margin-bottom: 7px;
     }
     .info-pop p {
@@ -238,7 +241,7 @@
     .info-pop p:last-child { margin-bottom: 0; }
     .info-pop code {
       font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 10px; color: var(--navy);
+      font-size: 10px; color: var(--ct-teal);
       background: var(--panel-dk);
       padding: 1px 4px; border-radius: 3px;
     }
@@ -259,8 +262,8 @@
       border-radius: 5px; padding: 7px 4px;
       cursor: pointer; transition: all .15s;
     }
-    .map-btn:hover { border-color: var(--navy); color: var(--navy); }
-    .map-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .map-btn:hover { border-color: var(--ct-teal); color: var(--ct-teal); }
+    .map-btn.active { background: var(--ct-teal); border-color: var(--ct-teal); color: #fff; }
 
     /* trip-ranking switch shares the norm-btn shape, accented in teal */
     .rank-btn {
@@ -298,14 +301,14 @@
       margin-bottom: 8px;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 1px 4px rgba(0,59,113,0.06);
+      box-shadow: 0 1px 4px rgba(4,69,84,0.06);
       transition: box-shadow .2s;
     }
-    .si-card:hover { box-shadow: 0 3px 10px rgba(0,59,113,0.1); }
+    .si-card:hover { box-shadow: 0 3px 10px rgba(4,69,84,0.1); }
     .si-card::before {
       content: '';
       position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-      background: var(--si-color, var(--blue));
+      background: var(--si-color, var(--ct-blue-text));
     }
 
     .si-head {
@@ -317,19 +320,19 @@
     }
     .si-head:hover { background: var(--panel-dk); }
 
-    .si-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; background: var(--si-color, var(--blue)); }
+    .si-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; background: var(--si-color, var(--ct-blue-text)); }
     .si-name {
       font-family: var(--font-display);
       font-size: 12px; font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--navy);
+      color: var(--ct-teal);
       flex: 1;
     }
     .si-badge {
       font-family: var(--font-display);
       font-size: 17px; font-weight: 700;
-      color: var(--blue);
+      color: var(--ct-blue-text);
     }
     .chevron { font-size: 9px; color: var(--text-dim); transition: transform .2s; }
     .si-card.collapsed .chevron { transform: rotate(-90deg); }
@@ -347,7 +350,7 @@
     .si-wt-val {
       font-family: var(--font-display);
       font-size: 15px; font-weight: 700;
-      color: var(--blue);
+      color: var(--ct-blue-text);
       width: 34px; text-align: right; flex-shrink: 0;
     }
 
@@ -376,7 +379,7 @@
       margin-top: 7px;
       font-size: 10px; color: var(--text-dim); line-height: 1.5;
     }
-    .si-stat strong { font-family: var(--font-display); color: var(--navy); font-weight: 700; }
+    .si-stat strong { font-family: var(--font-display); color: var(--ct-teal); font-weight: 700; }
 
     input[type=range] {
       -webkit-appearance: none; appearance: none;
@@ -388,9 +391,9 @@
     input[type=range]::-webkit-slider-thumb {
       -webkit-appearance: none;
       width: 14px; height: 14px; border-radius: 50%;
-      background: var(--blue);
+      background: var(--ct-blue-text);
       border: 2px solid #fff;
-      box-shadow: 0 1px 4px rgba(0,114,206,0.4);
+      box-shadow: 0 1px 4px rgba(43,148,209,0.4);
       cursor: pointer; transition: transform .1s, background .1s;
     }
     input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); background: var(--blue-lt); }
@@ -433,23 +436,23 @@
       letter-spacing: 0.09em; text-transform: uppercase;
       cursor: pointer; border: none; transition: all .18s;
     }
-    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary { background: var(--ct-blue-text); color: #fff; }
     .btn-primary:hover { background: var(--blue-lt); }
     .btn-ghost { background: transparent; border: 1.5px solid var(--border); color: var(--text-mid); }
-    .btn-ghost:hover { border-color: var(--navy); color: var(--navy); }
+    .btn-ghost:hover { border-color: var(--ct-teal); color: var(--ct-teal); }
 
     .btn-export {
       width: 100%;
-      background: rgba(0,114,206,0.08);
-      border: 1.5px solid rgba(0,114,206,0.4);
-      color: var(--navy);
+      background: rgba(43,148,209,0.08);
+      border: 1.5px solid rgba(43,148,209,0.4);
+      color: var(--ct-teal);
       font-family: var(--font-display);
       font-size: 11px; font-weight: 700;
       letter-spacing: 0.09em; text-transform: uppercase;
       padding: 9px; border-radius: 5px;
       cursor: pointer; transition: all .18s;
     }
-    .btn-export:hover { background: rgba(0,114,206,0.16); border-color: var(--blue); }
+    .btn-export:hover { background: rgba(43,148,209,0.16); border-color: var(--ct-blue-text); }
     .btn-export:disabled { opacity: .35; cursor: not-allowed; }
 
     /* ── MAP ── */
@@ -462,12 +465,12 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 12px 14px; width: 236px; z-index: 50;
-      box-shadow: 0 2px 12px rgba(0,59,113,0.12);
+      box-shadow: 0 2px 12px rgba(4,69,84,0.12);
     }
     .legend-title {
       font-family: var(--font-display);
       font-size: 10px; font-weight: 700;
-      letter-spacing: 0.12em; color: var(--navy);
+      letter-spacing: 0.12em; color: var(--ct-teal);
       text-transform: uppercase;
       margin-bottom: 9px;
       display: flex; align-items: center; gap: 8px;
@@ -475,7 +478,7 @@
     .legend-title::before {
       content: '';
       width: 14px; height: 3px;
-      background: var(--blue); border-radius: 2px; flex-shrink: 0;
+      background: var(--ct-blue-text); border-radius: 2px; flex-shrink: 0;
     }
     .cbar { height: 10px; border-radius: 3px; margin-bottom: 5px; }
     .cbar-labels {
@@ -499,7 +502,7 @@
     .spinner {
       width: 32px; height: 32px;
       border: 3px solid var(--border);
-      border-top-color: var(--blue);
+      border-top-color: var(--ct-blue-text);
       border-radius: 50%;
       animation: spin .8s linear infinite;
     }
@@ -525,18 +528,18 @@
       display: flex; align-items: center; gap: 6px; text-align: left;
     }
     .view-btn.wide { grid-column: 1 / -1; justify-content: center; }
-    .view-btn:hover { border-color: var(--sym-color, var(--navy)); color: var(--sym-color, var(--navy)); }
-    .view-btn.active { color: #fff; border-color: var(--sym-color, var(--navy)); background: var(--sym-color, var(--navy)); }
+    .view-btn:hover { border-color: var(--sym-color, var(--ct-teal)); color: var(--sym-color, var(--ct-teal)); }
+    .view-btn.active { color: #fff; border-color: var(--sym-color, var(--ct-teal)); background: var(--sym-color, var(--ct-teal)); }
     .view-btn .sym-swatch { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; background: var(--sym-color, var(--text-dim)); }
     .view-btn.active .sym-swatch { background: rgba(255,255,255,0.85); }
       /* full screen map: the panel beside the map floats over it as a collapsible legend (same controls) */
     .fs-on{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#fff;display:block!important;z-index:1000;}
     .fs-on .fs-map{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;border-radius:0!important;}
-    .fs-on .fs-panel{position:absolute!important;top:12px;left:60px;z-index:20;display:block!important;flex:none!important;width:320px!important;max-width:calc(100% - 76px);height:auto!important;max-height:calc(100% - 120px)!important;overflow-y:auto!important;padding:0 .9rem .9rem!important;background:#fff;border:1px solid #DDDDDD!important;border-radius:8px;box-shadow:0 4px 18px rgba(0,43,85,.25);}
+    .fs-on .fs-panel{position:absolute!important;top:12px;left:60px;z-index:20;display:block!important;flex:none!important;width:320px!important;max-width:calc(100% - 76px);height:auto!important;max-height:calc(100% - 120px)!important;overflow-y:auto!important;padding:0 .9rem .9rem!important;background:#fff;border:1px solid #DCE3E6!important;border-radius:8px;box-shadow:0 4px 18px rgba(3,50,61,.25);}
     .fs-on .fs-hide{display:none!important;}
     .fs-head{display:none;}
     .fs-adopt{display:none;}
-    .fs-on .fs-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;margin:0 -.9rem .7rem;padding:.45rem .6rem .45rem .9rem;background:#003B71;color:#fff;font:600 .82rem 'Open Sans',sans-serif;letter-spacing:.03em;}
+    .fs-on .fs-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;margin:0 -.9rem .7rem;padding:.45rem .6rem .45rem .9rem;background:#044554;color:#fff;font:600 .82rem 'Open Sans',sans-serif;letter-spacing:.03em;}
     .fs-head button{border:0;background:transparent;color:#fff;font-size:1.05rem;line-height:1;cursor:pointer;padding:0 .3rem;}
     .fs-on .fs-panel.fs-min{padding-bottom:0!important;overflow:hidden!important;}
     .fs-on .fs-panel.fs-min .fs-head{margin-bottom:0;}
@@ -546,35 +549,42 @@
       .app-body{flex-direction:column;}
       .left-panel{width:100%;max-height:46vh;border-right:none;border-bottom:1px solid var(--border);}
       .main-area{min-height:46vh;}
-      .hdr-title{font-size:13px;letter-spacing:.03em;}
+      .hdr-title{font-size:15px;}
       .hdr-sub{display:none;}
+      /* phones: both logos and the menu on one row, the title on its own row under them */
+      .app-header{min-height:56px;padding:6px 12px;flex-wrap:wrap;row-gap:2px;}
+      .hdr-l{display:contents;}
+      .hdr-logo.program{margin-right:auto;}
+      .hdr-titles{order:5;flex:1 0 100%;}
+      .hdr-logo,.hdr-logo img{height:44px;}
+      .hdr-logo.agency-logo,.hdr-logo.agency-logo img{height:32px;}
+      .hdr-logo.agency-logo{padding-left:8px;}
+      .hdr-r{gap:8px;}
       #feat-count,.live-badge{display:none;}   /* leaves room for the Pages menu */
       .sym-bar{left:8px;right:8px;transform:none;overflow-x:auto;}
     }
-    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
-    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
-    .app-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring. Dec. 2026: the Connecting Tahoe ring, gold with a teal band, which shows on white and on teal */
+    :focus-visible{outline:3px solid #E4CB3F;outline-offset:2px;box-shadow:0 0 0 2px #044554 !important;}
     button.chevron{background:none;border:0;padding:4px 2px;cursor:pointer;font-family:inherit;}
     h1.hdr-title{margin:0;}
-    details.pages .menu :focus-visible{outline-color:#0072CE;}
-    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#044554;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(3,50,61,.3);}
     .skip:focus{left:.5rem;}
-    main:focus,[role=main]:focus{outline:none;}
+    main:focus,[role=main]:focus{outline:none;box-shadow:none !important;}
     /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
     button.i{border:0;padding:0;font-family:inherit;line-height:1;}
     button.i::before{content:"";position:absolute;inset:-5px;}
     .i.tip-off::after{display:none!important;}
   </style>
 </head>
-<body>
+<body data-brand="connecting-tahoe">
   <a class="skip" href="#main">Skip to content</a>
 
 
 <!-- ── HEADER ──────────────────────────────────────────── -->
 <header class="app-header">
   <div class="hdr-l">
-    <a class="hdr-logo" href="https://www.trpa.gov" target="_blank" rel="noopener">
-      <img src="trpa-logo-color.png" alt="TRPA"/>
+    <a class="hdr-logo program" href="../index.html">
+      <img src="connecting-tahoe-logo.png" alt="Connecting Tahoe home"/>
     </a>
     <div class="hdr-titles">
       <h1 class="hdr-title">Origin Destination Index for Services</h1>
@@ -585,6 +595,7 @@
     <span id="feat-count">Loading&hellip;</span>
     <div class="live-badge"><div class="live-dot"></div>Live</div>
     <details class="pages" id="pages"><summary>Pages</summary><nav class="menu" aria-label="Site"><div class="g"><a href="../index.html">Home</a><a href="index.html">All pages</a></div><div class="g"><b>Engagement</b><a href="vulnerability-assessment-feedback.html">Vulnerability assessment feedback</a><a href="workshop-feedback-explorer.html">Feedback explorer</a></div><div class="g"><b>Lessons from past emergencies</b><a href="baseline-assessment.html">Baseline assessment</a></div><div class="g"><b>Resilience plan (TRIP)</b><a href="vulnerability-assessment.html">Vulnerability assessment</a><a href="vulnerability-assessment-guide.html">Vulnerability assessment guide</a><a href="criticality-assessment.html">Criticality assessment</a><a href="od-services-index.html" class="on" aria-current="page">Access to services</a><a href="scoring-rubrics.html">Scoring rubrics</a></div><div class="g"><b>TRIP data and evidence</b><a href="references.html">References</a><a href="reference-hub.html">Reference hub</a><a href="climate-data.html">Climate inputs</a><a href="historic-hazards.html">Historic hazards</a><a href="tahoe-precip-events.html">Storm events</a></div></nav></details>
+    <a class="hdr-logo agency-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo.png" alt="Tahoe Regional Planning Agency"/></a>
   </div>
 </header>
 
@@ -702,7 +713,7 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
   }).join("");
 
   document.getElementById("view-btns").innerHTML =
-    `<button class="view-btn wide active" data-sym="od" aria-pressed="true" style="--sym-color: var(--navy)">
+    `<button class="view-btn wide active" data-sym="od" aria-pressed="true" style="--sym-color: var(--ct-teal)">
        <span class="sym-swatch"></span>OD Services Index</button>`
     + DESTS.map(d => `<button class="view-btn" data-sym="${d.key}" aria-pressed="false" style="--sym-color: ${d.color}">
        <span class="sym-swatch"></span>${d.short}</button>`).join("");
@@ -1048,9 +1059,9 @@ require(["esri/Map","esri/views/MapView","esri/layers/GeoJSONLayer","esri/layers
   //  POPUP
   // ═══════════════════════════════════════════════════════
   function buildPopupHTML(attrs) {
-    const style      = `font-family:'Open Sans','Segoe UI',sans-serif;font-size:12px;color:#003B71;line-height:1.6;`;
+    const style      = `font-family:'Open Sans','Segoe UI',sans-serif;font-size:12px;color:#044554;line-height:1.6;`;
     const hrStyle    = `border:none;border-top:1px solid #d0d8e4;margin:6px 0;`;
-    const scoreStyle = `font-size:15px;font-weight:700;color:#0072CE;`;
+    const scoreStyle = `font-size:15px;font-weight:700;color:#2273A3;`;
     const nStyle     = `color:#566a84;font-size:11px;`;
     const metaStyle  = `color:#566a84;font-size:11px;margin-bottom:6px;`;
     const tripWord   = rankMode === "prioritarian" ? "weighted trips" : "trips";

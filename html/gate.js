@@ -76,34 +76,35 @@
     "html.gate-locked{overflow:hidden}" +
     "html.gate-locked body>*:not(#gate){visibility:hidden}" +
     "#gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;" +
-    "background:#003B71;font-family:'Open Sans',Calibri,Arial,sans-serif;visibility:visible}" +
-    "#gate .gate-card{background:#fff;color:#003B71;border-radius:8px;max-width:440px;width:100%;padding:28px 28px 24px;box-shadow:0 8px 32px rgba(0,0,0,.35)}" +
-    "#gate .gate-eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0072CE;font-weight:700;margin:0 0 6px}" +
+    "background:#044554;font-family:'Open Sans',Calibri,Arial,sans-serif;visibility:visible}" +
+    "#gate .gate-card{background:#fff;color:#044554;border-radius:8px;max-width:440px;width:100%;padding:28px 28px 24px;box-shadow:0 8px 32px rgba(0,0,0,.35)}" +
+    "#gate .gate-eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#2273A3;font-weight:700;margin:0 0 6px}" +
     "#gate h2{margin:0 0 10px;font-size:22px;line-height:1.25}" +
-    "#gate p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#334}" +
+    "#gate p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#2B5561}" +
     "#gate label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}" +
-    "#gate input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:9px 10px;border:1px solid #B4CBE8;border-radius:6px;color:#003B71}" +
-    "#gate input:focus{outline:2px solid #0072CE;outline-offset:1px}" +
+    "#gate input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:9px 10px;border:1px solid #8FB4C4;border-radius:6px;color:#044554}" +
+    "#gate input:focus{outline:3px solid #E4CB3F;outline-offset:2px;box-shadow:0 0 0 2px #044554}" +
     "#gate .gate-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:14px}" +
-    "#gate button{white-space:nowrap;font:inherit;font-size:15px;font-weight:700;color:#fff;background:#0072CE;border:0;border-radius:6px;padding:9px 18px;cursor:pointer}" +
-    "#gate button:hover{background:#005fae}" +
-    "#gate a{color:#0072CE;font-size:14px}" +
-    "#gate .gate-ask{display:inline-block;white-space:nowrap;font-size:14px;font-weight:700;color:#0072CE;background:#fff;border:1px solid #0072CE;border-radius:6px;padding:8px 14px;text-decoration:none}" +
-    "#gate .gate-ask:hover{background:#eef5fc}" +
-    "#gate .gate-err{color:#9C3E27;font-size:13px;min-height:18px;margin:10px 0 0}" +
-    "#gate .gate-note{font-size:12px;color:#667;margin:18px 0 0}" +
+    "#gate button{white-space:nowrap;font:inherit;font-size:15px;font-weight:700;color:#fff;background:#2273A3;border:0;border-radius:6px;padding:9px 18px;cursor:pointer}" +
+    "#gate button:hover{background:#1B5E86}" +
+    "#gate a{color:#2273A3;font-size:14px}" +
+    "#gate .gate-ask{display:inline-block;white-space:nowrap;font-size:14px;font-weight:700;color:#2273A3;background:#fff;border:1px solid #2273A3;border-radius:6px;padding:8px 14px;text-decoration:none}" +
+    "#gate .gate-ask:hover{background:#E6F2F9}" +
+    "#gate .gate-err{color:#A7524B;font-size:13px;min-height:18px;margin:10px 0 0}" +
+    "#gate .gate-note{font-size:12px;color:#5A6C73;margin:18px 0 0}" +
     ".gate-hide{display:none !important}" +
     ".gate-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;" +
-    "border:1px solid rgba(180,203,232,.55);border-radius:999px;background:none;color:#B4CBE8;cursor:pointer;vertical-align:middle;flex:0 0 auto}" +
-    ".gate-btn:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}" +
-    ".gate-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}" +
-    ".gate-btn.open{color:#E87722;border-color:#E87722}" +
+    // the padlock sits on a white header (Connecting Tahoe brand, Dec. 2026): teal mark, the menu button's border
+    "border:1px solid #2273A3;border-radius:999px;background:none;color:#044554;cursor:pointer;vertical-align:middle;flex:0 0 auto}" +
+    ".gate-btn:hover{background:#E6F2F9;border-color:#044554;color:#044554}" +
+    ".gate-btn:focus-visible{outline:3px solid #E4CB3F;outline-offset:2px;box-shadow:0 0 0 2px #044554}" +
+    ".gate-btn.open{color:#A7524B;border-color:#A7524B}" +
     ".gate-btn svg{width:14px;height:14px;display:block}" +
     // room for the longest label plus its pill on one line; (0,2,2) beats each page's own details.pages .menu
     "details.pages nav.menu{width:320px;max-width:calc(100vw - 24px)}" +
     "details.pages nav.menu .gate-pill{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;" +
-    "margin-left:.45em;padding:1px 5px;border-radius:3px;background:#E87722;color:#fff;vertical-align:1px}" +
-    "details.pages nav.menu .gate-pill.pub{background:#0072CE}";
+    "margin-left:.45em;padding:1px 5px;border-radius:3px;background:#A7524B;color:#fff;vertical-align:1px}" +
+    "details.pages nav.menu .gate-pill.pub{background:#2273A3}";
   document.head.appendChild(css);
 
   var LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +

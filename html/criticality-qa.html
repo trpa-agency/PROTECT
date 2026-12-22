@@ -18,49 +18,53 @@
   <script src="https://js.arcgis.com/4.31/"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Connecting Tahoe palette (TRPA design system, tools repo assets/trpa-tokens.css, data-brand="connecting-tahoe").
+       The --trpa-* colors that remain are data colors. */
     :root{
-      --trpa-blue:#0072CE;--trpa-navy:#003B71;--trpa-earth:#B47E00;--trpa-forest:#4A6118;
-      --trpa-brick:#9C3E27;--trpa-orange:#E87722;--trpa-purple:#7B6A8A;--trpa-ice:#B4CBE8;
-      --gray-text:#5a6577;--gray-border:#DDDDDD;--page-bg:#f4f6f9;--white:#fff;
+      --ct-blue:#2B94D1;--ct-blue-text:#2273A3;--ct-teal:#044554;--ct-red:#BA5B53;--ct-red-text:#A7524B;--ct-gold:#E4CB3F;--ct-blue-light:#E6F2F9;--trpa-earth:#B47E00;--trpa-forest:#4A6118;
+      --trpa-brick:#9C3E27;--trpa-orange:#E87722;--trpa-purple:#7B6A8A;--ct-mist:#BFDDEE;
+      --gray-text:#5A6C73;--gray-border:#DCE3E6;--page-bg:#F3F7F8;--white:#fff;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--trpa-navy);background:var(--page-bg);line-height:1.55;}
-    header.app-header{background:var(--trpa-navy);color:#fff;}
+    h1,h2,h3,h4,h5{color:#044554;} h2{font-weight:800;}   /* headings teal (section headings at 800), body text one step lighter */
+    .fs-head :is(h1,h2,h3,h4,h5),dialog .hd :is(h1,h2,h3,h4,h5),dialog .dh :is(h1,h2,h3,h4,h5){color:inherit;}   /* white on the teal heads */
+    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#2B5561;background:var(--page-bg);line-height:1.55;}
+    header.app-header{background:#fff;border-bottom:1px solid #DCE3E6;box-shadow:0 1px 6px rgba(4,69,84,.08);color:var(--ct-teal);}
     .header-content{max-width:1500px;margin:0 auto;width:100%;padding:.85rem 1.6rem .9rem;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;}
     .header-logo{flex-shrink:0;display:inline-block;line-height:0;}
     .header-logo img{height:50px;width:auto;display:block;}
     .header-text{flex:1;min-width:0;}
-    header.app-header .agency{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--trpa-ice);margin-bottom:3px;}
+    header.app-header .agency{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ct-blue-text);margin-bottom:3px;}
     header.app-header h1{font-size:1.3rem;font-weight:700;line-height:1.2;letter-spacing:-.01em;}
-    header.app-header .header-sub{font-size:.82rem;color:var(--trpa-ice);margin-top:3px;opacity:.95;}
+    header.app-header .header-sub{font-size:.82rem;color:#5A6C73;margin-top:3px;opacity:.95;}
     header.app-header .right{flex-shrink:0;display:flex;align-items:center;gap:.9rem;font-size:.78rem;flex-wrap:wrap;}
-    header.app-header .chip{background:var(--trpa-blue);color:#fff;font-weight:700;padding:.18rem .55rem;border-radius:999px;font-size:.7rem;}
-    header.app-header a{color:var(--trpa-ice);text-decoration:none;font-weight:600;white-space:nowrap;}
-    header.app-header a:hover{color:#fff;}
+    header.app-header .chip{background:var(--ct-blue-text);color:#fff;font-weight:700;padding:.18rem .55rem;border-radius:999px;font-size:.7rem;}
+    header.app-header a{color:var(--ct-blue-text);text-decoration:none;font-weight:600;white-space:nowrap;}
+    header.app-header a:hover{color:var(--ct-teal);}
     main{max-width:1500px;margin:0 auto;padding:1.1rem 1.6rem 1rem;}
     main p{max-width:56em;}
     .lead{font-size:.9rem;color:var(--gray-text);max-width:95ch;margin-bottom:.8rem;}
-    h2.sec{font-size:1.05rem;font-weight:700;margin:1.6rem 0 .7rem;padding-bottom:.3rem;border-bottom:2px solid var(--trpa-ice);display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;}
+    h2.sec{font-size:1.05rem;font-weight:800;margin:1.6rem 0 .7rem;padding-bottom:.3rem;border-bottom:2px solid var(--ct-mist);display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;}
     h2.sec .tag{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .5rem;border-radius:999px;}
     .tag.open{background:#fbe9e4;color:var(--trpa-brick);} .tag.fixed{background:#e8efdf;color:var(--trpa-forest);} .tag.design{background:#eef1f5;color:var(--gray-text);}
-    .banner{background:#fff8ec;border:1px solid #f0d9b0;border-left:4px solid var(--trpa-orange);border-radius:6px;padding:.6rem .9rem;font-size:.82rem;margin-bottom:1rem;}
+    .banner{background:#FAF6DC;border:1px solid #EADF9A;border-left:4px solid var(--ct-gold);border-radius:6px;padding:.6rem .9rem;font-size:.82rem;margin-bottom:1rem;}
     .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem;margin-bottom:.4rem;}
-    .kpi{background:#fff;border:1px solid var(--gray-border);border-top:3px solid var(--trpa-navy);border-radius:6px;padding:.6rem .8rem;}
+    .kpi{background:#fff;border:1px solid var(--gray-border);border-top:3px solid var(--ct-teal);border-radius:6px;padding:.6rem .8rem;}
     .kpi.open{border-top-color:var(--trpa-brick);} .kpi.fixed{border-top-color:var(--trpa-forest);} .kpi.design{border-top-color:#9aa5b4;}
     .kpi .v{font-size:1.45rem;font-weight:700;line-height:1.1;}
     .kpi .l{font-size:.72rem;color:var(--gray-text);margin-top:.15rem;}
     /* open outlier cards: the emphasis of the page */
     .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.75rem;}
     .card{background:#fff;border:1px solid var(--gray-border);border-left:5px solid var(--c);border-radius:8px;padding:.7rem .9rem .75rem;cursor:pointer;text-align:left;font:inherit;color:inherit;display:block;width:100%;}
-    .card:hover{box-shadow:0 2px 10px rgba(0,43,85,.12);}
-    .card.on{outline:2px solid var(--trpa-blue);outline-offset:1px;}
+    .card:hover{box-shadow:0 2px 10px rgba(3,50,61,.12);}
+    .card.on{outline:2px solid var(--ct-blue-text);outline-offset:1px;}
     .card .top{display:flex;align-items:baseline;gap:.6rem;}
     .card .n{font-size:1.5rem;font-weight:700;line-height:1;color:var(--c);min-width:2.2rem;}
     .card h3{font-size:.9rem;font-weight:700;line-height:1.25;}
     .card p{font-size:.78rem;color:var(--gray-text);margin-top:.35rem;}
-    .card p.next{color:var(--trpa-navy);} .card p.next b{font-weight:700;}
+    .card p.next{color:var(--ct-teal);} .card p.next b{font-weight:700;}
     .card.small{border-left-width:3px;} .card.small .n{font-size:1.15rem;}
     .map-wrap{display:flex;border:1px solid var(--gray-border);border-radius:8px;overflow:hidden;background:#fff;}
     .layer-panel{width:290px;flex-shrink:0;background:#fff;padding:.9rem 1rem;overflow-y:auto;height:600px;border-right:1px solid var(--gray-border);}
@@ -70,42 +74,42 @@
     .lyr{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem;font-size:.8rem;}
     .lg-row{display:flex;align-items:center;gap:.45rem;font-size:.76rem;margin-top:.35rem;}
     label.lg-row{cursor:pointer;line-height:1.3;}
-    label.lg-row input{accent-color:var(--trpa-navy);margin:0;flex-shrink:0;}
+    label.lg-row input{accent-color:var(--ct-teal);margin:0;flex-shrink:0;}
     label.lg-row.off{color:#9aa5b4;}
     .lg-head{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-text);margin:.7rem 0 .1rem;}
     .lg-head:first-child{margin-top:0;}
     .lg-line{flex:0 0 22px;height:4px;border-radius:2px;display:inline-block;box-shadow:0 0 0 1px rgba(4,35,51,.18);}
     .sw{appearance:none;-webkit-appearance:none;width:30px;height:16px;border-radius:999px;background:#76808c;position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;}
     .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.25);}
-    .sw:checked{background:var(--trpa-blue);} .sw:checked::after{left:16px;}
+    .sw:checked{background:var(--ct-blue-text);} .sw:checked::after{left:16px;}
     #map-view{flex:1;height:600px;}
-    .btn{font:600 .8rem 'Open Sans',sans-serif;color:var(--trpa-blue);background:#fff;border:1px solid var(--trpa-blue);border-radius:6px;padding:.4rem .8rem;cursor:pointer;}
-    .btn:hover{background:var(--trpa-blue);color:#fff;}
+    .btn{font:600 .8rem 'Open Sans',sans-serif;color:var(--ct-blue-text);background:#fff;border:1px solid var(--ct-blue-text);border-radius:6px;padding:.4rem .8rem;cursor:pointer;}
+    .btn:hover{background:var(--ct-blue-text);color:#fff;}
     .cb{display:flex;flex-wrap:wrap;gap:.3rem;}
-    .cb button{font:600 .74rem 'Open Sans',sans-serif;color:var(--trpa-navy);background:#fff;border:1px solid var(--gray-border);border-radius:999px;padding:.22rem .6rem;cursor:pointer;}
-    .cb button:hover{border-color:var(--trpa-blue);}
-    .cb button.on{background:var(--trpa-navy);border-color:var(--trpa-navy);color:#fff;}
+    .cb button{font:600 .74rem 'Open Sans',sans-serif;color:var(--ct-teal);background:#fff;border:1px solid var(--gray-border);border-radius:999px;padding:.22rem .6rem;cursor:pointer;}
+    .cb button:hover{border-color:var(--ct-blue-text);}
+    .cb button.on{background:var(--ct-teal);border-color:var(--ct-teal);color:#fff;}
     .toolbar{display:flex;gap:.6rem;align-items:center;margin-bottom:.5rem;flex-wrap:wrap;}
-    .qf{flex:1;min-width:200px;padding:.45rem .7rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.84rem;color:var(--trpa-navy);}
+    .qf{flex:1;min-width:200px;padding:.45rem .7rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.84rem;color:var(--ct-teal);}
     .count{font-size:.78rem;color:var(--gray-text);}
     .grid-wrap{width:100%;height:470px;}
-    .ag-theme-quartz{--ag-header-background-color:var(--trpa-navy);--ag-header-foreground-color:#fff;
+    .ag-theme-quartz{--ag-header-background-color:var(--ct-teal);--ag-header-foreground-color:#fff;
       --ag-font-family:'Open Sans',sans-serif;--ag-font-size:12.5px;--ag-borders:none;--ag-row-border-color:#eef0f3;}
     table.ref{width:100%;border-collapse:collapse;background:#fff;font-size:.8rem;border:1px solid var(--gray-border);}
-    table.ref th{background:var(--trpa-navy);color:#fff;text-align:left;padding:.45rem .6rem;font-weight:600;}
+    table.ref th{background:var(--ct-teal);color:#fff;text-align:left;padding:.45rem .6rem;font-weight:600;}
     table.ref td{padding:.45rem .6rem;border-top:1px solid #eef0f3;vertical-align:top;}
     table.ref td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
     .twrap{overflow-x:auto;}
     .bars{display:grid;grid-template-columns:1fr;gap:.35rem;max-width:720px;margin:.6rem 0 .3rem;}
     .bar{display:grid;grid-template-columns:150px 1fr 60px;align-items:center;gap:.5rem;font-size:.78rem;}
     .bar .t{height:14px;background:#eef1f5;border-radius:3px;overflow:hidden;}
-    .bar .t i{display:block;height:100%;background:var(--trpa-navy);}
+    .bar .t i{display:block;height:100%;background:var(--ct-teal);}
     .bar .t i.minor{background:var(--trpa-orange);}
     .bar .v{text-align:right;font-variant-numeric:tabular-nums;}
     details.block{background:#fff;border:1px solid var(--gray-border);border-radius:8px;padding:.5rem .9rem;margin-top:1rem;}
     details.block summary{font-size:.9rem;font-weight:700;cursor:pointer;padding:.3rem 0;list-style:none;display:flex;align-items:center;gap:.5rem;}
     details.block summary::-webkit-details-marker{display:none;}
-    details.block summary::before{content:"";width:0;height:0;border-left:6px solid var(--trpa-blue);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s;}
+    details.block summary::before{content:"";width:0;height:0;border-left:6px solid var(--ct-blue-text);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s;}
     details.block[open] summary::before{transform:rotate(90deg);}
     .notes{font-size:.82rem;color:var(--gray-text);max-width:100ch;}
     .notes li{margin:.25rem 0 .25rem 1.1rem;}
@@ -130,13 +134,11 @@
       main{padding-left:.9rem;padding-right:.9rem;}
       .cards{grid-template-columns:1fr;}
     }
-    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
-    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
-    .app-header :focus-visible,.dashboard-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
-    details.pages .menu :focus-visible{outline-color:#0072CE;}
-    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring. Dec. 2026: the Connecting Tahoe ring, gold with a teal band, which shows on white and on teal */
+    :focus-visible{outline:3px solid #E4CB3F;outline-offset:2px;box-shadow:0 0 0 2px #044554 !important;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#044554;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(3,50,61,.3);}
     .skip:focus{left:.5rem;}
-    main:focus,[role=main]:focus{outline:none;}
+    main:focus,[role=main]:focus{outline:none;box-shadow:none !important;}
     /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
     button.i{border:0;padding:0;font-family:inherit;line-height:1;}
     button.i::before{content:"";position:absolute;inset:-5px;}
@@ -145,28 +147,45 @@
   <style>
     /* Pages menu in the header (replaces the site nav row) */
     details.pages{position:relative;display:inline-block;}
-    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#fff;border:1px solid rgba(180,203,232,.55);border-radius:999px;padding:.22rem .75rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#044554;border:1px solid #2273A3;border-radius:999px;padding:.3rem .85rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
     details.pages > summary::-webkit-details-marker{display:none;}
-    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #B4CBE8;}
-    details.pages[open] > summary,details.pages > summary:hover{background:rgba(255,255,255,.1);border-color:#fff;}
-    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#003B71;border:1px solid #DDDDDD;border-radius:8px;box-shadow:0 8px 24px rgba(0,43,85,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
+    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #044554;}
+    details.pages[open] > summary,details.pages > summary:hover{background:#E6F2F9;border-color:#044554;}
+    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#044554;border:1px solid #DCE3E6;border-radius:8px;box-shadow:0 8px 24px rgba(3,50,61,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
     details.pages .menu .g{padding:.15rem .5rem .35rem;}
     details.pages .menu .g + .g{border-top:1px solid #eef0f3;padding-top:.4rem;}
-    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a6577;margin-bottom:.1rem;}
-    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#003B71 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
-    details.pages .menu a:hover{background:#eef4fb;color:#0072CE !important;}
-    details.pages .menu a.on{color:#0072CE !important;}
-    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5a6577;}
+    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6C73;margin-bottom:.1rem;}
+    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#044554 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
+    details.pages .menu a:hover{background:#E6F2F9;color:#2273A3 !important;}
+    details.pages .menu a.on{color:#2273A3 !important;}
+    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5A6C73;}
+    /* Connecting Tahoe header (Dec. 2026, TRPA design system): a white bar with the Connecting Tahoe logo first
+       and the TRPA logo last, after a hairline. The Connecting Tahoe logo has dark lettering: keep it off dark bars. */
+    header.app-header .header-content,.dashboard-header{padding-top:.4rem;padding-bottom:.4rem;}
+    .header-logo.program img{height:62px;}
+    .header-logo.agency-logo{padding-left:1rem;border-left:1px solid #DCE3E6;}
+    .header-logo.agency-logo img{height:46px;}
+    .app-header .agency,.dashboard-header .agency{font-weight:700;}
+    header.app-header .header-meta,header.app-header .right{flex-basis:auto;}   /* the menu cluster stays beside the TRPA logo when the row wraps */
+    @media (max-width:700px){   /* phones: both logos and the menu on one row, the title on its own row under them */
+      header.app-header .header-content,.dashboard-header{flex-wrap:wrap;row-gap:.1rem;}
+      .header-logo.program{margin-right:auto;}
+      .header-logo.program img{height:44px;}
+      .header-logo.agency-logo{padding-left:.6rem;}
+      .header-logo.agency-logo img{height:32px;}
+      header.app-header .header-text,.dashboard-header .header-text{order:5;flex:1 0 100%;}
+    }
+    @media print{ .header-logo.program img,.header-logo.agency-logo img{height:26pt;} }
   </style>
 </head>
-<body>
+<body data-brand="connecting-tahoe">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="app-header">
     <div class="header-content">
-      <a class="header-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo-color.png" alt="TRPA" /></a>
+      <a class="header-logo program" href="../index.html"><img src="connecting-tahoe-logo.png" alt="Connecting Tahoe home" /></a>
       <div class="header-text">
-        <div class="agency">Tahoe Regional Planning Agency</div>
+        <div class="agency">Connecting Tahoe</div>
         <h1>Criticality QA</h1>
         <div class="header-sub">Tahoe Resilience Improvement Plan &middot; street segments whose criticality still needs a look</div>
       </div>
@@ -174,6 +193,7 @@
         <span class="chip">v0.1 draft</span>
         <details class="pages" id="pages"><summary>Pages</summary><nav class="menu" aria-label="Site"><div class="g"><a href="../index.html">Home</a><a href="index.html">All pages</a></div><div class="g"><b>Engagement</b><a href="vulnerability-assessment-feedback.html">Vulnerability assessment feedback</a><a href="workshop-feedback-explorer.html">Feedback explorer</a></div><div class="g"><b>Lessons from past emergencies</b><a href="baseline-assessment.html">Baseline assessment</a></div><div class="g"><b>Resilience plan (TRIP)</b><a href="vulnerability-assessment.html">Vulnerability assessment</a><a href="vulnerability-assessment-guide.html">Vulnerability assessment guide</a><a href="criticality-assessment.html">Criticality assessment</a><a href="od-services-index.html">Access to services</a><a href="scoring-rubrics.html">Scoring rubrics</a></div><div class="g"><b>TRIP data and evidence</b><a href="references.html">References</a><a href="reference-hub.html">Reference hub</a><a href="climate-data.html">Climate inputs</a><a href="historic-hazards.html">Historic hazards</a><a href="tahoe-precip-events.html">Storm events</a></div></nav></details>
       </div>
+      <a class="header-logo agency-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo.png" alt="Tahoe Regional Planning Agency" /></a>
     </div>
   </header>
 
@@ -258,7 +278,7 @@
     const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     // one color per check; open checks get the strong colors
     const COLORS = {traffic_stub:"#9C3E27", stub_access:"#E87722", major_low_traffic:"#B47E00", spike:"#D6336C",
-      shape_doubles_back:"#00A3AD", parallel_split:"#7B6A8A", unnamed_major:"#0072CE", unknown_top:"#4A6118", no_geometry:"#5a6577",
+      shape_doubles_back:"#00A3AD", parallel_split:"#7B6A8A", unnamed_major:"#0072CE", unknown_top:"#4A6118", no_geometry:"#5A6C73",
       low_use_capped:"#2E8B57", equity_only_top:"#9aa5b4", one_step_top:"#c3cad4"};
     // presets for the check list; "none" clears it so single checks can be ticked one by one
     const STATUS = [{v:"open", label:"Open"}, {v:"fixed", label:"Fixed, to confirm"}, {v:"by design", label:"By design"}, {v:"all", label:"All"}, {v:"none", label:"None"}];
@@ -389,11 +409,11 @@
       view.graphics.add(new Graphic({geometry:g, symbol:{type:"simple-line", color:[0,114,206,0.35], width:12}}));
       if (hit) view.openPopup({features:[hit], location:g.extent.center});
     }
-    const row = (k, v) => `<tr><th style="text-align:left;font-weight:600;padding:.15rem .8rem .15rem 0;color:#5a6577">${k}</th><td style="padding:.15rem 0">${v}</td></tr>`;
+    const row = (k, v) => `<tr><th style="text-align:left;font-weight:600;padding:.15rem .8rem .15rem 0;color:#5A6C73">${k}</th><td style="padding:.15rem 0">${v}</td></tr>`;
     const popupHTML = a => {
       const c = Q.categories[a.lead], others = a.flags.filter(f => f !== a.lead).map(f => Q.categories[f].label);
-      return `<div style="border-left:4px solid ${COLORS[a.lead]};padding-left:.5rem;margin-bottom:.4rem"><b>${esc(c.label)}</b> <span style="color:#5a6577">(${esc(c.status)})</span>`
-        + `<div style="color:#5a6577;font-size:.92em">${esc(c.next)}</div></div>`
+      return `<div style="border-left:4px solid ${COLORS[a.lead]};padding-left:.5rem;margin-bottom:.4rem"><b>${esc(c.label)}</b> <span style="color:#5A6C73">(${esc(c.status)})</span>`
+        + `<div style="color:#5A6C73;font-size:.92em">${esc(c.next)}</div></div>`
         + `<table style="border-collapse:collapse;font-size:.92em">`
         + row("Segment", `${esc(a.id)} &middot; ${esc(a.class || "no class")} &middot; ${a.len} m`)
         + row("Criticality", `percentile ${a.pctl}, quarter ${a.q}`)
@@ -403,7 +423,7 @@
         + (a.nb_minor_res != null ? row("Touching minor streets", `at most ${fmt(a.nb_minor_res)} residents routed`) : "")
         + row("Equity part of score", a.equity)
         + (a.nb_max != null ? row("Highest touching percentile", a.nb_max) : "")
-        + `</table>` + (others.length ? `<div style="color:#5a6577;margin-top:.35rem">Also: ${esc(others.join("; "))}</div>` : "");
+        + `</table>` + (others.length ? `<div style="color:#5A6C73;margin-top:.35rem">Also: ${esc(others.join("; "))}</div>` : "");
     };
 
     const getJSON = url => fetch(url).then(r => { if (!r.ok) throw new Error(url.split("/").pop() + ": " + r.status); return r.json(); });
@@ -430,7 +450,7 @@
         const all = new GeoJSONLayer({url:URL.createObjectURL(new Blob([JSON.stringify(gj)], {type:"application/geo+json"})), title:"All streets",
           renderer:{type:"simple", symbol:{type:"simple-line", color:[90,101,119,0.35], width:0.6}}, outFields:["*"],
           popupTemplate:{title:e => esc(e.graphic.attributes.name || "(no name)"), content:e => { const a = e.graphic.attributes;
-            return `${esc(a.class || "no class")} &middot; ${Math.round(a.seg_len_m)} m &middot; segment ${esc(a.src_objectid)}<br><span style="color:#5a6577">No check flags this segment${state.cats.size < Object.keys(Q.categories).length ? " among the checks shown" : ""}. Its scores are on the <a href="criticality-assessment.html">Criticality assessment</a> page.</span>`; }}});
+            return `${esc(a.class || "no class")} &middot; ${Math.round(a.seg_len_m)} m &middot; segment ${esc(a.src_objectid)}<br><span style="color:#5A6C73">No check flags this segment${state.cats.size < Object.keys(Q.categories).length ? " among the checks shown" : ""}. Its scores are on the <a href="criticality-assessment.html">Criticality assessment</a> page.</span>`; }}});
         map.add(all, 1);
         $("tg-all").addEventListener("change", e => { all.visible = e.target.checked; });
         $("foot").textContent = `Draft v0.1. Checks generated ${q.meta.generated} by scripts/criticality_qa.py from the criticality table of ${q.meta.source}; geometry from roads_geometry.geojson. Internal review draft.`;

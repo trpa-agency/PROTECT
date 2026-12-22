@@ -21,53 +21,57 @@
   <!-- Open Sans (TRPA web font) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
+    /* Connecting Tahoe palette (TRPA design system, tools repo assets/trpa-tokens.css, data-brand="connecting-tahoe").
+       The --trpa-* colors that remain are data colors. */
     :root {
-      --trpa-blue:#0072CE; --trpa-navy:#003B71; --trpa-earth:#B47E00; --trpa-forest:#4A6118;
+      --ct-blue:#2B94D1;--ct-blue-text:#2273A3; --ct-teal:#044554;--ct-red:#BA5B53;--ct-red-text:#A7524B;--ct-gold:#E4CB3F;--ct-blue-light:#E6F2F9; --trpa-earth:#B47E00; --trpa-forest:#4A6118;
       --trpa-brick:#9C3E27; --trpa-olive:#B5A64C; --trpa-orange:#E87722; --trpa-purple:#7B6A8A;
-      --trpa-ice:#B4CBE8; --gray-text:#5a6577; --gray-border:#DDDDDD; --page-bg:#f4f6f9; --white:#fff;
+      --ct-mist:#BFDDEE; --gray-text:#5A6C73; --gray-border:#DCE3E6; --page-bg:#F3F7F8; --white:#fff;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--trpa-navy);background:var(--page-bg);line-height:1.55;}
+    h1,h2,h3,h4,h5{color:#044554;} h2{font-weight:800;}   /* headings teal (section headings at 800), body text one step lighter */
+    .fs-head :is(h1,h2,h3,h4,h5),dialog .hd :is(h1,h2,h3,h4,h5),dialog .dh :is(h1,h2,h3,h4,h5){color:inherit;}   /* white on the teal heads */
+    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#2B5561;background:var(--page-bg);line-height:1.55;}
 
-    header.app-header{background:var(--trpa-navy);color:#fff;}
+    header.app-header{background:#fff;border-bottom:1px solid #DCE3E6;box-shadow:0 1px 6px rgba(4,69,84,.08);color:var(--ct-teal);}
     .header-content{max-width:1800px;margin:0 auto;width:100%;padding:.9rem 1.75rem 1rem;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;}
     .header-logo{flex-shrink:0;display:inline-block;line-height:0;}
     .header-logo img{height:54px;width:auto;display:block;}
     .header-text{flex:1;min-width:0;}
-    header.app-header .agency{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--trpa-ice);margin-bottom:3px;}
+    header.app-header .agency{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ct-blue-text);margin-bottom:3px;}
     header.app-header h1{font-size:1.35rem;font-weight:700;line-height:1.2;letter-spacing:-.01em;}
-    header.app-header .header-sub{font-size:.83rem;color:var(--trpa-ice);margin-top:3px;opacity:.95;}
+    header.app-header .header-sub{font-size:.83rem;color:#5A6C73;margin-top:3px;opacity:.95;}
     header.app-header .header-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
-    header.app-header .version{background:var(--trpa-blue);color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;}
+    header.app-header .version{background:var(--ct-blue-text);color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;}
 
     main{max-width:1800px;margin:0 auto;padding:1.5rem 1.75rem 1rem;}
 
     main p{max-width:56em;}   /* wide screens: the page widens, running text keeps a reading measure */
-    .banner{background:#fff8ec;border:1px solid #f0d9b0;border-left:4px solid var(--trpa-orange);border-radius:6px;padding:.6rem .9rem;font-size:.82rem;margin-bottom:1rem;}
+    .banner{background:#FAF6DC;border:1px solid #EADF9A;border-left:4px solid var(--ct-gold);border-radius:6px;padding:.6rem .9rem;font-size:.82rem;margin-bottom:1rem;}
     .intro{margin-bottom:1.25rem;}
     .intro .lede{font-size:1rem;max-width:95ch;}
-    .intro .lede strong{color:var(--trpa-navy);}
+    .intro .lede strong{color:var(--ct-teal);}
     .intro .sources{font-size:.8rem;color:var(--gray-text);margin-top:.5rem;}
 
     .kpi-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem;}
-    .kpi-card{background:#fff;border-radius:8px;padding:.9rem 1.2rem;flex:1;min-width:140px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-top:3px solid var(--trpa-blue);}
-    .kpi-card .kpi-value{font-size:1.9rem;font-weight:700;color:var(--trpa-navy);line-height:1;}
+    .kpi-card{background:#fff;border-radius:8px;padding:.9rem 1.2rem;flex:1;min-width:140px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-top:3px solid var(--ct-blue-text);}
+    .kpi-card .kpi-value{font-size:1.9rem;font-weight:700;color:var(--ct-teal);line-height:1;}
     .kpi-card .kpi-label{font-size:.76rem;color:var(--gray-text);margin-top:.35rem;}
 
-    calcite-tabs{--calcite-color-brand:var(--trpa-blue);}
+    calcite-tabs{--calcite-color-brand:var(--ct-blue-text);}
     .tab-body{padding:1.25rem 0 .5rem;}
-    .tab-body h2.sec{font-size:1.05rem;font-weight:700;margin:1.4rem 0 .7rem;padding-bottom:.3rem;border-bottom:2px solid var(--trpa-ice);}
+    .tab-body h2.sec{font-size:1.05rem;font-weight:800;margin:1.4rem 0 .7rem;padding-bottom:.3rem;border-bottom:2px solid var(--ct-mist);}
     .tab-body h2.sec:first-child{margin-top:0;}
     .lead{font-size:.92rem;color:var(--gray-text);max-width:95ch;margin-bottom:1rem;}
 
     .toolbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.85rem;}
-    .toolbar input.qf{flex:1;min-width:240px;padding:.5rem .75rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.9rem;color:var(--trpa-navy);}
-    .toolbar input.qf:focus{border-color:var(--trpa-blue);box-shadow:0 0 0 2px rgba(0,114,206,.18);}
+    .toolbar input.qf{flex:1;min-width:240px;padding:.5rem .75rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.9rem;color:var(--ct-teal);}
+    .toolbar input.qf:focus{border-color:var(--ct-blue-text);box-shadow:0 0 0 2px rgba(43,148,209,.18);}
 
-    .ag-theme-quartz{--ag-font-family:'Open Sans',system-ui,sans-serif;--ag-foreground-color:var(--trpa-navy);--ag-header-foreground-color:#fff;--ag-header-background-color:var(--trpa-navy);--ag-row-hover-color:#eaf3fb;--ag-border-color:#e6e9ee;--ag-font-size:13px;}
+    .ag-theme-quartz{--ag-font-family:'Open Sans',system-ui,sans-serif;--ag-foreground-color:var(--ct-teal);--ag-header-foreground-color:#fff;--ag-header-background-color:var(--ct-teal);--ag-row-hover-color:#E6F2F9;--ag-border-color:#e6e9ee;--ag-font-size:13px;}
     /* Wrapped cells: AG Grid sets line-height to the row height, which triple-spaces wrapped text */
     .ag-theme-quartz .ag-cell-wrap-text{line-height:1.45;padding-top:7px;padding-bottom:7px;}
     .grid-wrap{width:100%;}
@@ -80,7 +84,7 @@
     table.matrix{border-collapse:collapse;font-size:.78rem;margin-bottom:.5rem;}
     table.matrix th,table.matrix td{border:1px solid #e6e9ee;padding:.4rem .5rem;text-align:center;}
     table.matrix th.asset{text-align:left;background:#fff;position:sticky;left:0;}
-    table.matrix thead th{background:var(--trpa-navy);color:#fff;font-weight:600;}
+    table.matrix thead th{background:var(--ct-teal);color:#fff;font-weight:600;}
     table.matrix thead th .vbadge{display:block;font-size:.62rem;font-weight:400;opacity:.85;}
     table.matrix td.cell{font-weight:700;color:#fff;font-size:.66rem;}
     table.matrix td.blank{color:#c4ccd6;}
@@ -89,13 +93,13 @@
 
     /* model + reference tables */
     table.ref{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:.84rem;}
-    table.ref th{background:var(--trpa-navy);color:#fff;text-align:left;padding:.55rem .8rem;font-weight:600;}
+    table.ref th{background:var(--ct-teal);color:#fff;text-align:left;padding:.55rem .8rem;font-weight:600;}
     table.ref td{padding:.55rem .8rem;border-top:1px solid #eef0f3;vertical-align:top;}
     table.ref tr:nth-child(even) td{background:#fafbfc;}
 
     /* cards */
     .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:.5rem;}
-    .card{background:#fff;border-radius:8px;padding:1rem 1.2rem 1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:4px solid var(--c,var(--trpa-blue));}
+    .card{background:#fff;border-radius:8px;padding:1rem 1.2rem 1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:4px solid var(--c,var(--ct-blue-text));}
     .card h3{font-size:.98rem;font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
     .card .tag{font-size:.64rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--gray-text);}
     .card ul{margin-left:1.05rem;}
@@ -103,21 +107,21 @@
     .card p{font-size:.86rem;margin-bottom:.4rem;}
 
     .formula{background:#f0f4f9;border:1px solid #dbe5f0;border-radius:6px;padding:.5rem .75rem;font-size:.84rem;margin:.35rem 0;}
-    .note{background:#fdf6ee;border-left:4px solid var(--trpa-orange);padding:.6rem .9rem;font-size:.85rem;border-radius:0 6px 6px 0;margin:.7rem 0;max-width:95ch;}
+    .note{background:#FAF6DC;border-left:4px solid var(--ct-gold);padding:.6rem .9rem;font-size:.85rem;border-radius:0 6px 6px 0;margin:.7rem 0;max-width:95ch;}
     .index-flow{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.8rem;margin:.6rem 0 1rem;}
-    .index-flow .node{background:#fff;border:1px solid var(--gray-border);border-left:4px solid var(--c,var(--trpa-blue));border-radius:6px;padding:.4rem .7rem;font-weight:600;}
-    .index-flow .arrow{color:var(--trpa-blue);font-weight:700;}
+    .index-flow .node{background:#fff;border:1px solid var(--gray-border);border-left:4px solid var(--c,var(--ct-blue-text));border-radius:6px;padding:.4rem .7rem;font-weight:600;}
+    .index-flow .arrow{color:var(--ct-blue-text);font-weight:700;}
 
     footer.app-footer{max-width:1240px;margin:0 auto;padding:1.25rem 1.75rem 2.5rem;border-top:1px solid var(--gray-border);color:var(--gray-text);font-size:.82rem;}
     footer.app-footer code{background:#eef1f5;padding:1px 5px;border-radius:3px;}
 
     /* Hover/focus info affordance: detail lives here instead of on the page */
     .i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;
-       background:var(--trpa-ice);color:var(--trpa-navy);font-size:.6rem;font-weight:700;font-style:normal;
+       background:var(--ct-mist);color:var(--ct-teal);font-size:.6rem;font-weight:700;font-style:normal;
        cursor:help;position:relative;flex-shrink:0;vertical-align:1px;margin-left:.3rem;}
-    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;}
+    .i:hover,.i:focus{background:var(--ct-blue-text);color:#fff;}
     .i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
-      background:var(--trpa-navy);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
+      background:var(--ct-teal);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
       font-style:normal;line-height:1.45;width:max-content;max-width:min(280px,calc(100vw - 2rem));text-align:left;white-space:normal;
       display:none;opacity:0;visibility:hidden;transition:opacity .12s;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.22);pointer-events:none;}
     .i:hover::after,.i:focus::after{display:block;opacity:1;visibility:visible;}
@@ -129,13 +133,13 @@
       calcite-tab-nav{overflow-x:auto;}
     }
       /* site nav: five groups */
-    .sitenav{background:#fff;border-bottom:1px solid #DDDDDD;}
+    .sitenav{background:#fff;border-bottom:1px solid #DCE3E6;}
     .sitenav .inner{max-width:1320px;margin:0 auto;padding:.35rem 1.6rem;display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.78rem;font-family:'Open Sans',system-ui,sans-serif;}
     .sitenav .g{display:flex;gap:.5rem;align-items:baseline;}
-    .sitenav .g b{color:#5a6577;font-weight:600;text-transform:uppercase;font-size:.66rem;letter-spacing:.06em;}
-    .sitenav a{color:#003B71;text-decoration:none;font-weight:600;}
-    .sitenav a:hover{color:#0072CE;}
-    .sitenav a.on{color:#0072CE;}
+    .sitenav .g b{color:#5A6C73;font-weight:600;text-transform:uppercase;font-size:.66rem;letter-spacing:.06em;}
+    .sitenav a{color:#044554;text-decoration:none;font-weight:600;}
+    .sitenav a:hover{color:#2273A3;}
+    .sitenav a.on{color:#2273A3;}
     /* responsive pass (Oct. 29, 2026): a hidden tip no longer widens the page on phones */
     .i::after{display:none;}
     .i:hover::after,.i:focus::after{display:block;}
@@ -149,13 +153,11 @@
       header .header-meta{flex-shrink:0;}
       main{padding-left:.9rem;padding-right:.9rem;}
     }
-    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
-    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
-    .app-header :focus-visible,.dashboard-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
-    details.pages .menu :focus-visible{outline-color:#0072CE;}
-    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring. Dec. 2026: the Connecting Tahoe ring, gold with a teal band, which shows on white and on teal */
+    :focus-visible{outline:3px solid #E4CB3F;outline-offset:2px;box-shadow:0 0 0 2px #044554 !important;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#044554;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(3,50,61,.3);}
     .skip:focus{left:.5rem;}
-    main:focus,[role=main]:focus{outline:none;}
+    main:focus,[role=main]:focus{outline:none;box-shadow:none !important;}
     /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
     button.i{border:0;padding:0;font-family:inherit;line-height:1;}
     button.i::before{content:"";position:absolute;inset:-5px;}
@@ -164,28 +166,45 @@
   <style>
     /* Pages menu in the header (replaces the site nav row) */
     details.pages{position:relative;display:inline-block;}
-    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#fff;border:1px solid rgba(180,203,232,.55);border-radius:999px;padding:.22rem .75rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#044554;border:1px solid #2273A3;border-radius:999px;padding:.3rem .85rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
     details.pages > summary::-webkit-details-marker{display:none;}
-    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #B4CBE8;}
-    details.pages[open] > summary,details.pages > summary:hover{background:rgba(255,255,255,.1);border-color:#fff;}
-    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#003B71;border:1px solid #DDDDDD;border-radius:8px;box-shadow:0 8px 24px rgba(0,43,85,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
+    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #044554;}
+    details.pages[open] > summary,details.pages > summary:hover{background:#E6F2F9;border-color:#044554;}
+    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#044554;border:1px solid #DCE3E6;border-radius:8px;box-shadow:0 8px 24px rgba(3,50,61,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
     details.pages .menu .g{padding:.15rem .5rem .35rem;}
     details.pages .menu .g + .g{border-top:1px solid #eef0f3;padding-top:.4rem;}
-    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a6577;margin-bottom:.1rem;}
-    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#003B71 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
-    details.pages .menu a:hover{background:#eef4fb;color:#0072CE !important;}
-    details.pages .menu a.on{color:#0072CE !important;}
-    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5a6577;}
+    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6C73;margin-bottom:.1rem;}
+    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#044554 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
+    details.pages .menu a:hover{background:#E6F2F9;color:#2273A3 !important;}
+    details.pages .menu a.on{color:#2273A3 !important;}
+    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5A6C73;}
+    /* Connecting Tahoe header (Dec. 2026, TRPA design system): a white bar with the Connecting Tahoe logo first
+       and the TRPA logo last, after a hairline. The Connecting Tahoe logo has dark lettering: keep it off dark bars. */
+    header.app-header .header-content,.dashboard-header{padding-top:.4rem;padding-bottom:.4rem;}
+    .header-logo.program img{height:62px;}
+    .header-logo.agency-logo{padding-left:1rem;border-left:1px solid #DCE3E6;}
+    .header-logo.agency-logo img{height:46px;}
+    .app-header .agency,.dashboard-header .agency{font-weight:700;}
+    header.app-header .header-meta,header.app-header .right{flex-basis:auto;}   /* the menu cluster stays beside the TRPA logo when the row wraps */
+    @media (max-width:700px){   /* phones: both logos and the menu on one row, the title on its own row under them */
+      header.app-header .header-content,.dashboard-header{flex-wrap:wrap;row-gap:.1rem;}
+      .header-logo.program{margin-right:auto;}
+      .header-logo.program img{height:44px;}
+      .header-logo.agency-logo{padding-left:.6rem;}
+      .header-logo.agency-logo img{height:32px;}
+      header.app-header .header-text,.dashboard-header .header-text{order:5;flex:1 0 100%;}
+    }
+    @media print{ .header-logo.program img,.header-logo.agency-logo img{height:26pt;} }
   </style>
 </head>
-<body>
+<body data-brand="connecting-tahoe">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="app-header">
     <div class="header-content">
-      <a class="header-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo-color.png" alt="TRPA" /></a>
+      <a class="header-logo program" href="../index.html"><img src="connecting-tahoe-logo.png" alt="Connecting Tahoe home" /></a>
       <div class="header-text">
-        <div class="agency">Tahoe Regional Planning Agency</div>
+        <div class="agency">Connecting Tahoe</div>
         <h1>PROTECT Reference Hub</h1>
         <div class="header-sub">Resilience plan (TRIP) &middot; Hazard-asset pairs, data inventory, and methods</div>
       </div>
@@ -193,6 +212,7 @@
         <span class="version">v0.6</span>
         <details class="pages" id="pages"><summary>Pages</summary><nav class="menu" aria-label="Site"><div class="g"><a href="../index.html">Home</a><a href="index.html">All pages</a></div><div class="g"><b>Engagement</b><a href="vulnerability-assessment-feedback.html">Vulnerability assessment feedback</a><a href="workshop-feedback-explorer.html">Feedback explorer</a></div><div class="g"><b>Lessons from past emergencies</b><a href="baseline-assessment.html">Baseline assessment</a></div><div class="g"><b>Resilience plan (TRIP)</b><a href="vulnerability-assessment.html">Vulnerability assessment</a><a href="vulnerability-assessment-guide.html">Vulnerability assessment guide</a><a href="criticality-assessment.html">Criticality assessment</a><a href="od-services-index.html">Access to services</a><a href="scoring-rubrics.html">Scoring rubrics</a></div><div class="g"><b>TRIP data and evidence</b><a href="references.html">References</a><a href="reference-hub.html" class="on" aria-current="page">Reference hub</a><a href="climate-data.html">Climate inputs</a><a href="historic-hazards.html">Historic hazards</a><a href="tahoe-precip-events.html">Storm events</a></div></nav></details>
       </div>
+      <a class="header-logo agency-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo.png" alt="Tahoe Regional Planning Agency" /></a>
     </div>
   </header>
 
@@ -228,7 +248,7 @@
           <p class="lead">15 hazard and asset pairs are scored, seven are covered in the plan but not scored, and four more are <strong>proposed</strong> and not yet decided.<button type="button" class="i" data-tip="Decided at the June 25, 2026 vulnerability assessment discussion and revised since. Include in VA: scored in the system-wide, indicator-based vulnerability assessment. TRIP discussion: excluded from the assessment, with impacts and strategies covered in the TRIP. Proposed: added after the June 25 decision (seiche and high lake level), pending Steering Committee confirmation. Revised after June 25: every flooding pair is scored, avalanche on bridges moved out of the assessment, and the marina pair was dropped. Mirrored in Hazard_Asset_Pairs.md." aria-label="More information" aria-describedby="tip-s3">i</button><span id="tip-s3" hidden>Decided at the June 25, 2026 vulnerability assessment discussion and revised since. Include in VA: scored in the system-wide, indicator-based vulnerability assessment. TRIP discussion: excluded from the assessment, with impacts and strategies covered in the TRIP. Proposed: added after the June 25 decision (seiche and high lake level), pending Steering Committee confirmation. Revised after June 25: every flooding pair is scored, avalanche on bridges moved out of the assessment, and the marina pair was dropped. Mirrored in Hazard_Asset_Pairs.md.</span></p>
           <div style="display:flex;justify-content:flex-end;margin-bottom:.4rem;"><calcite-button id="ha-export" icon-start="download" appearance="outline" scale="s">Export CSV</calcite-button></div>
           <div id="ha-grid" class="ag-theme-quartz grid-wrap"></div>
-          <p class="lead" style="margin-top:.6rem;font-size:.8rem;">Which roads matter most is scored per road segment in the <a href="criticality-assessment.html" style="color:var(--trpa-blue);font-weight:600;">Criticality Assessment app</a>; bridges and culverts take the score of the road they sit on.<button type="button" class="i" data-tip="Criticality (component 1) is scored per road segment. The spring 2026 scoping notes behind this table are archived at docs/scoping_archive_2026-spring.md in the repo." aria-label="More information" aria-describedby="tip-s4">i</button><span id="tip-s4" hidden>Criticality (component 1) is scored per road segment. The spring 2026 scoping notes behind this table are archived at docs/scoping_archive_2026-spring.md in the repo.</span></p>
+          <p class="lead" style="margin-top:.6rem;font-size:.8rem;">Which roads matter most is scored per road segment in the <a href="criticality-assessment.html" style="color:var(--ct-blue-text);font-weight:600;">Criticality Assessment app</a>; bridges and culverts take the score of the road they sit on.<button type="button" class="i" data-tip="Criticality (component 1) is scored per road segment. The spring 2026 scoping notes behind this table are archived at docs/scoping_archive_2026-spring.md in the repo." aria-label="More information" aria-describedby="tip-s4">i</button><span id="tip-s4" hidden>Criticality (component 1) is scored per road segment. The spring 2026 scoping notes behind this table are archived at docs/scoping_archive_2026-spring.md in the repo.</span></p>
 
           <h2 class="sec">Asset and Vulnerability Matrix</h2>
           <p class="lead">Working draft of how hard each hazard hits each asset, rated for the structure itself (<strong>I</strong>, infrastructure) and for the service it provides (<strong>S</strong>).<button type="button" class="i" data-tip="H, M, and L are high, medium, and low. NE is Not Exposed: by design, the asset would not be built in a location exposed to that hazard. A dash means not applicable." aria-label="More information" aria-describedby="tip-s5">i</button><span id="tip-s5" hidden>H, M, and L are high, medium, and low. NE is Not Exposed: by design, the asset would not be built in a location exposed to that hazard. A dash means not applicable.</span> Landslide, avalanche, and debris flow are rated separately, as are earthquake and seiche; wind, winter storm, seiche, and high lake level stay in at lower priority rather than being dropped.<button type="button" class="i" data-tip="The separate columns match the pair matrix. Seeded ratings pending review: avalanche and debris flow carry over from the combined landslide and avalanche column, seiche from the combined earthquake and seiche column, and high lake level from flood as the closest inundation analogue. The source matrix had no debris-flow or high-lake-level column, so the split cannot infer distinct values. Ratings that differ are set in the exported CSV and returned to apply." aria-label="More information" aria-describedby="tip-s6">i</button><span id="tip-s6" hidden>The separate columns match the pair matrix. Seeded ratings pending review: avalanche and debris flow carry over from the combined landslide and avalanche column, seiche from the combined earthquake and seiche column, and high lake level from flood as the closest inundation analogue. The source matrix had no debris-flow or high-lake-level column, so the split cannot infer distinct values. Ratings that differ are set in the exported CSV and returned to apply.</span></p>
@@ -269,13 +289,13 @@
           <p class="lead">Three parts: which roads matter most, how vulnerable each asset is, and what happens to the network when a road is cut off. Adopted at the June 25, 2026 vulnerability assessment discussion.<button type="button" class="i" data-tip="Component 1 is the criticality assessment, component 2 the system-wide indicator-based vulnerability assessment, and component 3 the scenario-based disruption analyses. Builds on FHWA VAST guidance. Network redundancy and adaptive capacity are handled in the scenario-based disruption analyses (RA2CE), not as a separate sub-index." aria-label="More information" aria-describedby="tip-s9">i</button><span id="tip-s9" hidden>Component 1 is the criticality assessment, component 2 the system-wide indicator-based vulnerability assessment, and component 3 the scenario-based disruption analyses. Builds on FHWA VAST guidance. Network redundancy and adaptive capacity are handled in the scenario-based disruption analyses (RA2CE), not as a separate sub-index.</span></p>
           <div class="formula">Each asset's vulnerability score combines how exposed it is and how sensitive it is, weighted per pair, on a 0 to 3 scale classed High, Medium, or Low. Which roads matter most is scored separately and read alongside it.</div>
           <calcite-block heading="The screening equation" collapsible scale="s">
-            <div class="formula"><strong>Screening (Aug. 20, 2026 draft Vulnerability Assessment Methodology):</strong> Vulnerability = (Exposure Score x w<sub>E</sub>) + (Sensitivity Score x w<sub>S</sub>), with weights set per pair: w<sub>E</sub> 0.7 and w<sub>S</sub> 0.3 by default, 0.3 and 0.7 for bridges and culverts under flooding, and exposure only for transit centers, wildfire trails, and avalanche. Scores are asset-level, 0 to 3, and classed High, Medium, or Low. Criticality is assessed separately as component 1 and read with vulnerability to select scenario locations and TRIP priorities. The indicator rubrics per pair are on the <a href="scoring-rubrics.html" style="color:var(--trpa-blue);font-weight:600;">Scoring Rubrics page</a>.</div>
+            <div class="formula"><strong>Screening (Aug. 20, 2026 draft Vulnerability Assessment Methodology):</strong> Vulnerability = (Exposure Score x w<sub>E</sub>) + (Sensitivity Score x w<sub>S</sub>), with weights set per pair: w<sub>E</sub> 0.7 and w<sub>S</sub> 0.3 by default, 0.3 and 0.7 for bridges and culverts under flooding, and exposure only for transit centers, wildfire trails, and avalanche. Scores are asset-level, 0 to 3, and classed High, Medium, or Low. Criticality is assessed separately as component 1 and read with vulnerability to select scenario locations and TRIP priorities. The indicator rubrics per pair are on the <a href="scoring-rubrics.html" style="color:var(--ct-blue-text);font-weight:600;">Scoring Rubrics page</a>.</div>
           </calcite-block>
           <div class="note">
             <strong>Proposed: one asset, one score, its highest pair.</strong> A culvert or bridge sits in several pairs
             (flooding, debris flow, and landslide), and TRPA proposes rating it by its highest pair score, because adding
             the pairs would count one failure at one spot more than once. Lane default confirmed Oct. 8, 2026; consultant
-            confirmation requested (decision 9 on the <a href="scoring-rubrics.html" style="color:var(--trpa-blue);font-weight:600;">Scoring Rubrics page</a>).<button type="button" class="i" data-tip="A culvert carries FL-C, DF-C, and LS-C; a bridge carries FL-B, DF-B, and LS-B. The asset-level rating is the maximum pair score (V_max, with V_max_pair recording the hazard). Landslide, debris flow, and avalanche are kept as separate hazards because their triggers differ (multi-day saturation, short-duration burst intensity on burned ground, and snowpack loading) and debris-flow exposure is fire-conditioned. That split makes the aggregation rule matter more, not less." aria-label="More information" aria-describedby="tip-s10">i</button><span id="tip-s10" hidden>A culvert carries FL-C, DF-C, and LS-C; a bridge carries FL-B, DF-B, and LS-B. The asset-level rating is the maximum pair score (V_max, with V_max_pair recording the hazard). Landslide, debris flow, and avalanche are kept as separate hazards because their triggers differ (multi-day saturation, short-duration burst intensity on burned ground, and snowpack loading) and debris-flow exposure is fire-conditioned. That split makes the aggregation rule matter more, not less.</span>
+            confirmation requested (decision 9 on the <a href="scoring-rubrics.html" style="color:var(--ct-blue-text);font-weight:600;">Scoring Rubrics page</a>).<button type="button" class="i" data-tip="A culvert carries FL-C, DF-C, and LS-C; a bridge carries FL-B, DF-B, and LS-B. The asset-level rating is the maximum pair score (V_max, with V_max_pair recording the hazard). Landslide, debris flow, and avalanche are kept as separate hazards because their triggers differ (multi-day saturation, short-duration burst intensity on burned ground, and snowpack loading) and debris-flow exposure is fire-conditioned. That split makes the aggregation rule matter more, not less." aria-label="More information" aria-describedby="tip-s10">i</button><span id="tip-s10" hidden>A culvert carries FL-C, DF-C, and LS-C; a bridge carries FL-B, DF-B, and LS-B. The asset-level rating is the maximum pair score (V_max, with V_max_pair recording the hazard). Landslide, debris flow, and avalanche are kept as separate hazards because their triggers differ (multi-day saturation, short-duration burst intensity on burned ground, and snowpack loading) and debris-flow exposure is fire-conditioned. That split makes the aggregation rule matter more, not less.</span>
           </div>
           <div class="note">
             <strong>Decided since June 25.</strong> Every flooding pair is scored; avalanche on bridges is covered in
@@ -297,15 +317,15 @@
           </div>
 
           <div class="card-grid">
-            <div class="card" style="--c:#003B71"><h3>1. Criticality</h3><p><em>What are the critical assets?</em></p><ul><li>Roads, bridges, trails, transit centers<button type="button" class="i" data-tip="Indicators: evacuation route, detour length, AADT, proximity to strategic community assets, and community priority zones." aria-label="More information" aria-describedby="tip-s14">i</button><span id="tip-s14" hidden>Indicators: evacuation route, detour length, AADT, proximity to strategic community assets, and community priority zones.</span></li><li>Live: <a href="criticality-assessment.html" style="color:var(--trpa-blue);font-weight:600;">Criticality Assessment app</a></li></ul></div>
+            <div class="card" style="--c:#044554"><h3>1. Criticality</h3><p><em>What are the critical assets?</em></p><ul><li>Roads, bridges, trails, transit centers<button type="button" class="i" data-tip="Indicators: evacuation route, detour length, AADT, proximity to strategic community assets, and community priority zones." aria-label="More information" aria-describedby="tip-s14">i</button><span id="tip-s14" hidden>Indicators: evacuation route, detour length, AADT, proximity to strategic community assets, and community priority zones.</span></li><li>Live: <a href="criticality-assessment.html" style="color:var(--ct-blue-text);font-weight:600;">Criticality Assessment app</a></li></ul></div>
             <div class="card" style="--c:#E87722"><h3>2. Screening</h3><p><em>Where are the greatest vulnerabilities?</em></p><ul><li>The 15 Include-in-VA pairs</li><li>How exposed and how sensitive each asset is, weighted per pair; which roads matter most is carried separately<button type="button" class="i" data-tip="Weighted exposure and sensitivity per pair, with criticality carried separately. Scored per asset on a 0 to 3 scale, then classed High, Medium, or Low and mapped." aria-label="More information" aria-describedby="tip-s15">i</button><span id="tip-s15" hidden>Weighted exposure and sensitivity per pair, with criticality carried separately. Scored per asset on a 0 to 3 scale, then classed High, Medium, or Low and mapped.</span></li></ul></div>
             <div class="card" style="--c:#4A6118"><h3>3. Disruption scenarios</h3><p><em>How does the system react to an event?</em></p><ul><li>Two to three scenarios per priority hazard</li><li>RA2CE on the Overture network<button type="button" class="i" data-tip="Outputs: detour lengths, travel-time change, blocked assets, populations impacted, and optionally Expected Annual Loss from loss functions and value of time." aria-label="More information" aria-describedby="tip-s16">i</button><span id="tip-s16" hidden>Outputs: detour lengths, travel-time change, blocked assets, populations impacted, and optionally Expected Annual Loss from loss functions and value of time.</span></li></ul></div>
           </div>
 
           <h2 class="sec">Sensitivity indicators by asset</h2>
-          <p class="lead">Examples of what other agencies have used to rate how easily an asset is damaged, from the May 20, 2026 consultant deck; the indicators actually scored here are on the <a href="scoring-rubrics.html" style="color:var(--trpa-blue);font-weight:600;">Scoring Rubrics page</a>.</p>
+          <p class="lead">Examples of what other agencies have used to rate how easily an asset is damaged, from the May 20, 2026 consultant deck; the indicators actually scored here are on the <a href="scoring-rubrics.html" style="color:var(--ct-blue-text);font-weight:600;">Scoring Rubrics page</a>.</p>
           <div class="card-grid">
-            <div class="card" style="--c:#0072CE"><h3>Roads <span class="tag">MDOT</span></h3><ul><li>Pavement condition (all)</li><li>Pavement foundation or permeable sub-base (flooding)</li><li>Road elevation (flooding)</li><li>Depth to groundwater<button type="button" class="i" data-tip="Proposed. Shallow groundwater weakens subgrade and drives freeze-thaw damage. Treated as a sensitivity attribute rather than a hazard: it is a persistent site condition with no event frequency, which is what separates sensitivity from exposure. If groundwater rise under climate change is modeled, that becomes an exposure input instead." aria-label="More information" aria-describedby="tip-s17">i</button><span id="tip-s17" hidden>Proposed. Shallow groundwater weakens subgrade and drives freeze-thaw damage. Treated as a sensitivity attribute rather than a hazard: it is a persistent site condition with no event frequency, which is what separates sensitivity from exposure. If groundwater rise under climate change is modeled, that becomes an exposure input instead.</span></li><li>Asset age (all)</li></ul></div>
+            <div class="card" style="--c:#2273A3"><h3>Roads <span class="tag">MDOT</span></h3><ul><li>Pavement condition (all)</li><li>Pavement foundation or permeable sub-base (flooding)</li><li>Road elevation (flooding)</li><li>Depth to groundwater<button type="button" class="i" data-tip="Proposed. Shallow groundwater weakens subgrade and drives freeze-thaw damage. Treated as a sensitivity attribute rather than a hazard: it is a persistent site condition with no event frequency, which is what separates sensitivity from exposure. If groundwater rise under climate change is modeled, that becomes an exposure input instead." aria-label="More information" aria-describedby="tip-s17">i</button><span id="tip-s17" hidden>Proposed. Shallow groundwater weakens subgrade and drives freeze-thaw damage. Treated as a sensitivity attribute rather than a hazard: it is a persistent site condition with no event frequency, which is what separates sensitivity from exposure. If groundwater rise under climate change is modeled, that becomes an exposure input instead.</span></li><li>Asset age (all)</li></ul></div>
             <div class="card" style="--c:#7B6A8A"><h3>Bridges <span class="tag">MDOT</span></h3><ul><li>Bridge condition, deck rating and type, material</li><li>Scour criticality (flooding, debris flow)</li><li>Bridge elevation (flooding, landslide, debris flow)</li><li>Seismic retrofit (earthquake); channel and water-opening adequacy (flooding)</li></ul></div>
             <div class="card" style="--c:#9C3E27"><h3>Culverts <span class="tag">DCTC</span></h3><ul><li>Culvert condition (all)</li><li>Scour (flooding, debris flow, landslide)</li><li>Culvert capacity (debris flow, landslide)</li><li>Age; channel condition (flooding)</li></ul></div>
             <div class="card" style="--c:#4A6118"><h3>Active Transit <span class="tag">SF Bay Trail</span></h3><ul><li>Paved versus unpaved trail (all)</li><li>Elevation (flooding)</li><li>Trail slope (flooding)</li></ul></div>
@@ -313,7 +333,7 @@
 
           <h2 class="sec">Criticality indicators</h2>
           <div class="card-grid">
-            <div class="card" style="--c:#0072CE"><h3>Roads <span class="tag">DCTC / MWCOG</span></h3><ul><li><strong>Traffic:</strong> AADT</li><li><strong>Detour length:</strong> added distance when the segment fails</li><li><strong>Equity:</strong> poverty, limited English, zero-vehicle households, disability<button type="button" class="i" data-tip="These are the three sub-indices scored in the Criticality Assessment app, equally weighted by default and adjustable. Proximity to strategic community assets, community priority zones, and transit or bike facilities on the asset are in the May 20 framework but are not yet in the scored index." aria-label="More information" aria-describedby="tip-s18">i</button><span id="tip-s18" hidden>These are the three sub-indices scored in the Criticality Assessment app, equally weighted by default and adjustable. Proximity to strategic community assets, community priority zones, and transit or bike facilities on the asset are in the May 20 framework but are not yet in the scored index.</span></li></ul><p style="font-size:.78rem;color:var(--gray-text)">Bridges and culverts on a segment inherit the road's score. Not yet scored: proximity to strategic assets, community priority zones, and transit and bike facilities.</p></div>
+            <div class="card" style="--c:#2273A3"><h3>Roads <span class="tag">DCTC / MWCOG</span></h3><ul><li><strong>Traffic:</strong> AADT</li><li><strong>Detour length:</strong> added distance when the segment fails</li><li><strong>Equity:</strong> poverty, limited English, zero-vehicle households, disability<button type="button" class="i" data-tip="These are the three sub-indices scored in the Criticality Assessment app, equally weighted by default and adjustable. Proximity to strategic community assets, community priority zones, and transit or bike facilities on the asset are in the May 20 framework but are not yet in the scored index." aria-label="More information" aria-describedby="tip-s18">i</button><span id="tip-s18" hidden>These are the three sub-indices scored in the Criticality Assessment app, equally weighted by default and adjustable. Proximity to strategic community assets, community priority zones, and transit or bike facilities on the asset are in the May 20 framework but are not yet in the scored index.</span></li></ul><p style="font-size:.78rem;color:var(--gray-text)">Bridges and culverts on a segment inherit the road's score. Not yet scored: proximity to strategic assets, community priority zones, and transit and bike facilities.</p></div>
             <div class="card" style="--c:#4A6118"><h3>Active Transportation</h3><ul><li>Proximity to strategic community assets</li><li>Community priority zones</li><li>Proximity to other modes</li><li>Can accommodate emergency vehicles</li></ul></div>
             <div class="card" style="--c:#E87722"><h3>Bus Stops</h3><ul><li>Ridership</li><li>Community priority zones</li><li>Proximity to strategic community assets</li><li>Multi-modal connectivity</li></ul><p style="font-size:.78rem;color:var(--gray-text)">Or inherit the road segment's score.</p></div>
           </div>
@@ -321,13 +341,13 @@
           <h2 class="sec">Assessment approaches by pair type</h2>
           <div class="card-grid">
             <div class="card" style="--c:#E87722"><h3>Indicator-based</h3><p>Asset-level scoring that overlays hazard data on asset locations.<button type="button" class="i" data-tip="Scored on a 0 to 3 or 0 to 5 scale. Best suited to physical-damage pairs." aria-label="More information" aria-describedby="tip-s19">i</button><span id="tip-s19" hidden>Scored on a 0 to 3 or 0 to 5 scale. Best suited to physical-damage pairs.</span></p></div>
-            <div class="card" style="--c:#0072CE"><h3>Criticality-focused</h3><p>Identifies which assets matter most and what happens if they fail.<button type="button" class="i" data-tip="Used where hazard exposure varies little geospatially, or where data is unavailable. Best suited to operational-disruption pairs." aria-label="More information" aria-describedby="tip-s20">i</button><span id="tip-s20" hidden>Used where hazard exposure varies little geospatially, or where data is unavailable. Best suited to operational-disruption pairs.</span></p></div>
+            <div class="card" style="--c:#2273A3"><h3>Criticality-focused</h3><p>Identifies which assets matter most and what happens if they fail.<button type="button" class="i" data-tip="Used where hazard exposure varies little geospatially, or where data is unavailable. Best suited to operational-disruption pairs." aria-label="More information" aria-describedby="tip-s20">i</button><span id="tip-s20" hidden>Used where hazard exposure varies little geospatially, or where data is unavailable. Best suited to operational-disruption pairs.</span></p></div>
             <div class="card" style="--c:#7B6A8A"><h3>Qualitative</h3><p>Describes how an asset type may be impacted, driven by sensitivity.<button type="button" class="i" data-tip="Best suited to initial screening, to decide which pairs receive detailed analysis." aria-label="More information" aria-describedby="tip-s21">i</button><span id="tip-s21" hidden>Best suited to initial screening, to decide which pairs receive detailed analysis.</span></p></div>
           </div>
 
           <h2 class="sec">Disruption-risk tool</h2>
           <div class="card-grid">
-            <div class="card" style="--c:#0072CE"><h3>RA2CE <span class="tag">Deltares, selected</span></h3><p>Python risk and resilience framework, run on the Overture street network.<button type="button" class="i" data-tip="Integrates hazard exposure, network criticality, and economic impacts. Estimates direct damages plus indirect disruption costs such as detours. Analysis work is in scripts/ra2ce." aria-label="More information" aria-describedby="tip-s22">i</button><span id="tip-s22" hidden>Integrates hazard exposure, network criticality, and economic impacts. Estimates direct damages plus indirect disruption costs such as detours. Analysis work is in scripts/ra2ce.</span></p></div>
+            <div class="card" style="--c:#2273A3"><h3>RA2CE <span class="tag">Deltares, selected</span></h3><p>Python risk and resilience framework, run on the Overture street network.<button type="button" class="i" data-tip="Integrates hazard exposure, network criticality, and economic impacts. Estimates direct damages plus indirect disruption costs such as detours. Analysis work is in scripts/ra2ce." aria-label="More information" aria-describedby="tip-s22">i</button><span id="tip-s22" hidden>Integrates hazard exposure, network criticality, and economic impacts. Estimates direct damages plus indirect disruption costs such as detours. Analysis work is in scripts/ra2ce.</span></p></div>
             <div class="card" style="--c:#7B6A8A"><h3>Volpe RDR <span class="tag">USDOT, not pursued</span></h3><p>Evaluated alongside RA2CE; requires significantly more data and effort.<button type="button" class="i" data-tip="Tool suite for resilience investment and ROI analysis. Retained as a reference for benefit-cost framing in Task 3.4." aria-label="More information" aria-describedby="tip-s23">i</button><span id="tip-s23" hidden>Tool suite for resilience investment and ROI analysis. Retained as a reference for benefit-cost framing in Task 3.4.</span></p></div>
           </div>
 
@@ -450,7 +470,7 @@
     ];
     // "Tracked" = carried in the assessment at lower priority: captured, sourced, and reported,
     // but behind the VA-scored hazards for scoring effort. Deliberately not a gap colour.
-    const availStatusColor = {Live:"#4A6118",Building:"#B47E00",Needed:"#9C3E27",External:"#7B6A8A",Purchased:"#0072CE",Tracked:"#5a6577",Internal:"#003B71"};
+    const availStatusColor = {Live:"#4A6118",Building:"#B47E00",Needed:"#9C3E27",External:"#7B6A8A",Purchased:"#0072CE",Tracked:"#5A6C73",Internal:"#003B71"};
     const readiness = [
       {sub:"Component 1. Criticality",c:"#003B71",rows:[["Criticality Assessment app","Live"],["Community priority zones","Live"],["Strategic / emergency assets","Live"]],note:"Interactive scoring is live on the Overture network (18,285 segments); bridges and culverts inherit the score of their segment."},
       {sub:"Component 2a. Exposure",c:"#E87722",rows:[["Wildfire","Live"],["Flooding","Live"],["Avalanche","Live"],["Landslide","External"],["Debris Flow","Building"],["Wind","Tracked"],["Winter Storm","Tracked"],["Seiche","Tracked"],["High Lake Level","Tracked"],["Earthquake","Tracked"]],note:"Wildfire exposure uses the TRPA data in hand, the burn probability raster and the high-severity fire probability layer, on the draft's breaks; the contracted fire-behavior and predicted soil burn severity packages are purchased and pending delivery (Oct. 12 cutoff) and replace those inputs for December if reviewed in time. No flood depth model is being acquired (decided Oct. 8): flood exposure is the FEMA zone and stream-crossing class for every horizon. For the Nov. 9 workshop, flood, landslide, and wildfire surfaces are classed 0 to 3 from these sources (FEMA zones, USGS susceptibility, and the TRPA wildfire layers). Avalanche exposure is the dominant uphill slope within 1,000 ft combined with a record flag, with the TRPA avalanche zone layer counting as a record source. Debris flow for the workshop uses a proxy raster (WRF 1-hr intensity, slope and contributing area, and a burn severity proxy); the Wildcat pipeline, which is fire-conditioned and depends on the purchased soil burn severity, is the December path. Runout modeling is out of scope, so no runout model or contracted bare-earth terrain is being acquired. Tracked hazards are carried through the assessment at lower priority: sources are identified and the impacts are reported, but they sit behind the scored hazards for scoring effort. High lake level data is live."},
@@ -594,8 +614,8 @@
         valueFormatter:p=>p.value?p.value.replace(REST_BASE+"/",""):"-",
         cellStyle:p=>!p.value ? {color:"#aab2bd"}
           : (p.value.indexOf(REST_BASE)===0
-              ? {color:"#0072CE",cursor:"pointer",textDecoration:"underline",wordBreak:"break-all"}
-              : {color:"#5a6577",fontStyle:"italic"}),
+              ? {color:"#2273A3",cursor:"pointer",textDecoration:"underline",wordBreak:"break-all"}
+              : {color:"#5A6C73",fontStyle:"italic"}),
         onCellClicked:p=>{ if(p.value && p.value.indexOf(REST_BASE)===0) window.open(p.value,"_blank","noopener"); }},
       {field:"source",headerName:"Source",minWidth:150,width:180,wrapText:true,autoHeight:true,filter:"agTextColumnFilter"},
       {field:"useCase",headerName:"Use / notes",flex:1,minWidth:230,wrapText:true,autoHeight:true,filter:"agTextColumnFilter"}

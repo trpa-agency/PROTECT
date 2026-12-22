@@ -12,43 +12,47 @@
   <!-- Open Sans (TRPA web font) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
+    /* Connecting Tahoe palette (TRPA design system, tools repo assets/trpa-tokens.css, data-brand="connecting-tahoe").
+       The --trpa-* colors that remain are data colors. */
     :root {
-      --trpa-blue:#0072CE; --trpa-navy:#003B71; --trpa-earth:#B47E00; --trpa-forest:#4A6118;
+      --ct-blue:#2B94D1;--ct-blue-text:#2273A3; --ct-teal:#044554;--ct-red:#BA5B53;--ct-red-text:#A7524B;--ct-gold:#E4CB3F;--ct-blue-light:#E6F2F9; --trpa-earth:#B47E00; --trpa-forest:#4A6118;
       --trpa-brick:#9C3E27; --trpa-olive:#B5A64C; --trpa-orange:#E87722; --trpa-purple:#7B6A8A;
-      --trpa-ice:#B4CBE8; --gray-text:#5a6577; --gray-border:#DDDDDD; --page-bg:#f4f6f9; --white:#fff;
+      --ct-mist:#BFDDEE; --gray-text:#5A6C73; --gray-border:#DCE3E6; --page-bg:#F3F7F8; --white:#fff;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--trpa-navy);background:var(--page-bg);line-height:1.55;}
+    h1,h2,h3,h4,h5{color:#044554;} h2{font-weight:800;}   /* headings teal (section headings at 800), body text one step lighter */
+    .fs-head :is(h1,h2,h3,h4,h5),dialog .hd :is(h1,h2,h3,h4,h5),dialog .dh :is(h1,h2,h3,h4,h5){color:inherit;}   /* white on the teal heads */
+    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#2B5561;background:var(--page-bg);line-height:1.55;}
 
-    header.app-header{background:var(--trpa-navy);color:#fff;}
+    header.app-header{background:#fff;border-bottom:1px solid #DCE3E6;box-shadow:0 1px 6px rgba(4,69,84,.08);color:var(--ct-teal);}
     .header-content{max-width:1800px;margin:0 auto;width:100%;padding:.9rem 1.75rem 1rem;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;}
     .header-logo{flex-shrink:0;display:inline-block;line-height:0;}
     .header-logo img{height:54px;width:auto;display:block;}
     .header-text{flex:1;min-width:0;}
-    header.app-header .agency{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--trpa-ice);margin-bottom:3px;}
+    header.app-header .agency{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ct-blue-text);margin-bottom:3px;}
     header.app-header h1{font-size:1.35rem;font-weight:700;line-height:1.2;letter-spacing:-.01em;}
-    header.app-header .header-sub{font-size:.83rem;color:var(--trpa-ice);margin-top:3px;opacity:.95;}
+    header.app-header .header-sub{font-size:.83rem;color:#5A6C73;margin-top:3px;opacity:.95;}
     header.app-header .header-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
-    header.app-header .version{background:var(--trpa-blue);color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;}
+    header.app-header .version{background:var(--ct-blue-text);color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;}
 
     main{max-width:1800px;margin:0 auto;padding:1.5rem 1.75rem 1rem;}
     main p{max-width:56em;}   /* wide screens: the page widens, running text keeps a reading measure */
-    a{color:var(--trpa-blue);}
-    .banner{background:#fff8ec;border:1px solid #f0d9b0;border-left:4px solid var(--trpa-orange);border-radius:6px;padding:.6rem .9rem;font-size:.84rem;margin-bottom:1.1rem;max-width:95ch;}
+    a{color:var(--ct-blue-text);}
+    .banner{background:#FAF6DC;border:1px solid #EADF9A;border-left:4px solid var(--ct-gold);border-radius:6px;padding:.6rem .9rem;font-size:.84rem;margin-bottom:1.1rem;max-width:95ch;}
     .lede{font-size:.98rem;max-width:95ch;margin-bottom:1rem;}
-    h2.sec{font-size:1.05rem;font-weight:700;margin:1.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--trpa-ice);scroll-margin-top:1rem;}
+    h2.sec{font-size:1.05rem;font-weight:800;margin:1.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--ct-mist);scroll-margin-top:1rem;}
     .lead{font-size:.9rem;color:var(--gray-text);max-width:95ch;margin-bottom:.8rem;}
 
     /* Bottom line */
-    .bottom{background:#eaf3fb;border:1px solid var(--trpa-ice);border-left:5px solid var(--trpa-blue);border-radius:8px;padding:.9rem 1.2rem;margin:.2rem 0 1rem;max-width:95ch;font-size:.93rem;}
-    .bottom b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#0067BA;margin-bottom:.2rem;}
+    .bottom{background:#E6F2F9;border:1px solid var(--ct-mist);border-left:5px solid var(--ct-blue-text);border-radius:8px;padding:.9rem 1.2rem;margin:.2rem 0 1rem;max-width:95ch;font-size:.93rem;}
+    .bottom b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#2273A3;margin-bottom:.2rem;}
 
     .kpi-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;}
-    .kpi-card{background:#fff;border-radius:8px;padding:.8rem 1.05rem;flex:1;min-width:140px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-top:3px solid var(--trpa-blue);}
-    .kpi-card.next{border-top-color:var(--trpa-orange);}
+    .kpi-card{background:#fff;border-radius:8px;padding:.8rem 1.05rem;flex:1;min-width:140px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-top:3px solid var(--ct-blue-text);}
+    .kpi-card.next{border-top-color:var(--ct-red);}
     .kpi-card .kpi-value{font-size:1.6rem;font-weight:700;line-height:1;}
     .kpi-card .kpi-label{font-size:.76rem;color:var(--gray-text);margin-top:.35rem;}
 
@@ -56,31 +60,31 @@
     .heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-bottom:.6rem;}
     @media (max-width:980px){ .heads{grid-template-columns:repeat(2,minmax(0,1fr));} }
     @media (max-width:600px){ .heads{grid-template-columns:1fr;} }
-    a.head{display:block;background:#fff;border:1px solid var(--gray-border);border-left:4px solid var(--c,var(--trpa-blue));border-radius:8px;padding:.7rem .9rem;text-decoration:none;color:var(--trpa-navy);transition:box-shadow .15s,border-color .15s;}
-    a.head:hover{border-color:var(--trpa-blue);box-shadow:0 3px 12px rgba(0,59,113,.12);}
-    a.head .area{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--c,var(--trpa-blue));}
+    a.head{display:block;background:#fff;border:1px solid var(--gray-border);border-left:4px solid var(--c,var(--ct-blue-text));border-radius:8px;padding:.7rem .9rem;text-decoration:none;color:var(--ct-teal);transition:box-shadow .15s,border-color .15s;}
+    a.head:hover{border-color:var(--ct-blue-text);box-shadow:0 3px 12px rgba(4,69,84,.12);}
+    a.head .area{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--c,var(--ct-blue-text));}
     a.head p{font-size:.84rem;margin-top:.2rem;}
 
     .toolbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.4rem 0 .7rem;}
-    .toolbar button.csv{background:var(--trpa-navy);color:#fff;border:none;border-radius:6px;padding:.45rem .85rem;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;margin-left:auto;}
-    .toolbar button.csv:hover{background:var(--trpa-blue);}
+    .toolbar button.csv{background:var(--ct-teal);color:#fff;border:none;border-radius:6px;padding:.45rem .85rem;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;margin-left:auto;}
+    .toolbar button.csv:hover{background:var(--ct-blue-text);}
     .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--gray-border);border-radius:6px;overflow:hidden;background:#fff;}
-    .seg button{background:#fff;border:none;border-right:1px solid var(--gray-border);padding:.42rem .75rem;font-family:inherit;font-size:.79rem;font-weight:600;color:var(--trpa-navy);cursor:pointer;}
+    .seg button{background:#fff;border:none;border-right:1px solid var(--gray-border);padding:.42rem .75rem;font-family:inherit;font-size:.79rem;font-weight:600;color:var(--ct-teal);cursor:pointer;}
     .seg button:last-child{border-right:none;}
-    .seg button:hover{background:#eaf3fb;}
-    .seg button.on{background:var(--trpa-navy);color:#fff;}
+    .seg button:hover{background:#E6F2F9;}
+    .seg button.on{background:var(--ct-teal);color:#fff;}
 
     table.ref{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:.84rem;margin-bottom:.8rem;}
-    table.ref th{background:var(--trpa-navy);color:#fff;text-align:left;padding:.55rem .75rem;font-weight:600;vertical-align:top;}
+    table.ref th{background:var(--ct-teal);color:#fff;text-align:left;padding:.55rem .75rem;font-weight:600;vertical-align:top;}
     table.ref td{padding:.55rem .75rem;border-top:1px solid #eef0f3;vertical-align:top;}
     table.ref tr:nth-child(even) td{background:#fafbfc;}
     table.ref tr{scroll-margin-top:1rem;}
-    table.ref tr:target td{background:#fff3df !important;}
+    table.ref tr:target td{background:#FAF6DC !important;}
     table.ref td.t b{display:block;font-size:.88rem;}
     table.ref td.small{font-size:.8rem;color:var(--gray-text);}
-    .id{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.03em;color:#fff;background:var(--c,var(--trpa-navy));border-radius:4px;padding:.05rem .4rem;margin-bottom:.2rem;}
-    a.pill{display:inline-block;font-size:.72rem;font-weight:700;text-decoration:none;color:#0067BA;background:#eaf3fb;border:1px solid var(--trpa-ice);border-radius:999px;padding:.02rem .45rem;margin:0 .2rem .2rem 0;white-space:nowrap;}
-    a.pill:hover{background:var(--trpa-blue);color:#fff;}
+    .id{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.03em;color:#fff;background:var(--c,var(--ct-teal));border-radius:4px;padding:.05rem .4rem;margin-bottom:.2rem;}
+    a.pill{display:inline-block;font-size:.72rem;font-weight:700;text-decoration:none;color:#2273A3;background:#E6F2F9;border:1px solid var(--ct-mist);border-radius:999px;padding:.02rem .45rem;margin:0 .2rem .2rem 0;white-space:nowrap;}
+    a.pill:hover{background:var(--ct-blue-text);color:#fff;}
     .when{display:inline-block;font-size:.7rem;font-weight:700;border-radius:999px;padding:.05rem .5rem;white-space:nowrap;background:#e8efd9;color:var(--trpa-forest);}
     .when.long{background:#f6ead0;color:#7a5600;}
     table.ref td.t .d{display:block;font-size:.8rem;color:var(--gray-text);margin-top:.1rem;}
@@ -88,22 +92,22 @@
     /* Findings: the headline shows; a click opens what works and what is missing */
     details.f > summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:.5rem;}
     details.f > summary::-webkit-details-marker{display:none;}
-    details.f > summary::before{content:"";flex-shrink:0;width:0;height:0;border-left:6px solid var(--trpa-blue);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s;align-self:center;}
+    details.f > summary::before{content:"";flex-shrink:0;width:0;height:0;border-left:6px solid var(--ct-blue-text);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s;align-self:center;}
     details.f[open] > summary::before{transform:rotate(90deg);}
     details.f > summary b{font-size:.88rem;}
-    details.f > summary:hover b{color:var(--trpa-blue);}
+    details.f > summary:hover b{color:var(--ct-blue-text);}
     details.f .id{margin-bottom:0;flex-shrink:0;}
     .wm{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.2rem;margin:.5rem 0 .2rem 1.1rem;}
     .wm h3{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gray-text);margin-bottom:.1rem;}
     .wm .ev{grid-column:1 / -1;font-size:.76rem;color:var(--gray-text);}
-    button.ghost{background:#fff;color:var(--trpa-navy);border:1px solid var(--gray-border);border-radius:6px;padding:.42rem .75rem;font-family:inherit;font-size:.79rem;font-weight:600;cursor:pointer;}
-    button.ghost:hover{background:#eaf3fb;}
+    button.ghost{background:#fff;color:var(--ct-teal);border:1px solid var(--gray-border);border-radius:6px;padding:.42rem .75rem;font-family:inherit;font-size:.79rem;font-weight:600;cursor:pointer;}
+    button.ghost:hover{background:#E6F2F9;}
     @media (max-width:700px){ .wm{grid-template-columns:1fr;margin-left:0;} }
 
     details.block{background:#fff;border:1px solid var(--gray-border);border-radius:8px;padding:.5rem .95rem;margin-top:.8rem;max-width:110ch;}
     details.block summary{font-size:.9rem;font-weight:700;cursor:pointer;padding:.3rem 0;list-style:none;display:flex;align-items:center;gap:.5rem;}
     details.block summary::-webkit-details-marker{display:none;}
-    details.block summary::before{content:"";width:0;height:0;border-left:6px solid var(--trpa-blue);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s;}
+    details.block summary::before{content:"";width:0;height:0;border-left:6px solid var(--ct-blue-text);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s;}
     details.block[open] summary::before{transform:rotate(90deg);}
     details.block .body{font-size:.86rem;padding:.3rem 0 .6rem;}
     details.block .body p{margin:.35rem 0;}
@@ -113,11 +117,11 @@
 
     /* Hover/focus info affordance */
     .i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;
-       background:var(--trpa-ice);color:var(--trpa-navy);font-size:.6rem;font-weight:700;font-style:normal;
+       background:var(--ct-mist);color:var(--ct-teal);font-size:.6rem;font-weight:700;font-style:normal;
        cursor:help;position:relative;flex-shrink:0;vertical-align:1px;margin-left:.3rem;}
-    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;}
+    .i:hover,.i:focus{background:var(--ct-blue-text);color:#fff;}
     .i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
-      background:var(--trpa-navy);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
+      background:var(--ct-teal);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
       font-style:normal;line-height:1.45;width:max-content;max-width:min(260px,calc(100vw - 2rem));text-align:left;white-space:normal;text-transform:none;letter-spacing:0;
       display:none;opacity:0;visibility:hidden;transition:opacity .12s;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.22);pointer-events:none;}
     .i:hover::after,.i:focus::after{display:block;opacity:1;visibility:visible;}
@@ -141,13 +145,11 @@
       table.stack td[data-label]::before{content:attr(data-label);display:block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-text);}
       .toolbar button.csv{margin-left:0;}
     }
-    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
-    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
-    .app-header :focus-visible,.dashboard-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
-    details.pages .menu :focus-visible{outline-color:#0072CE;}
-    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring. Dec. 2026: the Connecting Tahoe ring, gold with a teal band, which shows on white and on teal */
+    :focus-visible{outline:3px solid #E4CB3F;outline-offset:2px;box-shadow:0 0 0 2px #044554 !important;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#044554;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(3,50,61,.3);}
     .skip:focus{left:.5rem;}
-    main:focus,[role=main]:focus{outline:none;}
+    main:focus,[role=main]:focus{outline:none;box-shadow:none !important;}
     /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
     button.i{border:0;padding:0;font-family:inherit;line-height:1;}
     button.i::before{content:"";position:absolute;inset:-5px;}
@@ -156,28 +158,45 @@
   <style>
     /* Pages menu in the header (replaces the site nav row) */
     details.pages{position:relative;display:inline-block;}
-    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#fff;border:1px solid rgba(180,203,232,.55);border-radius:999px;padding:.22rem .75rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#044554;border:1px solid #2273A3;border-radius:999px;padding:.3rem .85rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
     details.pages > summary::-webkit-details-marker{display:none;}
-    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #B4CBE8;}
-    details.pages[open] > summary,details.pages > summary:hover{background:rgba(255,255,255,.1);border-color:#fff;}
-    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#003B71;border:1px solid #DDDDDD;border-radius:8px;box-shadow:0 8px 24px rgba(0,43,85,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
+    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #044554;}
+    details.pages[open] > summary,details.pages > summary:hover{background:#E6F2F9;border-color:#044554;}
+    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#044554;border:1px solid #DCE3E6;border-radius:8px;box-shadow:0 8px 24px rgba(3,50,61,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
     details.pages .menu .g{padding:.15rem .5rem .35rem;}
     details.pages .menu .g + .g{border-top:1px solid #eef0f3;padding-top:.4rem;}
-    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a6577;margin-bottom:.1rem;}
-    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#003B71 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
-    details.pages .menu a:hover{background:#eef4fb;color:#0072CE !important;}
-    details.pages .menu a.on{color:#0072CE !important;}
-    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5a6577;}
+    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6C73;margin-bottom:.1rem;}
+    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#044554 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
+    details.pages .menu a:hover{background:#E6F2F9;color:#2273A3 !important;}
+    details.pages .menu a.on{color:#2273A3 !important;}
+    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5A6C73;}
+    /* Connecting Tahoe header (Dec. 2026, TRPA design system): a white bar with the Connecting Tahoe logo first
+       and the TRPA logo last, after a hairline. The Connecting Tahoe logo has dark lettering: keep it off dark bars. */
+    header.app-header .header-content,.dashboard-header{padding-top:.4rem;padding-bottom:.4rem;}
+    .header-logo.program img{height:62px;}
+    .header-logo.agency-logo{padding-left:1rem;border-left:1px solid #DCE3E6;}
+    .header-logo.agency-logo img{height:46px;}
+    .app-header .agency,.dashboard-header .agency{font-weight:700;}
+    header.app-header .header-meta,header.app-header .right{flex-basis:auto;}   /* the menu cluster stays beside the TRPA logo when the row wraps */
+    @media (max-width:700px){   /* phones: both logos and the menu on one row, the title on its own row under them */
+      header.app-header .header-content,.dashboard-header{flex-wrap:wrap;row-gap:.1rem;}
+      .header-logo.program{margin-right:auto;}
+      .header-logo.program img{height:44px;}
+      .header-logo.agency-logo{padding-left:.6rem;}
+      .header-logo.agency-logo img{height:32px;}
+      header.app-header .header-text,.dashboard-header .header-text{order:5;flex:1 0 100%;}
+    }
+    @media print{ .header-logo.program img,.header-logo.agency-logo img{height:26pt;} }
   </style>
 </head>
-<body>
+<body data-brand="connecting-tahoe">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="app-header">
     <div class="header-content">
-      <a class="header-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo-color.png" alt="TRPA" /></a>
+      <a class="header-logo program" href="../index.html"><img src="connecting-tahoe-logo.png" alt="Connecting Tahoe home" /></a>
       <div class="header-text">
-        <div class="agency">Tahoe Regional Planning Agency</div>
+        <div class="agency">Connecting Tahoe</div>
         <h1>Baseline Assessment</h1>
         <div class="header-sub">Lessons from past emergencies &middot; How transportation and communication held up, and what to fix</div>
       </div>
@@ -185,6 +204,7 @@
         <span class="version">Draft</span>
         <details class="pages" id="pages"><summary>Pages</summary><nav class="menu" aria-label="Site"><div class="g"><a href="../index.html">Home</a><a href="index.html">All pages</a></div><div class="g"><b>Engagement</b><a href="vulnerability-assessment-feedback.html">Vulnerability assessment feedback</a><a href="workshop-feedback-explorer.html">Feedback explorer</a></div><div class="g"><b>Lessons from past emergencies</b><a href="baseline-assessment.html" class="on" aria-current="page">Baseline assessment</a></div><div class="g"><b>Resilience plan (TRIP)</b><a href="vulnerability-assessment.html">Vulnerability assessment</a><a href="vulnerability-assessment-guide.html">Vulnerability assessment guide</a><a href="criticality-assessment.html">Criticality assessment</a><a href="od-services-index.html">Access to services</a><a href="scoring-rubrics.html">Scoring rubrics</a></div><div class="g"><b>TRIP data and evidence</b><a href="references.html">References</a><a href="reference-hub.html">Reference hub</a><a href="climate-data.html">Climate inputs</a><a href="historic-hazards.html">Historic hazards</a><a href="tahoe-precip-events.html">Storm events</a></div></nav></details>
       </div>
+      <a class="header-logo agency-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo.png" alt="Tahoe Regional Planning Agency" /></a>
     </div>
   </header>
 

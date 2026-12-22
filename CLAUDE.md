@@ -40,16 +40,16 @@ root home), is a soft gate for pages still under review. Its `GATED` list (today
 `html/index.html`, baseline assessment, criticality QA, results-simple, workshop punch list, access to
 services, scoring rubrics, reference hub, climate inputs, historic hazards, storm events, Vulnerability
 Assessment Feedback; public: Home, Vulnerability Assessment, Vulnerability Assessment Guide, Criticality
-Assessment, References) names the pages that show a navy
+Assessment, References) names the pages that show a teal
 sign-in screen instead of their content, drop out of every Pages menu (a group left empty hides too),
 and lose their cards on `html/index.html` and the root home (`a.page-card`, `a.tool`, the Vulnerability Assessment band's
 `a.band-btn`, a QR `.tile` on the Vulnerability Assessment Guide; an emptied card grid hides with its heading). Pages are matched by full URL resolved against the script's folder, so
 "index.html" in the list is All pages, never the public home. A padlock button sits just before
-`details.pages` in every header: closed lock = staff sign-in, orange open lock = signed in, click to
+`details.pages` in every header: closed lock = staff sign-in, red open lock = signed in, click to
 sign out. The sign-in card also has a Request access mailto to gis@trpa.gov. The passphrase is stored
 only as a SHA-256 hash (`HASH`); signing in keeps the hash in localStorage, and gated links in the
-menu get an orange Draft pill once signed in. A second list, `DRAFT`, names public pages that are still
-drafts (the Vulnerability Assessment and its Guide): always listed, with a TRPA Blue Draft pill. The pills
+menu get a red Draft pill once signed in. A second list, `DRAFT`, names public pages that are still
+drafts (the Vulnerability Assessment and its Guide): always listed, with a blue Draft pill. The pills
 are real spans, and gate.js widens every Pages menu to 320 px so the longest label and pill fit on one line. Gate a page by adding its file name to `GATED`; release
 it by removing the name; rotate the passphrase by replacing `HASH` with
 `await protectGate.hash("new phrase")` from any page's console (a new hash signs everyone out).
@@ -180,30 +180,44 @@ PROTECT/
 ## Conventions
 
 - **Dashboard stack**: single-file HTML, CDN libraries. Calcite Components (shell/tabs), AG Grid
-  (tables), TRPA brand (Open Sans, TRPA Blue / Navy). Pair the `trpa-dashboard-stack` and
-  `trpa-brand` skills. No build tools.
+  (tables), Connecting Tahoe brand (Open Sans, teal and lake blue). Pair the `trpa-dashboard-stack` and
+  `trpa-connecting-tahoe-brand` skills. No build tools.
 - **Criticality quarters use the Phosphor thermal ramp (Oct. 28, 2026):** `#042333`, `#6E4694`, `#F37D4D`, `#E8FA5B`
   (quarter 0 to 3; joshuastevens.net/phosphor control colors, OKLab, four even steps), `RAMP` on
   `criticality-assessment.html` and `CRIT_RAMP` on `vulnerability-assessment.html`, kept in step. Criticality maps draw on the
   `dark-gray-vector` basemap (the pale top quarter vanishes on light gray) with the boundary in TRPA Ice;
   `vulnerability-assessment.html` swaps basemaps per view (`setBase`). Bars and legend swatches get a thin dark edge.
-- **Headers = navy / Dark Blue (`#003B71`), white text.** Standardize the page header bar and all
-  table headers on navy: AG Grid (`--ag-header-background-color: var(--trpa-navy)`) and static tables
-  (`table.ref`, `table.matrix`). TRPA Blue (`#0072CE`) is the accent against navy (the version chip,
-  no header call-to-action buttons: Mason dropped the "Open Risk Index Tool" button Oct. 8) and for KPI card top-borders / links.
-- **Page header treatment matches the `regional-plan-tracking` dashboard suite** (in the
-  `data-visualization` repo): a single clean navy band, no accent stripe. Inside, a centered
-  `.header-content` (max-width = the page's `main`) holds, left to right: the TRPA color logo
-  (`html/trpa-logo-color.png`, the blue Lake Tahoe silhouette, 50-54px tall, links to `trpa.gov`),
-  a `.header-text` block (`.agency` eyebrow + `h1` + `.header-sub` subtitle), and a right-aligned
-  meta cluster (version chip, the Pages menu, page-specific links; no separate Home link, Home is
-  the first item in Pages). Eyebrow and subtitle are TRPA Ice
-  (`#B4CBE8`); the `h1` is white. The blue silhouette on navy is intentional - same as the suite.
-  **Exception, `vulnerability-assessment.html` (Oct. 13, 2026):** one sticky navy band about 56 px tall holding the
-  logo, title, hazard tabs, a Draft chip (the tab's banner text is its tooltip), a How to use button
-  (native `<dialog>`), and Pages. The map fills the first screen; the tab's lead sits at the top
+- **Connecting Tahoe brand on every page (Dec. 22, 2026).** The site carries the Connecting Tahoe
+  sub-brand, not the agency navy: follow the `trpa-connecting-tahoe-brand` skill (token source
+  `tools/assets/trpa-tokens.css`, `data-brand="connecting-tahoe"` on `body`; reference build is the
+  `trpa-agency/TSMO` site). Each page keeps its tokens inline in `:root`: `--ct-teal` `#044554`
+  (headings, table headers, dark panel heads), `--ct-blue-text` `#2273A3` (links, buttons, chips;
+  hover `#1B5E86`), `--ct-blue` `#2B94D1` (fills and accents only, 3.4:1), `--ct-red` `#BA5B53` and
+  `--ct-red-text` `#A7524B` (the "next" markers, proposal tags, the Draft pill), `--ct-gold` `#E4CB3F`
+  (fills and the focus ring), `--ct-mist` `#BFDDEE`, `--ct-blue-light` `#E6F2F9`. Body text is
+  `#2B5561`, gray text `#5A6C73`, borders `#DCE3E6`, page tint `#F3F7F8`; section `h2`s are weight 800.
+  Notices (draft banners, notes) are the warning tint `#FAF6DC` with a gold edge. AG Grid and static
+  table headers are teal (`--ag-header-background-color: var(--ct-teal)`). **Data colors did not
+  change:** vulnerability classes, the criticality ramp, hazard, status, and category colors, map
+  symbols, and legend swatches still use the agency palette (the `--trpa-*` tokens that remain are
+  data colors), kept in step with `print-maps/layers.yaml`. Do not reintroduce `#003B71` or `#0072CE`
+  as page chrome.
+- **Page header: white, Connecting Tahoe logo first, TRPA logo last.** The Connecting Tahoe logo has
+  dark lettering, so no page uses a dark header bar. Inside `header.app-header`, a centered
+  `.header-content` (max-width = the page's `main`) holds, left to right: the Connecting Tahoe logo
+  (`html/connecting-tahoe-logo.png`, 62 px tall, links to the home page), a `.header-text` block
+  (`.agency` eyebrow reading "Connecting Tahoe" in blue + teal `h1` + gray `.header-sub`), the meta
+  cluster (version chip, the staff padlock, the Pages menu; no separate Home link), and the TRPA
+  color logo (`html/trpa-logo.png`, dark lettering, 46 px, after a hairline, links to `trpa.gov`).
+  The header is about 80 px tall with a hairline and a faint teal shadow. On phones (700 px and
+  under) both logos stay, smaller, on one row with the menu, and the title drops to its own row.
+  `html/trpa-logo-color.png` (white lettering) is for dark bars only and is no longer used by any
+  served page.
+  **Exception, `vulnerability-assessment.html` (Oct. 13, 2026; white since Dec. 22):** one sticky white band about 76 px tall holding the
+  Connecting Tahoe logo, title, hazard tabs (on their own row under the band at 1320 px and narrower), a Draft chip (the tab's banner text is its tooltip), a How to use button
+  (native `<dialog>`), Pages, and the TRPA logo. The map fills the first screen; the tab's lead sits at the top
   of the map panel. The panel folds to a slim strip and resizes by dragging its edge (width and
-  fold state kept in localStorage); its navy head shows the tab name and is shared with the
+  fold state kept in localStorage); its teal head shows the tab name and is shared with the
   full-screen floating panel. Culverts draw only at 1:120,000 and closer on Overview, Landslide,
   and Debris flow (`CULVERT_MIN_SCALE`); Flooding shows them at every scale. A culvert click draws
   its drainage area on every tab with culverts (`culvertDrainage`).
@@ -226,16 +240,17 @@ PROTECT/
   the grid's `pairs` array in the HTML and the markdown table. The 32-element data inventory lives in
   the HTML and `PROTECT_DataModel_Inventory.xlsx`, not in the markdown.
 - **Accessibility (WCAG 2.1 AA pass on the public pages, Dec. 21, 2026).** Every public page has a
-  Skip to content link, a `main` landmark, and one `:focus-visible` ring (TRPA Blue, white on the navy
-  bars, blue again inside the white Pages menu); never add `outline:none`. A tip is the `tip()` helper's
+  Skip to content link, a `main` landmark, and one `:focus-visible` ring (the Connecting Tahoe ring since Dec. 22: a 3 px gold outline with a 2 px teal
+  band, `box-shadow ... !important` so cards and buttons with their own shadows keep the band; it shows on
+  white and on teal, and the map draws it inside its edge from `map-keys.js`); never add `outline:none`. A tip is the `tip()` helper's
   `<button class="i">` named "More information", with its text in a hidden span (`aria-describedby`) and
   in `data-tip` for the hover box; keep it outside any `<label>` (a switch row is `div.lyr > label` plus
   the tip). Button groups that toggle carry `aria-pressed`, Plotly charts get `role="img"` and an
   `aria-label` from `chartAlt()`, and a grid whose rows do something on click does the same on Enter
   (`onCellKeyDown`; do not set `suppressCellFocus`). The switch off-state track is `#76808c` (3:1 on
   white). The 12 gated draft pages had the same pass the same day. Brand colors used as small text
-  fail on white and on their own tints (TRPA Orange is 2.96:1): use the text shades (`#A55418` orange,
-  `#0067BA` blue, `#6F5F7D` purple, `#8C6200` earth) and keep the brand color for fills, borders, and
+  fail on white and on their own tints (TRPA Orange is 2.96:1, Connecting Tahoe Blue 3.35:1): for data
+  colors use the text shades (`#A55418` orange, `#0067BA` blue, `#6F5F7D` purple, `#8C6200` earth) and keep the brand color for fills, borders, and
   tints. `colorCell()` does this with the `ink()` helper. A Calcite switch, select, or slider needs its
   own `label` (slider: `min-label`, `max-label`); a wrapping `<label>` does not name it.
 - **Map clicks from the keyboard (`html/map-keys.js`, Dec. 21, 2026).** Every page with a map loads

@@ -58,48 +58,52 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Connecting Tahoe palette (TRPA design system, tools repo assets/trpa-tokens.css, data-brand="connecting-tahoe").
+       The --trpa-* colors that remain are data colors. */
     :root{
-      --trpa-blue:#0072CE;--trpa-navy:#003B71;--trpa-earth:#B47E00;--trpa-forest:#4A6118;
-      --trpa-brick:#9C3E27;--trpa-orange:#E87722;--trpa-purple:#7B6A8A;--trpa-ice:#B4CBE8;
-      --gray-text:#5a6577;--gray-border:#DDDDDD;--page-bg:#f4f6f9;--white:#fff;
+      --ct-blue:#2B94D1;--ct-blue-text:#2273A3;--ct-teal:#044554;--ct-red:#BA5B53;--ct-red-text:#A7524B;--ct-gold:#E4CB3F;--ct-blue-light:#E6F2F9;--trpa-earth:#B47E00;--trpa-forest:#4A6118;
+      --trpa-brick:#9C3E27;--trpa-orange:#E87722;--trpa-purple:#7B6A8A;--ct-mist:#BFDDEE;
+      --gray-text:#5A6C73;--gray-border:#DCE3E6;--page-bg:#F3F7F8;--white:#fff;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--trpa-navy);background:var(--page-bg);line-height:1.55;}
-    header.app-header{background:var(--trpa-navy);color:#fff;}
+    h1,h2,h3,h4,h5{color:#044554;} h2{font-weight:800;}   /* headings teal (section headings at 800), body text one step lighter */
+    .fs-head :is(h1,h2,h3,h4,h5),dialog .hd :is(h1,h2,h3,h4,h5),dialog .dh :is(h1,h2,h3,h4,h5){color:inherit;}   /* white on the teal heads */
+    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#2B5561;background:var(--page-bg);line-height:1.55;}
+    header.app-header{background:#fff;border-bottom:1px solid #DCE3E6;box-shadow:0 1px 6px rgba(4,69,84,.08);color:var(--ct-teal);}
     .header-content{max-width:1320px;margin:0 auto;width:100%;padding:.85rem 1.6rem .9rem;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;}
     .header-logo{flex-shrink:0;display:inline-block;line-height:0;}
     .header-logo img{height:50px;width:auto;display:block;}
     .header-text{flex:1;min-width:0;}
-    header.app-header .agency{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--trpa-ice);margin-bottom:3px;}
+    header.app-header .agency{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ct-blue-text);margin-bottom:3px;}
     header.app-header h1{font-size:1.3rem;font-weight:700;line-height:1.2;letter-spacing:-.01em;}
-    header.app-header .header-sub{font-size:.82rem;color:var(--trpa-ice);margin-top:3px;opacity:.95;}
+    header.app-header .header-sub{font-size:.82rem;color:#5A6C73;margin-top:3px;opacity:.95;}
     header.app-header .right{flex-shrink:0;display:flex;align-items:center;gap:.9rem;font-size:.78rem;flex-wrap:wrap;}
-    header.app-header .chip{background:var(--trpa-blue);color:#fff;font-weight:700;padding:.18rem .55rem;border-radius:999px;font-size:.7rem;}
-    header.app-header a{color:var(--trpa-ice);text-decoration:none;font-weight:600;white-space:nowrap;}
-    header.app-header a:hover{color:#fff;}
+    header.app-header .chip{background:var(--ct-blue-text);color:#fff;font-weight:700;padding:.18rem .55rem;border-radius:999px;font-size:.7rem;}
+    header.app-header a{color:var(--ct-blue-text);text-decoration:none;font-weight:600;white-space:nowrap;}
+    header.app-header a:hover{color:var(--ct-teal);}
     /* site nav: five groups */
     .sitenav{background:#fff;border-bottom:1px solid var(--gray-border);}
     .sitenav .inner{max-width:1320px;margin:0 auto;padding:.35rem 1.6rem;display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.78rem;}
     .sitenav .g{display:flex;gap:.5rem;align-items:baseline;}
     .sitenav .g b{color:var(--gray-text);font-weight:600;text-transform:uppercase;font-size:.66rem;letter-spacing:.06em;}
-    .sitenav a{color:var(--trpa-navy);text-decoration:none;font-weight:600;}
-    .sitenav a:hover{color:var(--trpa-blue);}
-    .sitenav a.on{color:var(--trpa-blue);}
+    .sitenav a{color:var(--ct-teal);text-decoration:none;font-weight:600;}
+    .sitenav a:hover{color:var(--ct-blue-text);}
+    .sitenav a.on{color:var(--ct-blue-text);}
     /* results tabs */
     .tabs{background:#fff;border-bottom:1px solid var(--gray-border);}
     .tabs .inner{max-width:1320px;margin:0 auto;padding:0 1.6rem;display:flex;gap:.2rem;flex-wrap:wrap;}
     .tabs a{display:inline-block;padding:.6rem .9rem;font-size:.84rem;font-weight:600;color:var(--gray-text);text-decoration:none;border-bottom:3px solid transparent;}
-    .tabs a:hover{color:var(--trpa-navy);}
-    .tabs a.on{color:var(--trpa-navy);border-bottom-color:var(--trpa-blue);}
+    .tabs a:hover{color:var(--ct-teal);}
+    .tabs a.on{color:var(--ct-teal);border-bottom-color:var(--ct-blue-text);}
     .tabs a.soon{opacity:.55;}
     main{max-width:1320px;margin:0 auto;padding:1.1rem 1.6rem 1rem;}
     .lead{font-size:.9rem;color:var(--gray-text);max-width:95ch;margin-bottom:.8rem;}
-    h2.sec{font-size:1.05rem;font-weight:700;margin:1.4rem 0 .7rem;padding-bottom:.3rem;border-bottom:2px solid var(--trpa-ice);}
-    .banner{background:#fff8ec;border:1px solid #f0d9b0;border-left:4px solid var(--trpa-orange);border-radius:6px;padding:.6rem .9rem;font-size:.82rem;margin-bottom:1rem;}
+    h2.sec{font-size:1.05rem;font-weight:800;margin:1.4rem 0 .7rem;padding-bottom:.3rem;border-bottom:2px solid var(--ct-mist);}
+    .banner{background:#FAF6DC;border:1px solid #EADF9A;border-left:4px solid var(--ct-gold);border-radius:6px;padding:.6rem .9rem;font-size:.82rem;margin-bottom:1rem;}
     .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin-bottom:.4rem;}
-    .kpi{background:#fff;border:1px solid var(--gray-border);border-top:3px solid var(--trpa-blue);border-radius:6px;padding:.6rem .8rem;}
+    .kpi{background:#fff;border:1px solid var(--gray-border);border-top:3px solid var(--ct-blue-text);border-radius:6px;padding:.6rem .8rem;}
     .kpi .v{font-size:1.45rem;font-weight:700;line-height:1.1;}
     .kpi .l{font-size:.72rem;color:var(--gray-text);margin-top:.15rem;}
     .map-wrap{display:flex;border:1px solid var(--gray-border);border-radius:8px;overflow:hidden;background:#fff;}
@@ -109,7 +113,7 @@
     .layer-panel .lyr label{display:flex;align-items:center;gap:.5rem;min-width:0;cursor:pointer;}
     .layer-panel .grp{margin-top:1rem;border-top:1px solid #eef0f3;padding-top:.7rem;}
     .layer-panel .note{font-size:.74rem;color:var(--gray-text);margin:.2rem 0 .6rem;}
-    .lg-row{display:flex;align-items:center;gap:.45rem;font-size:.74rem;color:var(--trpa-navy);margin-top:.35rem;}
+    .lg-row{display:flex;align-items:center;gap:.45rem;font-size:.74rem;color:var(--ct-teal);margin-top:.35rem;}
     .lg-line{flex:0 0 22px;height:4px;border-radius:2px;display:inline-block;}
     .lg-dot{flex:0 0 14px;height:14px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #9aa5b1;display:inline-block;}
     .lg-sq{flex:0 0 12px;height:12px;border:1px solid #fff;box-shadow:0 0 0 1px #9aa5b1;display:inline-block;}
@@ -117,40 +121,40 @@
     .sub-lg{margin-left:1.9rem}
     .sw{appearance:none;-webkit-appearance:none;width:30px;height:16px;border-radius:999px;background:#76808c;position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;}
     .sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.25);}
-    .sw:checked{background:var(--trpa-blue);} .sw:checked::after{left:16px;}
-    .btn{font:600 .8rem 'Open Sans',sans-serif;color:var(--trpa-blue);background:#fff;border:1px solid var(--trpa-blue);border-radius:6px;padding:.4rem .8rem;cursor:pointer;}
-    .btn:hover{background:var(--trpa-blue);color:#fff;}
+    .sw:checked{background:var(--ct-blue-text);} .sw:checked::after{left:16px;}
+    .btn{font:600 .8rem 'Open Sans',sans-serif;color:var(--ct-blue-text);background:#fff;border:1px solid var(--ct-blue-text);border-radius:6px;padding:.4rem .8rem;cursor:pointer;}
+    .btn:hover{background:var(--ct-blue-text);color:#fff;}
     details.block{background:#fff;border:1px solid var(--gray-border);border-radius:8px;padding:.5rem .9rem;margin-top:1.2rem;}
     details.block summary{font-size:.9rem;font-weight:700;cursor:pointer;padding:.3rem 0;list-style:none;display:flex;align-items:center;gap:.5rem;}
-    details.block summary::before{content:"";width:0;height:0;border-left:6px solid var(--trpa-blue);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s;}
+    details.block summary::before{content:"";width:0;height:0;border-left:6px solid var(--ct-blue-text);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s;}
     details.block[open] summary::before{transform:rotate(90deg);}
     details.block .notes{margin:.4rem 0 .5rem;}
     .cb{display:flex;flex-wrap:wrap;gap:.3rem;margin:.1rem 0 .5rem;}
-    .cb button{font:600 .74rem 'Open Sans',sans-serif;color:var(--trpa-navy);background:#fff;border:1px solid var(--gray-border);border-radius:999px;padding:.22rem .6rem;cursor:pointer;}
-    .cb button:hover{border-color:var(--trpa-blue);}
-    .cb button.on{background:var(--trpa-navy);border-color:var(--trpa-navy);color:#fff;}
+    .cb button{font:600 .74rem 'Open Sans',sans-serif;color:var(--ct-teal);background:#fff;border:1px solid var(--gray-border);border-radius:999px;padding:.22rem .6rem;cursor:pointer;}
+    .cb button:hover{border-color:var(--ct-blue-text);}
+    .cb button.on{background:var(--ct-teal);border-color:var(--ct-teal);color:#fff;}
     #map-view{flex:1;height:640px;}
     .charts{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
     .chart{background:#fff;border:1px solid var(--gray-border);border-radius:8px;padding:.6rem .6rem .2rem;min-height:340px;}
     .chart h3{font-size:.85rem;font-weight:700;margin:.2rem .4rem .1rem;}
     .chart .sub{font-size:.72rem;color:var(--gray-text);margin:0 .4rem .3rem;}
     .toolbar{display:flex;gap:.6rem;align-items:center;margin-bottom:.5rem;flex-wrap:wrap;}
-    .qf{flex:1;min-width:200px;padding:.45rem .7rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.84rem;color:var(--trpa-navy);}
+    .qf{flex:1;min-width:200px;padding:.45rem .7rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.84rem;color:var(--ct-teal);}
     .grid-wrap{width:100%;height:480px;}
-    .ag-theme-quartz{--ag-header-background-color:var(--trpa-navy);--ag-header-foreground-color:#fff;
+    .ag-theme-quartz{--ag-header-background-color:var(--ct-teal);--ag-header-foreground-color:#fff;
       --ag-font-family:'Open Sans',sans-serif;--ag-font-size:12.5px;--ag-borders:none;--ag-row-border-color:#eef0f3;}
     .notes{font-size:.82rem;color:var(--gray-text);max-width:100ch;}
     .notes li{margin:.25rem 0 .25rem 1.1rem;}
     .empty{background:#fff;border:1px dashed var(--gray-border);border-radius:8px;padding:1.2rem;font-size:.86rem;color:var(--gray-text);margin:.6rem 0;}
     footer.app-footer{max-width:1320px;margin:0 auto;padding:1.1rem 1.6rem 2.4rem;border-top:1px solid var(--gray-border);color:var(--gray-text);font-size:.8rem;}
     footer.app-footer code{background:#eef1f5;padding:1px 5px;border-radius:3px;}
-    footer.app-footer a{color:var(--trpa-blue);font-weight:600;}
+    footer.app-footer a{color:var(--ct-blue-text);font-weight:600;}
     .i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;
-       background:var(--trpa-ice);color:var(--trpa-navy);font-size:.6rem;font-weight:700;font-style:normal;
+       background:var(--ct-mist);color:var(--ct-teal);font-size:.6rem;font-weight:700;font-style:normal;
        cursor:help;position:relative;flex-shrink:0;vertical-align:1px;margin-left:.3rem;}
-    .i:hover,.i:focus{background:var(--trpa-blue);color:#fff;}
+    .i:hover,.i:focus{background:var(--ct-blue-text);color:#fff;}
     .i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
-      background:var(--trpa-navy);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
+      background:var(--ct-teal);color:#fff;padding:.55rem .75rem;border-radius:6px;font-size:.75rem;font-weight:400;
       font-style:normal;line-height:1.45;width:max-content;max-width:min(300px,calc(100vw - 2rem));text-align:left;white-space:normal;
       display:none;opacity:0;visibility:hidden;transition:opacity .12s;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.22);pointer-events:none;}
     .i:hover::after,.i:focus::after{display:block;opacity:1;visibility:visible;}
@@ -165,29 +169,44 @@
       /* full screen map: the panel beside the map floats over it as a collapsible legend (same controls) */
     .fs-on{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#fff;display:block!important;z-index:1000;}
     .fs-on .fs-map{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;border-radius:0!important;}
-    .fs-on .fs-panel{position:absolute!important;top:12px;left:60px;z-index:20;display:block!important;flex:none!important;width:320px!important;max-width:calc(100% - 76px);height:auto!important;max-height:calc(100% - 120px)!important;overflow-y:auto!important;padding:0 .9rem .9rem!important;background:#fff;border:1px solid #DDDDDD!important;border-radius:8px;box-shadow:0 4px 18px rgba(0,43,85,.25);}
+    .fs-on .fs-panel{position:absolute!important;top:12px;left:60px;z-index:20;display:block!important;flex:none!important;width:320px!important;max-width:calc(100% - 76px);height:auto!important;max-height:calc(100% - 120px)!important;overflow-y:auto!important;padding:0 .9rem .9rem!important;background:#fff;border:1px solid #DCE3E6!important;border-radius:8px;box-shadow:0 4px 18px rgba(3,50,61,.25);}
     .fs-on .fs-hide{display:none!important;}
     .fs-head{display:none;}
     .fs-adopt{display:none;}
-    .fs-on .fs-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;margin:0 -.9rem .7rem;padding:.45rem .6rem .45rem .9rem;background:#003B71;color:#fff;font:600 .82rem 'Open Sans',sans-serif;letter-spacing:.03em;}
+    .fs-on .fs-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;margin:0 -.9rem .7rem;padding:.45rem .6rem .45rem .9rem;background:#044554;color:#fff;font:600 .82rem 'Open Sans',sans-serif;letter-spacing:.03em;}
     .fs-head button{border:0;background:transparent;color:#fff;font-size:1.05rem;line-height:1;cursor:pointer;padding:0 .3rem;}
     .fs-on .fs-panel.fs-min{padding-bottom:0!important;overflow:hidden!important;}
     .fs-on .fs-panel.fs-min .fs-head{margin-bottom:0;}
     .fs-on .fs-panel.fs-min > :not(.fs-head){display:none!important;}
-    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
-    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
-    .app-header :focus-visible,.dashboard-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
-    details.pages .menu :focus-visible{outline-color:#0072CE;}
-    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring. Dec. 2026: the Connecting Tahoe ring, gold with a teal band, which shows on white and on teal */
+    :focus-visible{outline:3px solid #E4CB3F;outline-offset:2px;box-shadow:0 0 0 2px #044554 !important;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#044554;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(3,50,61,.3);}
     .skip:focus{left:.5rem;}
-    main:focus,[role=main]:focus{outline:none;}
+    main:focus,[role=main]:focus{outline:none;box-shadow:none !important;}
     /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
     button.i{border:0;padding:0;font-family:inherit;line-height:1;}
     button.i::before{content:"";position:absolute;inset:-5px;}
     .i.tip-off::after{display:none!important;}
+    /* Connecting Tahoe header (Dec. 2026, TRPA design system): a white bar with the Connecting Tahoe logo first
+       and the TRPA logo last, after a hairline. The Connecting Tahoe logo has dark lettering: keep it off dark bars. */
+    header.app-header .header-content,.dashboard-header{padding-top:.4rem;padding-bottom:.4rem;}
+    .header-logo.program img{height:62px;}
+    .header-logo.agency-logo{padding-left:1rem;border-left:1px solid #DCE3E6;}
+    .header-logo.agency-logo img{height:46px;}
+    .app-header .agency,.dashboard-header .agency{font-weight:700;}
+    header.app-header .header-meta,header.app-header .right{flex-basis:auto;}   /* the menu cluster stays beside the TRPA logo when the row wraps */
+    @media (max-width:700px){   /* phones: both logos and the menu on one row, the title on its own row under them */
+      header.app-header .header-content,.dashboard-header{flex-wrap:wrap;row-gap:.1rem;}
+      .header-logo.program{margin-right:auto;}
+      .header-logo.program img{height:44px;}
+      .header-logo.agency-logo{padding-left:.6rem;}
+      .header-logo.agency-logo img{height:32px;}
+      header.app-header .header-text,.dashboard-header .header-text{order:5;flex:1 0 100%;}
+    }
+    @media print{ .header-logo.program img,.header-logo.agency-logo img{height:26pt;} }
   </style>
 </head>
-<body>
+<body data-brand="connecting-tahoe">
   <a class="skip" href="#main">Skip to content</a>
   <script>
     // text alternative for every Plotly chart: one image named by its heading, traces, and values
@@ -211,9 +230,9 @@
 
   <header class="app-header">
     <div class="header-content">
-      <a class="header-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo-color.png" alt="TRPA" /></a>
+      <a class="header-logo program" href="../index.html"><img src="connecting-tahoe-logo.png" alt="Connecting Tahoe home" /></a>
       <div class="header-text">
-        <div class="agency">Tahoe Regional Planning Agency</div>
+        <div class="agency">Connecting Tahoe</div>
         <h1>Vulnerability Assessment</h1>
         <div class="header-sub">PROTECT Task 3.2 &middot; Draft vulnerability assessment results, simple view</div>
       </div>
@@ -221,6 +240,7 @@
         <span class="chip">v0.2 draft</span>
         <a href="index.html">Home</a>
       </div>
+      <a class="header-logo agency-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo.png" alt="Tahoe Regional Planning Agency" /></a>
     </div>
   </header>
   <nav class="sitenav" aria-label="Site"><div class="inner">
@@ -321,7 +341,7 @@
     const summary = () => getJSON(BASE + "summary.json").catch(() => ({}));
 
     // ---------- chart helpers ----------
-    const LAYOUT = {font:{family:"Open Sans",size:11,color:"#003B71"}, hovermode:"x unified", paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)"};
+    const LAYOUT = {font:{family:"Open Sans",size:11,color:"#2B5561"}, hovermode:"x unified", paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)"};
     function barBands(div, bands, miles, counts, colors, xTitle, yTitle){
       Plotly.newPlot(div, [{type:"bar", x:bands, y:bands.map(b => miles[b] || 0), marker:{color:bands.map(b => colors[b])},
         customdata:bands.map(b => counts[b] || 0), hovertemplate:"%{y:.1f} " + yTitle + " (%{customdata} segments)<extra></extra>"}],
@@ -411,7 +431,7 @@
       note(s){ return "Generated " + (s.generated || "") + ". Class breaks: Low under 1, Medium 1 to under 2, High 2 and over; wildfire Low under 1.5, Medium 1.5 to 2, High over 2; debris flow Low under 1.5, Medium 1.5 to under 2, High 2 and over. Criticality class from percentile breaks 25, 50, 75 (provisional)."; },
       emptyText:"Vulnerability results have not been published yet. The hazard tabs show exposure.",
       colorBy:[
-        {value:"prio", label:"Priority", renderer:{roads:priorityRenderer("V_class", false), paths:priorityRenderer("V_class", true)}, legend:legendRows(VC_LEG.slice(0,3), "lg-line") + `<div class="lg-row"><span class="lg-line" style="background:#5a6577;height:1px"></span> thin: lowest criticality quarter</div><div class="lg-row"><span class="lg-line" style="background:#5a6577;height:5px"></span> thick: top criticality quarter</div>`,
+        {value:"prio", label:"Priority", renderer:{roads:priorityRenderer("V_class", false), paths:priorityRenderer("V_class", true)}, legend:legendRows(VC_LEG.slice(0,3), "lg-line") + `<div class="lg-row"><span class="lg-line" style="background:#5A6C73;height:1px"></span> thin: lowest criticality quarter</div><div class="lg-row"><span class="lg-line" style="background:#5A6C73;height:5px"></span> thick: top criticality quarter</div>`,
           note:"Color is the vulnerability class; line weight is how much the road matters to the network. Every road is shown; Hotspots only narrows the map to thick red.", noteTip:"Vulnerability class from the highest scored pair (debris flow included since decision 35). Criticality class: the criticality percentile cut into quarters."},
         {value:"crit", label:"Criticality", roadsOnly:true, field:{roads:"C_class"}, legend:legendRows([[CRIT_RAMP[3],"3: top quarter (most critical)"],[CRIT_RAMP[2],"2"],[CRIT_RAMP[1],"1"],[CRIT_RAMP[0],"0: lowest quarter"]], "lg-line"), note:"Criticality from the Criticality Assessment at its default weights, cut into quarters at the 25th, 50th and 75th percentiles, the same classes as the Criticality app. Other assets are hidden in this view and return with any other button."},
         {value:"FLR", label:"Flooding", field:{roads:"V_FLR_hist", paths:"V_FLAT_hist"}, legend:legendRows(VC_LEG, "lg-line")},
@@ -459,7 +479,7 @@
         async rows(){ return roadRows(null); },
         filterRows:(rows, on) => on ? rows.filter(r => r.V_class === "High" && r.C_class === 3) : rows, defaultFilter:false,
         cols:[{field:"name", headerName:"Road", minWidth:200, flex:1, filter:"agTextColumnFilter", valueFormatter:p=>p.value||"(unnamed)"}, {field:"class", headerName:"Type", width:110},
-          {field:"V_max", headerName:"Vulnerability", width:120, type:"numericColumn", sort:"desc", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const c=(p.data||{}).V_class; return c?{background:VC_COL[c], color:c==="Low"?"#003B71":"#fff", fontWeight:600}:{};}},
+          {field:"V_max", headerName:"Vulnerability", width:120, type:"numericColumn", sort:"desc", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const c=(p.data||{}).V_class; return c?{background:VC_COL[c], color:c==="Low"?"#044554":"#fff", fontWeight:600}:{};}},
           {field:"V_max_pair", headerName:"Set by", width:90}, {field:"V_FLR_hist", headerName:"Flood", width:85, type:"numericColumn", valueFormatter:p=>fmt(p.value,2)},
           {field:"V_WFR_hist", headerName:"Wildfire", width:90, type:"numericColumn", valueFormatter:p=>fmt(p.value,2)}, {field:"V_LSR_hist", headerName:"Landslide", width:95, type:"numericColumn", valueFormatter:p=>fmt(p.value,2)},
           {field:"V_DFR_hist", headerName:"Debris flow", width:105, type:"numericColumn", valueFormatter:p=>fmt(p.value,2)}, {field:"V_AVR_hist", headerName:"Avalanche", width:95, type:"numericColumn", valueFormatter:p=>fmt(p.value,2)},
@@ -565,9 +585,9 @@
         cols:[{field:"culvert_id", headerName:"Culvert", minWidth:190, flex:1, filter:"agTextColumnFilter"}, {field:"jurisdiction", headerName:"Jurisdiction", width:150, filter:"agTextColumnFilter"}, {field:"road_name", headerName:"Road", width:150, filter:"agTextColumnFilter", valueFormatter:p=>p.value||"-"},
           {field:"crossing_id", headerName:"Crossing", width:100}, {field:"d_eq_in", headerName:"Dia (in)", width:95, type:"numericColumn", valueFormatter:p=>fmt(p.value,1)}, {field:"contrib_area_ac", headerName:"Basin (ac)", width:105, type:"numericColumn", valueFormatter:p=>fmt(p.value,1)},
           {field:"q_event_100_cfs", headerName:"Q100 (cfs)", width:105, type:"numericColumn", valueFormatter:p=>fmt(p.value,1)}, {field:"q_cap_crossing_cfs", headerName:"Qcap (cfs)", width:105, type:"numericColumn", valueFormatter:p=>fmt(p.value,1)},
-          {field:"load_ratio_100", headerName:"Storm / capacity", width:125, type:"numericColumn", sort:"desc", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const v=p.value; if(v==null) return {}; const c = v>=4?COL.brick: v>=2?COL.orange: v>=1?COL.peach: null; return c ? {background:c, color: v>=2?"#fff":"#003B71", fontWeight:600} : {};}},
-          {field:"E_FLC_hist", headerName:"Flood E", width:90, type:"numericColumn", valueFormatter:p=>fmt(p.value,0), cellStyle:p=>{const m={3:COL.navy,2:COL.blue,1:COL.ice}; const c=m[p.value]; return c?{background:c,color:p.value>=2?"#fff":"#003B71",fontWeight:600}:{};}},
-          {field:"V_FLC_hist", headerName:"Vulnerability", width:120, type:"numericColumn", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const c=vClassOf(p.value); return c?{background:VC_COL[c], color:c==="Low"?"#003B71":"#fff", fontWeight:600}:{};}},
+          {field:"load_ratio_100", headerName:"Storm / capacity", width:125, type:"numericColumn", sort:"desc", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const v=p.value; if(v==null) return {}; const c = v>=4?COL.brick: v>=2?COL.orange: v>=1?COL.peach: null; return c ? {background:c, color: v>=2?"#fff":"#044554", fontWeight:600} : {};}},
+          {field:"E_FLC_hist", headerName:"Flood E", width:90, type:"numericColumn", valueFormatter:p=>fmt(p.value,0), cellStyle:p=>{const m={3:COL.navy,2:COL.blue,1:COL.ice}; const c=m[p.value]; return c?{background:c,color:p.value>=2?"#fff":"#044554",fontWeight:600}:{};}},
+          {field:"V_FLC_hist", headerName:"Vulnerability", width:120, type:"numericColumn", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const c=vClassOf(p.value); return c?{background:VC_COL[c], color:c==="Low"?"#044554":"#fff", fontWeight:600}:{};}},
           {field:"S_source", headerName:"Sensitivity data", width:130, valueFormatter:p=>p.value||"-"}, {field:"cond_class", headerName:"Cond.", width:85, valueFormatter:p=>p.value==null?"-":p.value}, {field:"flags", headerName:"Flags", width:200, filter:"agTextColumnFilter"}, {field:"q_method", headerName:"Q method", width:135}]},
       notes:["<b>Watershed.</b> Drainage area to each culvert from the 2 m lidar DEM, with the road fill cut through every culvert so creeks pass where they should.",
         "<b>Flow.</b> The 100-year storm from NOAA Atlas 14 and the land cover; basins over 1 sq mi use the USGS regional equations.",
@@ -638,10 +658,10 @@
         {title:"Exposure class by road type", sub:"Share of each road type's miles in each class", async draw(div){ const rows = await roadRows("wildfire"); stackedShare(div, topTypes(rows), ["Low", "Medium", "High"], EC_COL, rows, r => r.class || "unknown", r => wfClassOf(r.E_WFR_hist || 0), r => r.miles, "percent of miles", "miles"); }}],
       table:{title:"Road table", lead:"One row per scored road segment.", exportName:"PROTECT_wildfire_roads.csv", rows:() => roadRows("wildfire"),
         cols:[{field:"name", headerName:"Road", minWidth:200, flex:1, filter:"agTextColumnFilter", valueFormatter:p=>p.value||"(unnamed)"}, {field:"class", headerName:"Type", width:120, filter:"agTextColumnFilter", valueFormatter:p=>p.value||"-"}, {field:"src_objectid", headerName:"Segment", width:100},
-          {field:"E_WFR_hist", headerName:"Exposure", width:100, type:"numericColumn", sort:"desc", valueFormatter:p=>fmt(p.value,1), cellStyle:p=>{const c=wfClassOf(p.value); return c?{background:EC_COL[c], color:(c==="High"||c==="Medium")?"#fff":"#003B71", fontWeight:600}:{};}},
-          {field:"E_WFR_e1", headerName:"Likelihood", width:105, type:"numericColumn", valueFormatter:p=>fmt(p.value,0), cellStyle:p=>({background:clsCol4(p.value), color:Math.round(p.value)>=2?"#fff":"#003B71", fontWeight:600})},
-          {field:"E_WFR_e2", headerName:"Severity", width:105, type:"numericColumn", valueFormatter:p=>fmt(p.value,0), cellStyle:p=>({background:clsCol4(p.value), color:Math.round(p.value)>=2?"#fff":"#003B71", fontWeight:600})},
-          {field:"V_WFR_hist", headerName:"Vulnerability", width:120, type:"numericColumn", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const c=wfClassOf(p.value); return c && c !== "None"?{background:EC_COL[c], color:c==="Low"?"#003B71":"#fff", fontWeight:600}:{};}},
+          {field:"E_WFR_hist", headerName:"Exposure", width:100, type:"numericColumn", sort:"desc", valueFormatter:p=>fmt(p.value,1), cellStyle:p=>{const c=wfClassOf(p.value); return c?{background:EC_COL[c], color:(c==="High"||c==="Medium")?"#fff":"#044554", fontWeight:600}:{};}},
+          {field:"E_WFR_e1", headerName:"Likelihood", width:105, type:"numericColumn", valueFormatter:p=>fmt(p.value,0), cellStyle:p=>({background:clsCol4(p.value), color:Math.round(p.value)>=2?"#fff":"#044554", fontWeight:600})},
+          {field:"E_WFR_e2", headerName:"Severity", width:105, type:"numericColumn", valueFormatter:p=>fmt(p.value,0), cellStyle:p=>({background:clsCol4(p.value), color:Math.round(p.value)>=2?"#fff":"#044554", fontWeight:600})},
+          {field:"V_WFR_hist", headerName:"Vulnerability", width:120, type:"numericColumn", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const c=wfClassOf(p.value); return c && c !== "None"?{background:EC_COL[c], color:c==="Low"?"#044554":"#fff", fontWeight:600}:{};}},
           {field:"len_pct_c1", headerName:"Length in class 1 (%)", width:150, type:"numericColumn", valueFormatter:p=>fmt(p.value,0)}, {field:"len_pct_c2", headerName:"in class 2 (%)", width:120, type:"numericColumn", valueFormatter:p=>fmt(p.value,0)}, {field:"len_pct_c3", headerName:"in class 3 (%)", width:120, type:"numericColumn", valueFormatter:p=>fmt(p.value,0)},
           {field:"miles", headerName:"Miles", width:90, type:"numericColumn", valueFormatter:p=>fmt(p.value,2)}]},
       notes:["<b>Likelihood (E1).</b> Annual burn probability from the Sierra Nevada Regional Resource Kit (Pyrologix 2022, 30 m), classed on the draft's breaks: under 0.5 percent a year is 1, 0.5 to 1 percent is 2, over 1 percent is 3.",
@@ -688,8 +708,8 @@
           stackedShare(div, [...new Set(rows.map(r => r.jurisdiction))].sort(), ["0","1","2","3"], {"0":COL.gray,"1":COL.ice,"2":COL.orange,"3":COL.brick}, rows, r => r.jurisdiction, r => String(Math.round(r.E_LSC_e1)), r => 1, "percent of culverts", "culverts"); }}],
       table:{title:"Road table", lead:"One row per scored road segment. Culvert and bridge values are on the map and in the flooding tab's table.", exportName:"PROTECT_landslide_roads.csv", rows:() => roadRows("landslide"),
         cols:[{field:"name", headerName:"Road", minWidth:200, flex:1, filter:"agTextColumnFilter", valueFormatter:p=>p.value||"(unnamed)"}, {field:"class", headerName:"Type", width:120, filter:"agTextColumnFilter", valueFormatter:p=>p.value||"-"}, {field:"src_objectid", headerName:"Segment", width:100},
-          {field:"E_LSR_e1", headerName:"Class", width:90, type:"numericColumn", sort:"desc", valueFormatter:p=>fmt(p.value,0), cellStyle:p=>({background:lsCol(Math.round(p.value||0)), color:Math.round(p.value)>=2?"#fff":"#003B71", fontWeight:600})},
-          {field:"E_LSR_hist", headerName:"Exposure", width:95, type:"numericColumn", valueFormatter:p=>fmt(p.value,2)}, {field:"V_LSR_hist", headerName:"Vulnerability", width:120, type:"numericColumn", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const c=vClassOf(p.value); return c?{background:VC_COL[c], color:c==="Low"?"#003B71":"#fff", fontWeight:600}:{};}},
+          {field:"E_LSR_e1", headerName:"Class", width:90, type:"numericColumn", sort:"desc", valueFormatter:p=>fmt(p.value,0), cellStyle:p=>({background:lsCol(Math.round(p.value||0)), color:Math.round(p.value)>=2?"#fff":"#044554", fontWeight:600})},
+          {field:"E_LSR_hist", headerName:"Exposure", width:95, type:"numericColumn", valueFormatter:p=>fmt(p.value,2)}, {field:"V_LSR_hist", headerName:"Vulnerability", width:120, type:"numericColumn", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const c=vClassOf(p.value); return c?{background:VC_COL[c], color:c==="Low"?"#044554":"#fff", fontWeight:600}:{};}},
           {field:"len_pct_c1", headerName:"Length in class 1 (%)", width:150, type:"numericColumn", valueFormatter:p=>fmt(p.value,0)}, {field:"len_pct_c2", headerName:"in class 2 (%)", width:120, type:"numericColumn", valueFormatter:p=>fmt(p.value,0)}, {field:"len_pct_c3", headerName:"in class 3 (%)", width:120, type:"numericColumn", valueFormatter:p=>fmt(p.value,0)},
           {field:"miles", headerName:"Miles", width:90, type:"numericColumn", valueFormatter:p=>fmt(p.value,2)}]},
       notes:["<b>Susceptibility (E1).</b> The USGS 2024 susceptibility model (Mirus and others) gives, for each 90 m cell, the share of the ground that is landslide-prone from slope and relief. Over 80 percent scores 3, over 60 scores 2, over 40 scores 1 (decision 24).",
@@ -728,9 +748,9 @@
           stackedShare(div, [...new Set(rows.map(r => r.jurisdiction))].sort(), E_CLASSES, EC_COL, rows, r => r.jurisdiction, r => (r.E_DFC_hist || 0) < 0.1 ? "None" : dfClassOf(r.E_DFC_hist), r => 1, "percent of culverts", "culverts"); }}],
       table:{title:"Road table", lead:"One row per scored road segment.", exportName:"PROTECT_debris_flow_roads.csv", rows:() => roadRows("debris_flow"),
         cols:[{field:"name", headerName:"Road", minWidth:200, flex:1, filter:"agTextColumnFilter", valueFormatter:p=>p.value||"(unnamed)"}, {field:"class", headerName:"Type", width:120}, {field:"src_objectid", headerName:"Segment", width:100},
-          {field:"E_DFR_hist", headerName:"Exposure", width:95, type:"numericColumn", sort:"desc", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const c=dfClassOf(p.value); return c?{background:EC_COL[c], color:(c==="High"||c==="Medium")?"#fff":"#003B71", fontWeight:600}:{};}},
+          {field:"E_DFR_hist", headerName:"Exposure", width:95, type:"numericColumn", sort:"desc", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const c=dfClassOf(p.value); return c?{background:EC_COL[c], color:(c==="High"||c==="Medium")?"#fff":"#044554", fontWeight:600}:{};}},
           {field:"E_DFR_e1", headerName:"Slope", width:85, type:"numericColumn", valueFormatter:p=>fmt(p.value,1)}, {field:"E_DFR_e3", headerName:"Burn severity", width:115, type:"numericColumn", valueFormatter:p=>fmt(p.value,0)},
-          {field:"V_DFR_hist", headerName:"Vulnerability", width:120, type:"numericColumn", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const c=dfClassOf(p.value); return c?{background:VC_COL[c], color:c==="Low"?"#003B71":"#fff", fontWeight:600}:{};}},
+          {field:"V_DFR_hist", headerName:"Vulnerability", width:120, type:"numericColumn", valueFormatter:p=>fmt(p.value,2), cellStyle:p=>{const c=dfClassOf(p.value); return c?{background:VC_COL[c], color:c==="Low"?"#044554":"#fff", fontWeight:600}:{};}},
           {field:"miles", headerName:"Miles", width:90, type:"numericColumn", valueFormatter:p=>fmt(p.value,2)}]},
       notes:["<b>Slope (E1).</b> The mean slope of everything that drains to a cell, from the 2 m lidar DEM, aggregated to 30 m. Over 30 percent scores 3, 0 to 5 percent scores 0, in half-point steps. Cells draining more than 3 square miles score 0, so a road crossing a river reads the hillslope beside it rather than the river's basin-wide mean (decision 34).",
         "<b>Burn severity (E3).</b> The TRPA most-likely fire severity surface stands in for the contracted predicted soil burn severity (DF_option records this). Each asset takes the highest class covering at least a quarter of its drainage (culverts) or of the 300 ft around it (roads, bridges). Severity carries 0.6 of exposure, slope 0.4.",
@@ -767,7 +787,7 @@
           Plotly.newPlot(div, traces, Object.assign({}, LAYOUT, {barmode:"group", margin:{l:50,r:10,t:10,b:50}, legend:{orientation:"h", y:1.14}, yaxis:{title:"road miles", gridcolor:"#eef0f3"}}), {displayModeBar:false, responsive:true}); }}],
       table:{title:"Road table", lead:"One row per scored road segment. Every segment is scored; a High score off US-50, SR-89, SR-28, SR-207, or SR-431 is a finding to review with the state DOTs.", exportName:"PROTECT_avalanche_roads.csv", rows:() => roadRows("avalanche"),
         cols:[{field:"name", headerName:"Road", minWidth:200, flex:1, filter:"agTextColumnFilter", valueFormatter:p=>p.value||"(unnamed)"}, {field:"class", headerName:"Type", width:120}, {field:"src_objectid", headerName:"Segment", width:100},
-          {field:"E_AVR_hist", headerName:"Exposure", width:100, type:"numericColumn", sort:"desc", valueFormatter:p=>fmt(p.value,1), cellStyle:p=>{const c=eClassOf(p.value); return c?{background:EC_COL[c], color:(c==="High"||c==="Medium")?"#fff":"#003B71", fontWeight:600}:{};}},
+          {field:"E_AVR_hist", headerName:"Exposure", width:100, type:"numericColumn", sort:"desc", valueFormatter:p=>fmt(p.value,1), cellStyle:p=>{const c=eClassOf(p.value); return c?{background:EC_COL[c], color:(c==="High"||c==="Medium")?"#fff":"#044554", fontWeight:600}:{};}},
           {field:"av_tier", headerName:"Slope tier", width:100, type:"numericColumn"}, {field:"av_record", headerName:"Mapped zone", width:110, valueFormatter:p=>p.value==1?"yes":"no"}, {field:"uphill_ha", headerName:"Uphill ground (ha)", width:140, type:"numericColumn", valueFormatter:p=>fmt(p.value,1)},
           {field:"miles", headerName:"Miles", width:90, type:"numericColumn", valueFormatter:p=>fmt(p.value,2)}]},
       notes:["<b>Slope.</b> Slope in degrees from the lidar DEM at 10 m, in four tiers: under 25 degrees rarely releases, 35 to 45 is the prime release band, and over 50 sheds snow before it builds up. The segment takes the tier that covers the most ground above it within 1,000 ft (decision 17).",

@@ -17,82 +17,86 @@
   <!-- Open Sans (TRPA web font) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
+    /* Connecting Tahoe palette (TRPA design system, tools repo assets/trpa-tokens.css, data-brand="connecting-tahoe").
+       The --trpa-* colors that remain are data colors. */
     :root {
-      --trpa-blue:#0072CE; --trpa-navy:#003B71; --trpa-earth:#B47E00; --trpa-forest:#4A6118;
+      --ct-blue:#2B94D1;--ct-blue-text:#2273A3; --ct-teal:#044554;--ct-red:#BA5B53;--ct-red-text:#A7524B;--ct-gold:#E4CB3F;--ct-blue-light:#E6F2F9; --trpa-earth:#B47E00; --trpa-forest:#4A6118;
       --trpa-brick:#9C3E27; --trpa-olive:#B5A64C; --trpa-orange:#E87722; --trpa-purple:#7B6A8A;
-      --trpa-ice:#B4CBE8; --gray-text:#5a6577; --gray-border:#DDDDDD; --page-bg:#f4f6f9; --white:#fff;
+      --ct-mist:#BFDDEE; --gray-text:#5A6C73; --gray-border:#DCE3E6; --page-bg:#F3F7F8; --white:#fff;
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--trpa-navy);background:var(--page-bg);line-height:1.55;}
+    h1,h2,h3,h4,h5{color:#044554;} h2{font-weight:800;}   /* headings teal (section headings at 800), body text one step lighter */
+    .fs-head :is(h1,h2,h3,h4,h5),dialog .hd :is(h1,h2,h3,h4,h5),dialog .dh :is(h1,h2,h3,h4,h5){color:inherit;}   /* white on the teal heads */
+    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#2B5561;background:var(--page-bg);line-height:1.55;}
 
-    header.app-header{background:var(--trpa-navy);color:#fff;}
+    header.app-header{background:#fff;border-bottom:1px solid #DCE3E6;box-shadow:0 1px 6px rgba(4,69,84,.08);color:var(--ct-teal);}
     .header-content{max-width:1800px;margin:0 auto;width:100%;padding:.9rem 1.75rem 1rem;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;}
     .header-logo{flex-shrink:0;display:inline-block;line-height:0;}
     .header-logo img{height:54px;width:auto;display:block;}
     .header-text{flex:1;min-width:0;}
-    header.app-header .agency{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--trpa-ice);margin-bottom:3px;}
+    header.app-header .agency{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ct-blue-text);margin-bottom:3px;}
     header.app-header h1{font-size:1.35rem;font-weight:700;line-height:1.2;letter-spacing:-.01em;}
-    header.app-header .header-sub{font-size:.83rem;color:var(--trpa-ice);margin-top:3px;opacity:.95;}
+    header.app-header .header-sub{font-size:.83rem;color:#5A6C73;margin-top:3px;opacity:.95;}
     header.app-header .header-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
-    header.app-header .header-meta a{color:var(--trpa-ice);text-decoration:none;font-size:.8rem;font-weight:600;white-space:nowrap;}
-    header.app-header .version{background:var(--trpa-blue);color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;}
+    header.app-header .header-meta a{color:var(--ct-blue-text);text-decoration:none;font-size:.8rem;font-weight:600;white-space:nowrap;}
+    header.app-header .version{background:var(--ct-blue-text);color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;}
 
     main{max-width:1800px;margin:0 auto;padding:1.5rem 1.75rem 1rem;}
 
     main p{max-width:56em;}   /* wide screens: the page widens, running text keeps a reading measure */
     .intro .lede{font-size:.98rem;max-width:95ch;margin-bottom:1rem;}
-    .intro .lede a{color:var(--trpa-blue);font-weight:600;}
+    .intro .lede a{color:var(--ct-blue-text);font-weight:600;}
 
     .kpi-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;}
-    .kpi-card{background:#fff;border-radius:8px;padding:.85rem 1.1rem;flex:1;min-width:150px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-top:3px solid var(--trpa-blue);}
+    .kpi-card{background:#fff;border-radius:8px;padding:.85rem 1.1rem;flex:1;min-width:150px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-top:3px solid var(--ct-blue-text);}
     .kpi-card.warn{border-top-color:var(--trpa-brick);}
-    .kpi-card.next{border-top-color:var(--trpa-orange);}
-    .kpi-card .kpi-value{font-size:1.7rem;font-weight:700;color:var(--trpa-navy);line-height:1;}
+    .kpi-card.next{border-top-color:var(--ct-red);}
+    .kpi-card .kpi-value{font-size:1.7rem;font-weight:700;color:var(--ct-teal);line-height:1;}
     .kpi-card .kpi-label{font-size:.76rem;color:var(--gray-text);margin-top:.35rem;}
 
     /* Checkpoint strip */
     .checks{display:flex;gap:0;flex-wrap:wrap;margin:.2rem 0 1.2rem;}
     .check{flex:1;min-width:140px;position:relative;padding:0 .9rem .2rem 0;}
-    .check::before{content:"";display:block;height:4px;border-radius:2px;background:var(--trpa-ice);margin-bottom:.5rem;}
+    .check::before{content:"";display:block;height:4px;border-radius:2px;background:var(--ct-mist);margin-bottom:.5rem;}
     .check.done::before{background:var(--trpa-forest);}
-    .check.next::before{background:var(--trpa-orange);}
+    .check.next::before{background:var(--ct-red);}
     .check .when{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gray-text);}
     .check.done .when{color:var(--trpa-forest);}
-    .check.next .when{color:var(--trpa-orange);}
+    .check.next .when{color:var(--ct-red-text);}
     .check .what{font-size:.84rem;font-weight:600;}
 
-    h2.sec{font-size:1.05rem;font-weight:700;margin:1.4rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--trpa-ice);}
+    h2.sec{font-size:1.05rem;font-weight:800;margin:1.4rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--ct-mist);}
     .lead{font-size:.9rem;color:var(--gray-text);max-width:95ch;margin-bottom:.8rem;}
-    .lead a{color:var(--trpa-blue);font-weight:600;}
+    .lead a{color:var(--ct-blue-text);font-weight:600;}
 
     .toolbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.5rem 0 .7rem;}
-    .toolbar input.qf{flex:1;min-width:220px;padding:.5rem .75rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.9rem;color:var(--trpa-navy);}
-    .toolbar input.qf:focus{border-color:var(--trpa-blue);box-shadow:0 0 0 2px rgba(0,114,206,.18);}
-    .toolbar button{background:var(--trpa-navy);color:#fff;border:none;border-radius:6px;padding:.5rem .9rem;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;}
-    .toolbar button:hover{background:var(--trpa-blue);}
+    .toolbar input.qf{flex:1;min-width:220px;padding:.5rem .75rem;border:1px solid var(--gray-border);border-radius:6px;font-family:inherit;font-size:.9rem;color:var(--ct-teal);}
+    .toolbar input.qf:focus{border-color:var(--ct-blue-text);box-shadow:0 0 0 2px rgba(43,148,209,.18);}
+    .toolbar button{background:var(--ct-teal);color:#fff;border:none;border-radius:6px;padding:.5rem .9rem;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;}
+    .toolbar button:hover{background:var(--ct-blue-text);}
     .seg{display:inline-flex;border:1px solid var(--gray-border);border-radius:6px;overflow:hidden;background:#fff;}
-    .seg button{background:#fff;border:none;border-right:1px solid var(--gray-border);padding:.45rem .8rem;font-family:inherit;font-size:.8rem;font-weight:600;color:var(--trpa-navy);cursor:pointer;}
+    .seg button{background:#fff;border:none;border-right:1px solid var(--gray-border);padding:.45rem .8rem;font-family:inherit;font-size:.8rem;font-weight:600;color:var(--ct-teal);cursor:pointer;}
     .seg button:last-child{border-right:none;}
-    .seg button:hover{background:#eaf3fb;}
-    .seg button.on{background:var(--trpa-navy);color:#fff;}
-    .ag-theme-quartz{--ag-font-family:'Open Sans',system-ui,sans-serif;--ag-foreground-color:var(--trpa-navy);--ag-header-foreground-color:#fff;--ag-header-background-color:var(--trpa-navy);--ag-row-hover-color:#eaf3fb;--ag-border-color:#e6e9ee;--ag-font-size:13px;}
+    .seg button:hover{background:#E6F2F9;}
+    .seg button.on{background:var(--ct-teal);color:#fff;}
+    .ag-theme-quartz{--ag-font-family:'Open Sans',system-ui,sans-serif;--ag-foreground-color:var(--ct-teal);--ag-header-foreground-color:#fff;--ag-header-background-color:var(--ct-teal);--ag-row-hover-color:#E6F2F9;--ag-border-color:#e6e9ee;--ag-font-size:13px;}
     /* Wrapped cells: AG Grid sets line-height to the row height, which triple-spaces wrapped text */
     .ag-theme-quartz .ag-cell-wrap-text{line-height:1.45;padding-top:7px;padding-bottom:7px;}
     .grid-wrap{width:100%;}
 
     table.ref{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:.85rem;margin-bottom:1rem;}
-    table.ref th{background:var(--trpa-navy);color:#fff;text-align:left;padding:.55rem .8rem;font-weight:600;vertical-align:top;}
+    table.ref th{background:var(--ct-teal);color:#fff;text-align:left;padding:.55rem .8rem;font-weight:600;vertical-align:top;}
     table.ref td{padding:.5rem .8rem;border-top:1px solid #eef0f3;vertical-align:top;}
     table.ref tr:nth-child(even) td{background:#fafbfc;}
     table.ref td.num{white-space:nowrap;}
     .panel{background:#fff;border:1px solid var(--gray-border);border-radius:8px;padding:1rem 1.2rem;margin:.6rem 0 1rem;font-size:.88rem;max-width:95ch;}
-    .panel a{color:var(--trpa-blue);font-weight:600;}
+    .panel a{color:var(--ct-blue-text);font-weight:600;}
 
     footer.app-footer{max-width:1240px;margin:0 auto;padding:1.25rem 1.75rem 2.5rem;border-top:1px solid var(--gray-border);color:var(--gray-text);font-size:.82rem;}
-    footer.app-footer a{color:var(--trpa-blue);font-weight:600;}
+    footer.app-footer a{color:var(--ct-blue-text);font-weight:600;}
     footer.app-footer code{background:#eef1f5;padding:1px 5px;border-radius:3px;}
     /* Phone widths: tables scroll inside themselves instead of widening the page */
     @media (max-width:700px){
@@ -100,13 +104,13 @@
       .toolbar input.qf{min-width:0;flex-basis:100%;}
     }
       /* site nav: five groups */
-    .sitenav{background:#fff;border-bottom:1px solid #DDDDDD;}
+    .sitenav{background:#fff;border-bottom:1px solid #DCE3E6;}
     .sitenav .inner{max-width:1320px;margin:0 auto;padding:.35rem 1.6rem;display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.78rem;font-family:'Open Sans',system-ui,sans-serif;}
     .sitenav .g{display:flex;gap:.5rem;align-items:baseline;}
-    .sitenav .g b{color:#5a6577;font-weight:600;text-transform:uppercase;font-size:.66rem;letter-spacing:.06em;}
-    .sitenav a{color:#003B71;text-decoration:none;font-weight:600;}
-    .sitenav a:hover{color:#0072CE;}
-    .sitenav a.on{color:#0072CE;}
+    .sitenav .g b{color:#5A6C73;font-weight:600;text-transform:uppercase;font-size:.66rem;letter-spacing:.06em;}
+    .sitenav a{color:#044554;text-decoration:none;font-weight:600;}
+    .sitenav a:hover{color:#2273A3;}
+    .sitenav a.on{color:#2273A3;}
     @media (max-width:700px){
       .i::after{max-width:calc(100vw - 2rem);}
       /* phones: one header row (logo, title, Pages), so the page starts on the first screen */
@@ -117,13 +121,11 @@
       header .header-meta{flex-shrink:0;}
       main{padding-left:.9rem;padding-right:.9rem;}
     }
-    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring, white on the navy bars, blue in the white Pages menu */
-    :focus-visible{outline:2px solid #0072CE;outline-offset:2px;}
-    .app-header :focus-visible,.dashboard-header :focus-visible,.fs-head :focus-visible{outline-color:#fff;}
-    details.pages .menu :focus-visible{outline-color:#0072CE;}
-    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#003B71;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(0,43,85,.3);}
+    /* accessibility pass (Dec. 21, 2026): one visible keyboard focus ring. Dec. 2026: the Connecting Tahoe ring, gold with a teal band, which shows on white and on teal */
+    :focus-visible{outline:3px solid #E4CB3F;outline-offset:2px;box-shadow:0 0 0 2px #044554 !important;}
+    .skip{position:absolute;left:-999px;top:.5rem;z-index:2000;background:#fff;color:#044554;padding:.5rem .8rem;border-radius:6px;font-weight:700;font-size:.85rem;box-shadow:0 4px 12px rgba(3,50,61,.3);}
     .skip:focus{left:.5rem;}
-    main:focus,[role=main]:focus{outline:none;}
+    main:focus,[role=main]:focus{outline:none;box-shadow:none !important;}
     /* a tip is a button: 24 px target around the 14 px dot, and Escape hides an open tip */
     button.i{border:0;padding:0;font-family:inherit;line-height:1;}
     button.i::before{content:"";position:absolute;inset:-5px;}
@@ -132,28 +134,45 @@
   <style>
     /* Pages menu in the header (replaces the site nav row) */
     details.pages{position:relative;display:inline-block;}
-    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#fff;border:1px solid rgba(180,203,232,.55);border-radius:999px;padding:.22rem .75rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#044554;border:1px solid #2273A3;border-radius:999px;padding:.3rem .85rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
     details.pages > summary::-webkit-details-marker{display:none;}
-    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #B4CBE8;}
-    details.pages[open] > summary,details.pages > summary:hover{background:rgba(255,255,255,.1);border-color:#fff;}
-    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#003B71;border:1px solid #DDDDDD;border-radius:8px;box-shadow:0 8px 24px rgba(0,43,85,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
+    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #044554;}
+    details.pages[open] > summary,details.pages > summary:hover{background:#E6F2F9;border-color:#044554;}
+    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#044554;border:1px solid #DCE3E6;border-radius:8px;box-shadow:0 8px 24px rgba(3,50,61,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
     details.pages .menu .g{padding:.15rem .5rem .35rem;}
     details.pages .menu .g + .g{border-top:1px solid #eef0f3;padding-top:.4rem;}
-    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a6577;margin-bottom:.1rem;}
-    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#003B71 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
-    details.pages .menu a:hover{background:#eef4fb;color:#0072CE !important;}
-    details.pages .menu a.on{color:#0072CE !important;}
-    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5a6577;}
+    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6C73;margin-bottom:.1rem;}
+    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#044554 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
+    details.pages .menu a:hover{background:#E6F2F9;color:#2273A3 !important;}
+    details.pages .menu a.on{color:#2273A3 !important;}
+    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5A6C73;}
+    /* Connecting Tahoe header (Dec. 2026, TRPA design system): a white bar with the Connecting Tahoe logo first
+       and the TRPA logo last, after a hairline. The Connecting Tahoe logo has dark lettering: keep it off dark bars. */
+    header.app-header .header-content,.dashboard-header{padding-top:.4rem;padding-bottom:.4rem;}
+    .header-logo.program img{height:62px;}
+    .header-logo.agency-logo{padding-left:1rem;border-left:1px solid #DCE3E6;}
+    .header-logo.agency-logo img{height:46px;}
+    .app-header .agency,.dashboard-header .agency{font-weight:700;}
+    header.app-header .header-meta,header.app-header .right{flex-basis:auto;}   /* the menu cluster stays beside the TRPA logo when the row wraps */
+    @media (max-width:700px){   /* phones: both logos and the menu on one row, the title on its own row under them */
+      header.app-header .header-content,.dashboard-header{flex-wrap:wrap;row-gap:.1rem;}
+      .header-logo.program{margin-right:auto;}
+      .header-logo.program img{height:44px;}
+      .header-logo.agency-logo{padding-left:.6rem;}
+      .header-logo.agency-logo img{height:32px;}
+      header.app-header .header-text,.dashboard-header .header-text{order:5;flex:1 0 100%;}
+    }
+    @media print{ .header-logo.program img,.header-logo.agency-logo img{height:26pt;} }
   </style>
 </head>
-<body>
+<body data-brand="connecting-tahoe">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="app-header">
     <div class="header-content">
-      <a class="header-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo-color.png" alt="TRPA" /></a>
+      <a class="header-logo program" href="../index.html"><img src="connecting-tahoe-logo.png" alt="Connecting Tahoe home" /></a>
       <div class="header-text">
-        <div class="agency">Tahoe Regional Planning Agency</div>
+        <div class="agency">Connecting Tahoe</div>
         <h1>Workshop 1 Punch List</h1>
         <div class="header-sub">Task 3.2 &middot; Data-team tasks from Oct. 8 to the Nov. 9, 2026 workshop</div>
       </div>
@@ -161,6 +180,7 @@
         <span class="version">Internal</span>
         <details class="pages" id="pages"><summary>Pages</summary><nav class="menu" aria-label="Site"><div class="g"><a href="../index.html">Home</a><a href="index.html">All pages</a></div><div class="g"><b>Engagement</b><a href="vulnerability-assessment-feedback.html">Vulnerability assessment feedback</a><a href="workshop-feedback-explorer.html">Feedback explorer</a></div><div class="g"><b>Lessons from past emergencies</b><a href="baseline-assessment.html">Baseline assessment</a></div><div class="g"><b>Resilience plan (TRIP)</b><a href="vulnerability-assessment.html">Vulnerability assessment</a><a href="vulnerability-assessment-guide.html">Vulnerability assessment guide</a><a href="criticality-assessment.html">Criticality assessment</a><a href="od-services-index.html">Access to services</a><a href="scoring-rubrics.html">Scoring rubrics</a></div><div class="g"><b>TRIP data and evidence</b><a href="references.html">References</a><a href="reference-hub.html">Reference hub</a><a href="climate-data.html">Climate inputs</a><a href="historic-hazards.html">Historic hazards</a><a href="tahoe-precip-events.html">Storm events</a></div></nav></details>
       </div>
+      <a class="header-logo agency-logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="trpa-logo.png" alt="Tahoe Regional Planning Agency" /></a>
     </div>
   </header>
 
