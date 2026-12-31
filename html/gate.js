@@ -24,23 +24,25 @@
 
   var GATED = [
     "index.html",
+    "vulnerability-assessment.html",
+    "vulnerability-assessment-guide.html",
+    "criticality-assessment.html",
     "vulnerability-assessment-feedback.html",
+    "workshop-feedback-explorer.html",
     "baseline-assessment.html",
     "criticality-qa.html",
     "results-simple.html",
     "workshop-punchlist.html",
     "od-services-index.html",
     "scoring-rubrics.html",
+    "references.html",
     "reference-hub.html",
     "climate-data.html",
     "historic-hazards.html",
     "tahoe-precip-events.html"
   ];
   // Public pages that are still drafts: always listed, with a Draft pill in the Pages menu.
-  var DRAFT = [
-    "vulnerability-assessment.html",
-    "vulnerability-assessment-guide.html"
-  ];
+  var DRAFT = [];
   var HASH = "26a7b98d6e6ba758f8fcb9283d0a31c274d0fe6c61d9718e0294fd3a9d07ca3a";
   var KEY = "protect-gate";
   var MAIL = "mailto:gis@trpa.gov?subject=" + encodeURIComponent("Connecting Tahoe draft pages: passphrase request") +
@@ -134,7 +136,8 @@
       if (inMenu && isDraft(a.getAttribute("href"))) { pill(a, "pub"); return; }
       if (!isGated(a.getAttribute("href"))) return;
       if (unlocked) { if (inMenu) pill(a); return; }
-      if (inMenu || a.classList.contains("page-card") || a.classList.contains("tool") || a.classList.contains("band-btn")) a.classList.add("gate-hide");
+      if (inMenu || a.classList.contains("page-card") || a.classList.contains("tool") || a.classList.contains("band-btn") || a.classList.contains("more")) a.classList.add("gate-hide");
+      else if (a.closest("[data-gate]")) a.closest("[data-gate]").classList.add("gate-hide");
       else if (a.closest(".checks span")) a.closest("span").classList.add("gate-hide");
       else if (a.closest(".tile")) a.closest(".tile").classList.add("gate-hide");
     });
@@ -151,6 +154,14 @@
     Array.prototype.forEach.call(groups, function (g) {
       if (g.querySelector("b") && !g.querySelector("a:not(.gate-hide)")) g.classList.add("gate-hide");
     });
+    // the whole Pages menu, when Home is the only link left in it; it returns once a page is released
+    var menu = document.querySelector("details.pages");
+    if (menu && !unlocked) {
+      var left = Array.prototype.filter.call(menu.querySelectorAll("nav.menu a:not(.gate-hide)"), function (a) {
+        return norm(a.getAttribute("href")) !== norm(home);
+      });
+      if (!left.length) menu.classList.add("gate-hide");
+    }
   }
 
   function lockButton() {
