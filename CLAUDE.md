@@ -79,7 +79,7 @@ dashed "Coming" cards for what is not built yet), and no task lists or open deci
 revision from project staff: the survey closed Oct. 30 and every survey callout and the embedded form
 are gone (a thank-you line sits under Get involved), "The plan" scrolly section is removed, and the
 Explore section is kept in the markup but `hidden` (and out of the section nav) until it is built out.
-The Contact block names the EIP Department Director by request. In every Pages menu, Home is `../index.html` and the old landing page
+Dec. 31, 2026 revision from project staff: new hero and overview copy, "Why it matters" leads with the basin and then says the project is not an evacuation plan, a "What shapes both components" block (engagement to date, review of past emergencies), the grant line moved to Stay informed, the EIP logo in the logo strip, and no promise of meeting materials (staff prefer not to post them). The Contact block names the EIP Department Director by request. In every Pages menu, Home is `../index.html` and the old landing page
 `html/index.html` is "All pages".
 
 ## Project context
