@@ -37,19 +37,18 @@ Jekyll skips underscore directories, so nothing in it is served by Pages.
 
 **Draft gate (Nov. 6, 2026):** `html/gate.js`, loaded in the head of every page (`html/gate.js` from the
 root home), is a soft gate for pages still under review. Its `GATED` list (today: All pages
-`html/index.html`, baseline assessment, criticality QA, results-simple, workshop punch list, access to
+`html/index.html`, Vulnerability Assessment, its Guide, Criticality Assessment, Feedback explorer, and References (all five since Dec. 31, 2026), baseline assessment, criticality QA, results-simple, workshop punch list, access to
 services, scoring rubrics, reference hub, climate inputs, historic hazards, storm events, Vulnerability
-Assessment Feedback; public: Home, Vulnerability Assessment, Vulnerability Assessment Guide, Criticality
-Assessment, References) names the pages that show a teal
-sign-in screen instead of their content, drop out of every Pages menu (a group left empty hides too),
-and lose their cards on `html/index.html` and the root home (`a.page-card`, `a.tool`, the Vulnerability Assessment band's
+Assessment Feedback; public: Home only) names the pages that show a teal
+sign-in screen instead of their content, drop out of every Pages menu (a group left empty hides too, and so does the whole menu when only Home is left; the padlock stays),
+and lose their cards on `html/index.html` and the root home (`a.page-card`, `a.tool`, the `a.more` text links, any `data-gate` wrapper around a gated link, the Vulnerability Assessment band's
 `a.band-btn`, a QR `.tile` on the Vulnerability Assessment Guide; an emptied card grid hides with its heading). Pages are matched by full URL resolved against the script's folder, so
 "index.html" in the list is All pages, never the public home. A padlock button sits just before
 `details.pages` in every header: closed lock = staff sign-in, red open lock = signed in, click to
 sign out. The sign-in card also has a Request access mailto to gis@trpa.gov. The passphrase is stored
 only as a SHA-256 hash (`HASH`); signing in keeps the hash in localStorage, and gated links in the
 menu get a red Draft pill once signed in. A second list, `DRAFT`, names public pages that are still
-drafts (the Vulnerability Assessment and its Guide): always listed, with a blue Draft pill. The pills
+drafts (empty since Dec. 31, 2026): always listed, with a blue Draft pill. The pills
 are real spans, and gate.js widens every Pages menu to 320 px so the longest label and pill fit on one line. Gate a page by adding its file name to `GATED`; release
 it by removing the name; rotate the passphrase by replacing `HASH` with
 `await protectGate.hash("new phrase")` from any page's console (a new hash signs everyone out).
@@ -80,7 +79,7 @@ dashed "Coming" cards for what is not built yet), and no task lists or open deci
 revision from project staff: the survey closed Oct. 30 and every survey callout and the embedded form
 are gone (a thank-you line sits under Get involved), "The plan" scrolly section is removed, and the
 Explore section is kept in the markup but `hidden` (and out of the section nav) until it is built out.
-The Contact block names the EIP Department Director by request. In every Pages menu, Home is `../index.html` and the old landing page
+Dec. 31, 2026 revision from project staff: new hero and overview copy, "Why it matters" leads with the basin and then says the project is not an evacuation plan, a "What shapes both components" block (engagement to date, review of past emergencies), the grant line moved to Stay informed, the EIP logo in the logo strip, and no promise of meeting materials (staff prefer not to post them). The Contact block names the EIP Department Director by request. In every Pages menu, Home is `../index.html` and the old landing page
 `html/index.html` is "All pages".
 
 ## Project context
@@ -158,7 +157,7 @@ PROTECT/
 ├── scripts/extract_workshop_feedback.py     # read only: unpacks the feedback notes table (notes_json) and the flood areas v2 layer into outputs/PROTECT_workshop_feedback.gdb (FeedbackSends, FeedbackNotes points, FeedbackStationAnswers, FeedbackFloodAreas) with latest_send flags matching the page, CSV copies beside it (config `feedback:`). Nov. 10, 2026: the gdb was cleaned by hand (16 notes and three flooded areas carried forward between sends on one browser removed, keeping the earliest send's copy; four test records removed); a rerun with --overwrite brings them back, so new sends go through --gdb <scratch> and clean_workshop_feedback.py
 ├── scripts/clean_workshop_feedback.py       # adds new sends from a scratch extract to the reviewed feedback gdb (backup first, --dry-run): drops note, station answer, and flooded area copies carried forward between sends (earliest copy kept) and records saying "test", resets latest_send, rewrites the CSVs; then export_feedback_explorer.py --overwrite. Nov. 19, 2026: sends 27 to 31 added (5 notes, 2 station answers)
 ├── scripts/export_feedback_explorer.py      # cleaned feedback gdb -> data/processed/results/workshop_feedback.json (config feedback.explorer_json, published; commit it after each rerun); plain arcgispro-py3, no va_common
-├── html/workshop-feedback-explorer.html     # Feedback explorer (Nov. 10, 2026; public, not in gate.js GATED; Engagement group of every Pages menu, a card on html/index.html, and "What we heard at Workshop 1" on the root home page): the cleaned Workshop 1 feedback (KPIs, notes by hazard and concern, filters, map, Notes / By asset / Station answers / Flooded areas grids with CSV); reads data/processed/results/workshop_feedback.json. Anonymized Dec. 22, 2026: the export script swaps names for participant numbers and drops the "who saw it" name, so never publish names here
+├── html/workshop-feedback-explorer.html     # Feedback explorer (Nov. 10, 2026; gated since Dec. 31, 2026; Engagement group of every Pages menu, a card on html/index.html, and a "What we heard at Workshop 1" card in the root home page's hidden Explore section; the home page's visible button was removed Dec. 31, 2026): the cleaned Workshop 1 feedback (KPIs, notes by hazard and concern, filters, map, Notes / By asset / Station answers / Flooded areas grids with CSV); reads data/processed/results/workshop_feedback.json. Anonymized Dec. 22, 2026: the export script swaps names for participant numbers and drops the "who saw it" name, so never publish names here
 ├── scripts/build_curated_gdb.py     # PROTECT_curated.gdb on F: (config `curated:`): only the hazard + asset layers and fields the assessment and pages use, NDOT rows excluded; DataDictionary + DatasetCatalog tables, CSV copies beside it
 ├── html/vulnerability-assessment.html                # the Vulnerability Assessment page: Overview + one tab per hazard (data-driven MODES config)
 ├── html/vulnerability-assessment-guide.html          # one-page printable guide to the Vulnerability Assessment page (Nov. 4, 2026: at-a-glance copy); QR codes for the Vulnerability Assessment and its Feedback page are static SVGs in html/img/qr/ from scripts/make_qr.py (no libraries; rerun if a URL changes)

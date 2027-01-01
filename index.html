@@ -7,7 +7,7 @@
   <meta name="description" content="Connecting Tahoe is a regional plan led by the Tahoe Regional Planning Agency to find where the Lake Tahoe transportation system is most vulnerable to wildfire, winter storms, flooding, and other extreme weather, and to prioritize improvements." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Connecting Tahoe: Strengthening Transportation Resilience" />
-  <meta property="og:description" content="A regional plan to make Lake Tahoe's transportation system safer and more reliable in the face of wildfire, winter storms, flooding, and other extreme weather." />
+  <meta property="og:description" content="A regional planning effort to make Lake Tahoe's transportation system more reliable and resilient in the face of wildfire, winter storms, flooding, and other extreme weather." />
   <meta property="og:image" content="https://trpa-agency.github.io/PROTECT/html/img/home/hero-shoreline-winter.jpg" />
   <link rel="icon" type="image/x-icon" href="html/favicon.ico" />
   <script src="html/gate.js"></script>
@@ -97,7 +97,6 @@
     .split-text{display:flex;flex-direction:column;justify-content:center;padding:4.5rem clamp(1.75rem,5vw,5rem);}
     .split-text > *{max-width:34rem;}
     .split-text p{margin:0 0 1rem;font-size:1.02rem;}
-    .split-text p.fund{font-size:.9rem;color:var(--gray-text);border-left:3px solid var(--ct-mist);padding-left:.85rem;}
     .split-media{position:relative;min-height:340px;}
     .split-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
     .split.reverse .split-media{order:-1;}
@@ -159,7 +158,9 @@
     .timeline .what{display:block;font-size:1.05rem;font-weight:700;margin-top:.2rem;line-height:1.35;}
     .timeline .here{display:inline-block;margin-top:.5rem;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--ct-red-text);color:#fff;padding:.12rem .5rem;border-radius:999px;}
 
-    .components-note{text-align:center;margin-top:1.4rem;color:var(--body-text);}
+    .inputs{max-width:50rem;margin:2rem auto 0;color:var(--body-text);}
+    .inputs h3{color:var(--ct-teal);margin-bottom:.5rem;}
+    .inputs p + p{margin-top:.8rem;}
 
     /* Explore the work: one block per part of the project, live pages plus "Coming" cards */
     .part{margin-top:2.4rem;}
@@ -202,11 +203,13 @@
     /* Stay informed and footer */
     .informed{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;}
     .informed p:not(.kicker){max-width:42rem;font-size:1.04rem;}
+    .informed p.fund{margin-top:1rem;font-size:.9rem;color:var(--gray-text);border-left:3px solid var(--ct-mist);padding-left:.85rem;}
     .contact{background:#fff;border:1px solid var(--gray-border);border-left:5px solid var(--ct-blue-text);border-radius:8px;padding:1rem 1.3rem;font-size:.95rem;}
     .contact b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);}
-    .logos{background:#fff;border-top:1px solid var(--gray-border);padding:2rem 1rem;display:flex;justify-content:center;align-items:center;gap:clamp(1.5rem,6vw,4.5rem);}
+    .logos{background:#fff;border-top:1px solid var(--gray-border);padding:2rem 1rem;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.5rem clamp(1.5rem,5vw,4rem);}
     .logos img{height:110px;width:auto;}
     .logos img + img{height:140px;}
+    .logos img.eip{height:64px;}
     footer.site{background:var(--ct-teal);color:var(--ct-mist);font-size:.84rem;padding:1.4rem 0;}
     footer.site .wrap{display:flex;gap:1rem 2rem;flex-wrap:wrap;justify-content:space-between;align-items:center;}
     footer.site a{color:#fff;font-weight:600;}
@@ -263,6 +266,7 @@
       .bar .brand .name{font-size:.9rem;}
       .logos img{height:72px;}
       .logos img + img{height:92px;}
+      .logos img.eip{height:46px;}
       .bar .logo img{height:36px;}
       .bar .logo.program img{height:50px;}
       .bar .logo.agency-logo{padding-left:.6rem;}
@@ -305,7 +309,7 @@
         <p class="eyebrow">Lake Tahoe Basin</p>
         <h1>Connecting Tahoe</h1>
         <p class="sub">Strengthening Transportation Resilience</p>
-        <p class="lede">A regional plan to make Tahoe's roads, transit, and travel information safer and more reliable through wildfire, winter storms, flooding, and other extreme weather.</p>
+        <p class="lede">A regional planning effort to strengthen key evacuation routes through corridor resilience projects, and improve transportation and communications infrastructure in the face of growing threats.</p>
         <div class="actions">
           <a class="btn primary" href="#overview">Read the overview</a>
         </div>
@@ -316,8 +320,7 @@
     <section class="split" id="overview">
       <div class="split-text">
         <p class="kicker">Project overview</p>
-        <p>Led by the Tahoe Regional Planning Agency, Connecting Tahoe: Strengthening Transportation Resilience is a regional planning effort to identify transportation vulnerabilities and prioritize improvements to better prepare for and adapt to wildfires, winter storms, flooding, and other extreme weather events. The plan will support partners in creating safer, more reliable travel through strengthened infrastructure, improved emergency communications, and enhanced coordination among agencies.</p>
-        <p class="fund">This effort is funded through the U.S. Department of Transportation Promoting Resilient Operations for Transformative, Efficient, and Cost-saving Transportation (PROTECT) Program.</p>
+        <p>Led by the Tahoe Regional Planning Agency, Connecting Tahoe: Strengthening Transportation Resilience is a regional planning effort to identify transportation infrastructure vulnerabilities (for example, undersized culverts, flood-prone bridges, and roads with long detours) and prioritize improvements to better prepare for and adapt to wildfires, winter storms, flooding, and other extreme weather events. The plan will support partners in creating safer, more reliable travel through strengthened and hardened infrastructure, improved emergency communications, and enhanced coordination among organizations and partners.</p>
       </div>
       <figure class="split-media"><img src="html/img/home/overview-transit-snow.jpg" alt="A TART shuttle stopped on a plowed mountain road between snowbanks" loading="lazy" /><figcaption class="credit">Photo: TART</figcaption></figure>
     </section>
@@ -329,7 +332,7 @@
           <article class="component">
             <span class="num">1</span>
             <h3>Transportation Resilience Improvement Plan (TRIP)</h3>
-            <p>Identifies transportation vulnerabilities and prioritizes projects and strategies to improve long-term resilience.</p>
+            <p>Identifies transportation infrastructure and asset vulnerabilities and prioritizes projects and strategies to improve long-term resilience to extreme weather and natural hazards.</p>
             <div class="links">
               <a class="more" href="html/vulnerability-assessment.html">Explore the draft vulnerability assessment &rarr;</a>
               <a class="more" href="html/criticality-assessment.html">See which roads matter most &rarr;</a>
@@ -338,10 +341,14 @@
           <article class="component">
             <span class="num">2</span>
             <h3>Transportation Communications Strategy</h3>
-            <p>Evaluates Intelligent Transportation Systems (ITS) and emergency communication tools to support improved partner coordination and traveler information during emergencies.</p>
+            <p>Identifies and prioritizes Intelligent Transportation Systems (ITS) and communications projects that support emergency response and traveler information. It also recommends ways to strengthen coordination among transit providers, agencies, and other partners, and to better serve people who face added barriers in an emergency, such as those without a car. It does not set evacuation procedures.</p>
           </article>
         </div>
-        <p class="components-note">Stakeholder engagement and a review of how the region has handled past emergencies feed both.</p>
+        <div class="inputs">
+          <h3>What shapes both components</h3>
+          <p><b>Stakeholder engagement.</b> A public survey, which closed Oct. 30, 2026, asked how extreme weather has affected people's travel and how they prefer to get important information. Partner agencies reviewed early draft results at a workshop on Nov. 9, 2026. The project team is also recording oral histories with first responders, emergency managers, community leaders, and residents. The public will be able to review and comment on drafts of both the plan and the strategy before they are final.</p>
+          <p><b>Lessons from past emergencies.</b> The project team is reviewing how transportation and communications held up in past emergencies, including the Caldor Fire and recent winter storms. What the region learned will inform the recommendations.</p>
+        </div>
       </div>
     </section>
 
@@ -349,8 +356,8 @@
       <figure class="split-media"><img src="html/img/home/why-transit-stop.jpg" alt="Riders stepping off a TART bus at a transit stop" loading="lazy" /><figcaption class="credit">Photo: TART</figcaption></figure>
       <div class="split-text">
         <p class="kicker">Why it matters</p>
-        <p>Connecting Tahoe: Strengthening Transportation Resilience is not an evacuation or emergency plan. It identifies risks and develops long-term strategies and investments that support safer, more reliable transportation systems. These improvements can also strengthen emergency response and evacuation efforts when needed.</p>
-        <p>The Tahoe Basin is vulnerable to wildfires, heavy snow and winter storms, flooding, landslides, and other extreme weather events. Transportation disruptions during these events can affect residents, visitors, emergency responders, and the regional economy. The project will help identify where the transportation system is most vulnerable and what improvements are needed to increase resilience.</p>
+        <p>The Tahoe Basin is a beautiful place to live and visit, but as we all know, the Jewel of the Sierra can be vulnerable to wildfires, heavy snow and winter storms, flooding, landslides, and other extreme weather events. Transportation disruptions during these events can affect residents, visitors, emergency responders, and the regional economy. Connecting Tahoe: Strengthening Transportation Resilience will help identify where the transportation system is most vulnerable and what improvements are needed to increase resilience.</p>
+        <p>However, this project is not an evacuation or emergency plan. The Tahoe Basin has a network of emergency response, fire, and law enforcement agencies that coordinate and direct evacuation and emergency planning and response. This project supports those partners by helping to identify risks and developing long-term strategies and investments that support safer, more reliable transportation systems. These improvements strengthen emergency response and evacuation efforts when needed.</p>
       </div>
     </section>
 
@@ -359,10 +366,10 @@
         <div>
           <p class="kicker">Key objectives</p>
           <ol class="objectives">
-            <li>Improve system resilience to natural hazards and travel impacts.</li>
-            <li>Identify critical transportation vulnerabilities.</li>
-            <li>Develop long-term resilience strategies and priority projects.</li>
-            <li>Support enhanced emergency coordination and communication across agencies and jurisdictions.</li>
+            <li>Improve transportation system resilience to natural hazards and minimize travel impacts.</li>
+            <li>Identify critical transportation system vulnerabilities.</li>
+            <li>Develop and prioritize long-term resilience strategies and projects.</li>
+            <li>Support enhanced emergency coordination and communication across agencies, organizations, and jurisdictions.</li>
           </ol>
         </div>
         <div>
@@ -484,8 +491,7 @@
             <li>Online survey (closed)</li>
             <li>Public review and opportunity to comment on draft recommendations</li>
           </ul>
-          <p>Thank you to everyone who completed the public survey, which closed on Friday, October 30. Please check back soon for survey results!</p>
-          <a class="btn primary" href="html/workshop-feedback-explorer.html">See what we heard at Workshop 1</a>
+          <p>Thank you to everyone who completed the public survey, which closed on Friday, October 30. Please check back soon for survey results.</p>
         </div>
       </div>
     </section>
@@ -494,7 +500,8 @@
       <div class="wrap informed">
         <div>
           <p class="kicker">Stay informed</p>
-          <p>Project updates, meeting materials, and opportunities to provide feedback will be posted on this webpage throughout the planning process.</p>
+          <p>Project updates and opportunities to provide feedback will be posted on this webpage throughout the planning process.</p>
+          <p class="fund">This effort is funded through the U.S. Department of Transportation Promoting Resilient Operations for Transformative, Efficient, and Cost-saving Transportation (PROTECT) Program.</p>
         </div>
         <div class="contact">
           <b>Contact</b>
@@ -506,13 +513,13 @@
       </div>
     </section>
 
-    <div class="logos"><img src="html/trpa-logo.png" alt="Tahoe Regional Planning Agency" loading="lazy" /><img src="html/connecting-tahoe-logo.png" alt="Connecting Tahoe" loading="lazy" /></div>
+    <div class="logos"><img src="html/trpa-logo.png" alt="Tahoe Regional Planning Agency" loading="lazy" /><img src="html/connecting-tahoe-logo.png" alt="Connecting Tahoe" loading="lazy" /><img class="eip" src="html/img/home/eip-logo.png" alt="Lake Tahoe Environmental Improvement Program" loading="lazy" /></div>
   </main>
 
   <footer class="site">
     <div class="wrap">
       <span>Funded through the U.S. Department of Transportation PROTECT Program.</span>
-      <span><a href="html/index.html">All project pages</a> &nbsp;&middot;&nbsp; <a href="https://www.trpa.gov" target="_blank" rel="noopener">trpa.gov</a></span>
+      <span><span data-gate><a href="html/index.html">All project pages</a> &nbsp;&middot;&nbsp; </span><a href="https://www.trpa.gov" target="_blank" rel="noopener">trpa.gov</a></span>
     </div>
   </footer>
 
